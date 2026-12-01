@@ -27,6 +27,9 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           KOKORO_VOICE: af_heart
+          REVIEW_BASE_URL: ${{ secrets.REVIEW_BASE_URL }}
+          REVIEW_API_KEY: ${{ secrets.REVIEW_API_KEY }}
+          REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
           MAX_STORIES: '3'
         run: python scripts/run_pipeline.py
       - name: Commit archive
