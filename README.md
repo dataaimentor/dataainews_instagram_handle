@@ -8,7 +8,7 @@ This repository produces one source-grounded Data/AI/Cloud news reel per day. In
 2. Generate a short explainer script using an ordered Ollama model fallback chain: Qwen2.5-VL 3B, then Qwen2.5 3B.
 3. Generate narration locally with Kokoro TTS.
 4. Render six distinct 9:16 motion-graphic scenes with kinetic captions and branded diagrams.
-5. Run an ordered visual-review fallback chain: Qwen2.5-VL 3B, then Moondream 1.8B, plus local FFmpeg/Pillow media checks.
+5. Run deterministic FFmpeg/Pillow media QA independently, then try an ordered optional vision-review chain: Qwen2.5-VL 3B, Qwen3-VL 2B, Gemma 3 4B, MiniCPM-V and Moondream 1.8B.
 6. Retry failed renders up to three times. If all attempts fail, stop and do not mark the reel approved.
 7. Upload the approved reel package as a GitHub Actions artifact.
 8. Create a GitHub issue notification on critical workflow failure.
@@ -16,9 +16,9 @@ This repository produces one source-grounded Data/AI/Cloud news reel per day. In
 ## Model and cost design
 
 - Script generation primary: `qwen2.5vl:3b`; fallback: `qwen2.5:3b`.
-- Visual review primary: `qwen2.5vl:3b`; fallback: `moondream:1.8b`.
+- Visual review chain: `qwen2.5vl:3b`, `qwen3-vl:2b`, `gemma3:4b`, `minicpm-v`, then `moondream:1.8b`.
 - Models are open-weight and run locally through Ollama on the GitHub-hosted CPU runner; no external inference API is called.
-- Each role tries models in order and moves to the next after an HTTP error, timeout, malformed response, or invalid short script. If every model for a required stage fails, the run fails closed and no reel is approved.
+- Script generation tries its configured text models in order. Vision review tries its configured models in order. If all vision models fail, deterministic media QA still runs and can approve technical integrity; the report explicitly marks `reference_style_approved=false`. A technical pass is not proof of reference-level editorial quality.
 - Backup downloads are best-effort; a backup registry/model download outage does not prevent the primary model from running. If a backup is not present locally, it cannot serve as a fallback.
 - Rendering: FFmpeg + Pillow. Narration: Kokoro TTS. Deterministic media QA remains active regardless of VLM availability.
 - Model files are cached between workflow runs where GitHub Actions cache permits.
@@ -47,7 +47,7 @@ The local reviewer checks:
 - subtitle asset presence
 - VLM critique of hook, scene variety, pacing, readability, narrative, factual grounding and CTA
 
-The reviewer tries the configured vision models in order. If all fail or return invalid output, the pipeline retries the render/review attempt and ultimately fails closed. No reel is treated as approved on a reviewer outage.
+The reviewer tries the configured vision models in order. If all fail, deterministic media checks still decide technical integrity, and the report clearly records that semantic vision review was unavailable. Technical approval must not be confused with matching the presenter-led reference.
 
 ## Reliability policy
 
