@@ -1,4 +1,4 @@
-import re
+import re, textwrap
 
 def make_ass(script, duration, output_path):
     """Create readable phrase-level animated subtitle events, spread over narration duration."""
