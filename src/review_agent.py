@@ -38,27 +38,41 @@ def vision_review(story, script, frames, media, metrics):
     if not (base and key and models):
         return None
     import base64, requests
+    # Keep the semantic review deliberately compact: multimodal images consume
+    # substantial context, and small vision models have tight context budgets.
     prompt=(
-      "Act as a strict Instagram Reels creative director and fact-checking reviewer. "
-      "Target style: kinetic opening hook, presenter/context, multiple distinct technical visuals, "
-      "screen/UI demonstrations, readable timed captions, practical takeaway and CTA. "
-      "A single poster with zoom is unacceptable. Score visual variety, hook, pacing, readability, "
-      "narrative and factual grounding. Return JSON only: "
-      "{approved:boolean,score:0-10,defects:[...],fixes:[...]}. "
-      f"Story: {story.get('title')} Source: {story.get('link')} Narration: {script} "
-      f"Metadata: {json.dumps(media)} Metrics: {json.dumps(metrics)}"
+      "Review this vertical Instagram news reel using the supplied sampled frames. "
+      "Judge scene variety, hook clarity, visual readability, pacing, technical relevance "
+      "and whether the visuals fit the story. Do not claim to verify facts from images. "
+      "Return JSON only with keys approved (boolean), score (number 0-10), "
+      "defects (array of short strings), fixes (array of short strings). "
+      f"Story: {str(story.get('title',''))[:180]}. "
+      f"Media: {json.dumps(media)}. Local visual metrics: {json.dumps(metrics)}. "
+      f"Script excerpt: {str(script)[:650]}"
     )
-    images=[]
-    for path in frames[:6]:
-        with open(path,"rb") as f:
-            images.append(base64.b64encode(f.read()).decode())
+    # Downscale and JPEG-encode frames before base64 transport to reduce image
+    # token pressure. Qwen receives up to three spaced samples; Moondream one.
+    from io import BytesIO
+    from PIL import Image
+    failures=[]
     api_root=base[:-3] if base.endswith("/v1") else base
     failures=[]
     for model in models:
         try:
+            max_images=1 if "moondream" in model.lower() else 3
+            images=[]
+            for path in frames[:max_images]:
+                with Image.open(path) as source:
+                    image=source.convert("RGB")
+                    image.thumbnail((224,398))
+                    buffer=BytesIO()
+                    image.save(buffer,format="JPEG",quality=62,optimize=True)
+                    images.append(base64.b64encode(buffer.getvalue()).decode())
+            context_size=4096 if "moondream" in model.lower() else 8192
             response=requests.post(api_root+"/api/chat",
               headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},
               json={"model":model,"stream":False,"format":"json",
+                    "options":{"num_ctx":context_size,"num_predict":220,"temperature":0},
                     "messages":[{"role":"user","content":prompt,"images":images}]},
               timeout=180)
             if not response.ok:
