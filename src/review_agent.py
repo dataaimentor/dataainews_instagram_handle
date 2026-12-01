@@ -124,10 +124,11 @@ def review_reel(video, story, script, outdir):
       "approved":approved,"checks":checks,"media":media,**metrics,
       "vision_review":ai,
       "reviewer_mode":"open_weight_vision_plus_local_qa" if vision_available else "deterministic_local_qa_only",
-      "reference_style_approved": bool(vision_available and ai.get("approved") is True and float(ai.get("score",0))>=7),
+      "reference_style_approved": False,
+      "presenter_workflow_verified": False,
       "vision_review_available":vision_available,
       "reference_style_target":"presenter-led, multi-scene technical explainer with kinetic captions and CTA",
-      "note":"A pass with deterministic_local_qa_only means technical/media checks passed; it is not certification of presenter-led reference-style quality. Reference-style approval requires a successful vision review and a separately verified presenter-video workflow."
+      "note":"Automated vision approval is not reference-style certification. This repository currently renders graphics-only reels; reference_style_approved remains false until an authorized presenter-video/lip-sync workflow is implemented and independently verified."
     }
     with open(os.path.join(outdir,"review.json"),"w",encoding="utf-8") as f:
         json.dump(report,f,ensure_ascii=False,indent=2)
