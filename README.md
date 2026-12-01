@@ -5,22 +5,22 @@ This repository produces one source-grounded Data/AI/Cloud news reel per day. In
 ## Daily pipeline
 
 1. Fetch and rank recent RSS stories.
-2. Generate a short explainer script using the local Qwen2.5-VL 3B model served by Ollama.
+2. Generate a short explainer script using an ordered Ollama model fallback chain: Qwen2.5-VL 3B, then Qwen2.5 3B.
 3. Generate narration locally with Kokoro TTS.
 4. Render six distinct 9:16 motion-graphic scenes with kinetic captions and branded diagrams.
-5. Run a second, independent Qwen2.5-VL visual review plus local FFmpeg/Pillow media checks.
+5. Run an ordered visual-review fallback chain: Qwen2.5-VL 3B, then Moondream 1.8B, plus local FFmpeg/Pillow media checks.
 6. Retry failed renders up to three times. If all attempts fail, stop and do not mark the reel approved.
 7. Upload the approved reel package as a GitHub Actions artifact.
 8. Create a GitHub issue notification on critical workflow failure.
 
 ## Model and cost design
 
-- Model: `qwen2.5vl:3b` through Ollama.
-- Model license: Apache 2.0 as listed by Ollama's model library.
-- Inference: local CPU on the GitHub-hosted runner; no external inference API.
-- Rendering: FFmpeg + Pillow.
-- Narration: Kokoro TTS.
-- Reviewer: same open-weight VLM, independently invoked after rendering, plus deterministic media QA.
+- Script generation primary: `qwen2.5vl:3b`; fallback: `qwen2.5:3b`.
+- Visual review primary: `qwen2.5vl:3b`; fallback: `moondream:1.8b`.
+- Models are open-weight and run locally through Ollama on the GitHub-hosted CPU runner; no external inference API is called.
+- Each role tries models in order and moves to the next after an HTTP error, timeout, malformed response, or invalid short script. If every model for a required stage fails, the run fails closed and no reel is approved.
+- Backup downloads are best-effort; a backup registry/model download outage does not prevent the primary model from running. If a backup is not present locally, it cannot serve as a fallback.
+- Rendering: FFmpeg + Pillow. Narration: Kokoro TTS. Deterministic media QA remains active regardless of VLM availability.
 - Model files are cached between workflow runs where GitHub Actions cache permits.
 
 No OpenAI, Gemini, Kaggle, Colab, or paid inference key is required. The GitHub-hosted runner and cache are subject to GitHub's current quotas, policies and availability. Public repository runner usage is currently free under GitHub's published policy, but this is not a guarantee of three years of unchanged terms.
@@ -43,7 +43,7 @@ The local reviewer checks:
 - subtitle asset presence
 - VLM critique of hook, scene variety, pacing, readability, narrative, factual grounding and CTA
 
-The reviewer fails closed if the model cannot be reached or returns an invalid review. No reel is treated as approved on a reviewer outage.
+The reviewer tries the configured vision models in order. If all fail or return invalid output, the pipeline retries the render/review attempt and ultimately fails closed. No reel is treated as approved on a reviewer outage.
 
 ## Reliability policy
 
@@ -57,7 +57,7 @@ The reviewer fails closed if the model cannot be reached or returns an invalid r
 
 ## Configuration
 
-No API secrets are required for local model inference. The workflow downloads the public Ollama model and caches it.
+No API secrets are required for local model inference. The workflow downloads the primary and backup Ollama models (backup downloads are best-effort) and caches them.
 
 ## Local development
 
@@ -65,5 +65,7 @@ Install requirements, FFmpeg and DejaVu fonts, install Ollama, pull `qwen2.5vl:3
 
 ```bash
 ollama pull qwen2.5vl:3b
+ollama pull moondream:1.8b
+ollama pull qwen2.5:3b
 python scripts/run_pipeline.py
 ```
