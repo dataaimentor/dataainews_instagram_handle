@@ -73,6 +73,7 @@ jobs:
             ${{ steps.generate.outputs.archive_dir }}/reel.mp4
             ${{ steps.generate.outputs.archive_dir }}/script.txt
             ${{ steps.generate.outputs.archive_dir }}/sources.json
+            ${{ steps.generate.outputs.archive_dir }}/editorial_plan.json
             ${{ steps.generate.outputs.archive_dir }}/captions.ass
             ${{ steps.generate.outputs.archive_dir }}/review.json
           if-no-files-found: error
