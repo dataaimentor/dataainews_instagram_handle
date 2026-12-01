@@ -31,7 +31,7 @@ def main():
     folder=f"archive/{day}-{slug(story['title'])}"
     os.makedirs(folder,exist_ok=True)
     with open(folder+"/script.txt","w",encoding="utf-8") as f:
-        f.write(script+"\\n")
+        f.write(script+"\n")
     with open(folder+"/sources.json","w",encoding="utf-8") as f:
         json.dump(story,f,ensure_ascii=False,indent=2)
     with open(folder+"/editorial_plan.json","w",encoding="utf-8") as f:
@@ -64,7 +64,7 @@ def main():
             output_path=os.getenv("GITHUB_OUTPUT")
             if output_path:
                 with open(output_path,"a",encoding="utf-8") as output:
-                    output.write(f"archive_dir={folder}\\n")
+                    output.write(f"archive_dir={folder}\n")
             return
         time.sleep(2)
     rejected=f"archive/rejected/{day}-{slug(story['title'])}"
