@@ -54,14 +54,16 @@ def vision_review(story, script, frames, media, metrics):
     # token pressure. Qwen receives up to three spaced samples; Moondream one.
     from io import BytesIO
     from PIL import Image
-    failures=[]
     api_root=base[:-3] if base.endswith("/v1") else base
     failures=[]
     for model in models:
         try:
-            max_images=1 if "moondream" in model.lower() else 3
+            if "moondream" in model.lower():
+                selected_frames=[frames[len(frames)//2]] if frames else []
+            else:
+                selected_frames=[frames[i] for i in sorted(set([0,len(frames)//2,len(frames)-1]))] if frames else []
             images=[]
-            for path in frames[:max_images]:
+            for path in selected_frames:
                 with Image.open(path) as source:
                     image=source.convert("RGB")
                     image.thumbnail((224,398))
