@@ -13,7 +13,7 @@ def make_ass(script, duration, output_path):
     cursor=0.0; events=[]
     for phrase,w in zip(phrases,weights):
         span=duration*w/total
-        safe='\\\\N'.join(textwrap.wrap(phrase, width=28, break_long_words=False, break_on_hyphens=False)[:2])
+        safe='\\N'.join(textwrap.wrap(phrase, width=28, break_long_words=False, break_on_hyphens=False)[:2])
         safe=safe.replace('{','(').replace('}',')').replace('\\','')
         events.append(f'Dialogue: 0,{stamp(cursor)},{stamp(min(duration,cursor+span))},Default,,0,0,0,,{safe}')
         cursor+=span
