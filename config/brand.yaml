@@ -1,0 +1,9 @@
+brand_name: Data AI News
+handle: '@dataainews'
+canvas: [1080, 1920]
+colors:
+  background: '#071426'
+  panel: '#10243B'
+  cyan: '#39D5FF'
+  purple: '#9274FF'
+  white: '#F7FAFF'
