@@ -25,6 +25,10 @@ This repository produces one source-grounded Data/AI/Cloud news reel per day. In
 
 No OpenAI, Gemini, Kaggle, Colab, or paid inference key is required. The GitHub-hosted runner and cache are subject to GitHub's current quotas, policies and availability. Public repository runner usage is currently free under GitHub's published policy, but this is not a guarantee of three years of unchanged terms.
 
+## AI presenter roadmap
+
+The selected open-source lip-sync candidate is MuseTalk 1.5, subject to a policy-compliant GPU runtime. See [Presenter lip-sync integration plan](docs/PRESENTER_LIPSYNC.md). Google Colab managed runtimes are intentionally not used for unattended lip-sync generation because their published policy prohibits creating deepfakes. The original presenter video must remain private and must not be committed to this public repository. Until a permitted GPU worker is configured and tested, the existing graphics-only renderer remains the active path.
+
 ## Reference creative direction
 
 The supplied reference is a 37.4-second presenter-led vertical explainer. Its visual grammar includes a fast hook, direct-to-camera presenter segments, technical illustrations, interface demonstrations, timed keyword captions, a practical takeaway and a CTA.
