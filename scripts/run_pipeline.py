@@ -1,4 +1,6 @@
-import os, json, re
+import os, sys, json, re
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from datetime import datetime, timezone
 from src.news_fetcher import fetch_items
 from src.news_ranker import rank_items
