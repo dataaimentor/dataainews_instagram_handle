@@ -39,9 +39,13 @@ def main():
         print(f"Render/review attempt {attempt}/{max_attempts}")
         os.environ["RENDER_VARIANT"] = str(attempt - 1)
         video=render(story,script,attempt_dir,voice)
-        report=review_reel(video,story,script,attempt_dir)
-        report["attempt"]=attempt
-        best_report=report
+        try:
+            report=review_reel(video,story,script,attempt_dir)
+        except Exception as exc:
+            report={"approved":False,"review_error":f"{type(exc).__name__}: {exc}",
+                    "checks":{"review_completed":False},"attempt":attempt}
+            with open(os.path.join(attempt_dir,"review.json"),"w",encoding="utf-8") as f:
+                json.dump(report,f,ensure_ascii=False,indent=2)
         print("Quality review:",json.dumps(report,ensure_ascii=False))
         if report["approved"]:
             shutil.copy2(video,os.path.join(folder,"reel.mp4"))
