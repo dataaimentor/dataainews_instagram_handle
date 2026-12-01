@@ -1,0 +1,22 @@
+import os, json, re
+from datetime import datetime, timezone
+from src.news_fetcher import fetch_items
+from src.news_ranker import rank_items
+from src.script_generator import generate_script
+from src.reel_renderer import render
+
+def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')[:55] or 'news-update'
+
+def main():
+    items=rank_items(fetch_items(),int(os.getenv('MAX_STORIES','5')))
+    if not items: raise SystemExit('No RSS stories found; check configured feed URLs.')
+    day=datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    for story in items:
+        script=generate_script(story)
+        folder=f"archive/{day}-{slug(story['title'])}"
+        os.makedirs(folder,exist_ok=True)
+        with open(folder+'/script.txt','w',encoding='utf-8') as f:f.write(script+'\n')
+        with open(folder+'/sources.json','w',encoding='utf-8') as f:json.dump(story,f,ensure_ascii=False,indent=2)
+        render(story,script,folder)
+        print('Archived:',folder)
+if __name__=='__main__': main()
