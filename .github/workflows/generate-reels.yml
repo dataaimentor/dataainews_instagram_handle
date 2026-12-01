@@ -40,6 +40,9 @@ jobs:
           done
           curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
           ollama pull qwen2.5vl:3b
+          # Backups are best-effort: a mirror/model outage must not block the primary.
+          ollama pull moondream:1.8b || echo 'WARNING: vision backup unavailable; primary remains enabled'
+          ollama pull qwen2.5:3b || echo 'WARNING: text backup unavailable; primary remains enabled'
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Generate and review one daily reel
@@ -47,9 +50,11 @@ jobs:
           LLM_BASE_URL: http://127.0.0.1:11434/v1
           LLM_API_KEY: ollama-local
           LLM_MODEL: qwen2.5vl:3b
+          LLM_MODELS: qwen2.5vl:3b,qwen2.5:3b
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
           REVIEW_API_KEY: ollama-local
           REVIEW_MODEL: qwen2.5vl:3b
+          REVIEW_MODELS: qwen2.5vl:3b,moondream:1.8b
           KOKORO_VOICE: af_heart
           MAX_STORIES: "1"
           MAX_RENDER_ATTEMPTS: "3"
