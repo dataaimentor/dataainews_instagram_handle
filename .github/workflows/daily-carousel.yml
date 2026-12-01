@@ -66,14 +66,34 @@ jobs:
           if [[ "${{ github.event_name }}" == "schedule" && "${{ vars.AUTO_PUBLISH }}" == "true" ]]; then publish=true; fi
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.publish }}" == "true" ]]; then publish=true; fi
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
-      - name: Create draft release and upload assets in order
+      - id: release
+        name: Create draft release and upload assets in order
         if: steps.gate.outputs.publish == 'true'
         run: |
           DATE=$(date +%F); TAG="data-ai-news-${DATE}"; DIR="output/${DATE}"
-          if gh release view "$TAG" >/dev/null 2>&1; then echo 'Release exists; skip.'; exit 0; fi
+          if gh release view "$TAG" >/dev/null 2>&1; then echo 'created=false' >> "$GITHUB_OUTPUT"; echo 'Release exists; skip.'; exit 0; fi
           gh release create "$TAG" --draft --title "Data AI News · ${DATE}" --notes-file "$DIR/caption.txt"
           for n in $(seq -w 1 10); do gh release upload "$TAG" "$DIR/slide-${n}.jpg"; done
           gh release upload "$TAG" "$DIR/video/data-ai-news.mp4"
           gh release edit "$TAG" --draft=false
+          echo 'created=true' >> "$GITHUB_OUTPUT"
+      - name: Record published source URLs
+        if: steps.release.outputs.created == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import datetime
+          day=datetime.now().strftime('%Y-%m-%d')
+          edition=json.loads((Path('output')/day/'edition.json').read_text())
+          p=Path('history/posted_urls.json'); p.parent.mkdir(exist_ok=True)
+          h=json.loads(p.read_text()) if p.exists() else {'urls':[],'dates':[]}
+          h['urls']=sorted(set(h.get('urls',[]))|{s['source_url'] for s in edition['stories']})
+          h['dates']=sorted(set(h.get('dates',[]))|{day})
+          p.write_text(json.dumps(h,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add history/posted_urls.json && git commit -m "Record published Data AI News sources $(date +%F)" && git push
       - if: steps.gate.outputs.publish != 'true'
         run: echo 'Publishing disabled; edition committed only.'
