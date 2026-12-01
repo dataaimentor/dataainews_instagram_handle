@@ -96,7 +96,7 @@ def vision_review(story, script, frames, media, metrics):
     # acceptability. This does NOT certify reference-style or editorial quality.
     print("WARNING: all vision reviewers unavailable; continuing with deterministic QA only")
     return {"available":False,"model_used":None,"defects":["AI vision review unavailable"],"failures":failures}
-def review_reel(video, story, script, outdir):
+def review_reel(video, story, script, outdir, storyboard=None):
     data=probe(video)
     streams=data.get("streams",[])
     video_stream=next((s for s in streams if s.get("codec_type")=="video"),{})
@@ -113,7 +113,8 @@ def review_reel(video, story, script, outdir):
       "enough_visual_samples": len(frames)>=6,
       "multiple_distinct_scenes": metrics["distinct_frames"]>=5 and metrics["frame_diversity"]>=0.035,
       "captions_present": os.path.exists(os.path.join(outdir,"captions.ass")),
-      "six_scene_assets": all(os.path.exists(os.path.join(outdir,f"scene_{i:02d}.png")) for i in range(1,7))
+      "six_scene_assets": all(os.path.exists(os.path.join(outdir,f"scene_{i:02d}.png")) for i in range(1,7)),
+      "editorial_plan_valid": bool(storyboard and len(storyboard.get("scenes", [])) == 6 and all(str(s.get("video_prompt", "")).strip() for s in storyboard.get("scenes", [])))
     }
     media={"duration":round(duration,2),"width":width,"height":height,"has_audio":audio_stream is not None}
     ai=vision_review(story,script,frames,media,metrics)
