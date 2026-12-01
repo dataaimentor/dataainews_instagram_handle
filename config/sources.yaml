@@ -1,0 +1,16 @@
+sources:
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    topics: [AI, LLM]
+  - name: Google AI Blog
+    url: https://blog.research.google/feeds/posts/default?alt=rss
+    topics: [AI, research]
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    topics: [open source, models]
+  - name: AWS Machine Learning Blog
+    url: https://aws.amazon.com/blogs/machine-learning/feed/
+    topics: [cloud, AI]
+  - name: Microsoft Azure Blog
+    url: https://azure.microsoft.com/en-us/blog/feed/
+    topics: [cloud, data, AI]
