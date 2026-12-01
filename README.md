@@ -1,49 +1,68 @@
-# Data AI News — Instagram Reel Automation
+# Data AI News — automated reel production
 
-An automated, source-grounded pipeline that turns Data, AI and Cloud news into vertical Instagram reels and stores each finished package in `archive/`.
+This repository produces one source-grounded Data/AI/Cloud news reel per day. Instagram publishing is intentionally not connected yet.
 
-## Pipeline
+## Daily pipeline
 
-1. Fetch stories from configured RSS feeds.
-2. Normalize, deduplicate and rank stories by topic and recency.
-3. Generate a short explainer script with a configured open-weight LLM endpoint.
-4. Generate narration with Kokoro TTS.
-5. Render a 1080×1920 MP4 with captions and branded motion graphics using FFmpeg.
-6. Archive the MP4, script, narration, captions, thumbnail and source metadata.
+1. Fetch and rank recent RSS stories.
+2. Generate a 75–95-word explainer script using the configured text-model endpoint.
+3. Generate narration locally with Kokoro TTS.
+4. Render six distinct 9:16 motion-graphic scenes with kinetic captions and a branded visual system.
+5. Run independent local media QA over the complete video.
+6. Retry rendering up to three times if quality checks fail. If all attempts fail, stop and do not mark the reel approved.
+7. Upload the approved reel package as a GitHub Actions artifact.
 
-## Important execution note
+## Reference creative direction
 
-GitHub-hosted Actions runners do not provide a guaranteed GPU. This project is designed to run its CPU-capable stages in Actions and can call an externally hosted, OpenAI-compatible LLM endpoint. For local model inference or heavier rendering, use a self-hosted runner. Never put API keys in source files; use GitHub Actions secrets.
+The supplied reference is a 37.4-second presenter-led vertical explainer. Its visual grammar includes a fast hook, direct-to-camera presenter segments, technical illustrations, interface demonstrations, timed keyword captions, a practical takeaway and a CTA.
 
-## Editorial safeguards
+The current renderer implements the multi-scene motion-graphic structure, technical diagrams and captions. It does **not** fabricate presenter footage. To reproduce the reference's real-presenter sections, add an authorized reusable presenter clip/footage asset later.
 
-- Preserve source URLs and publication dates.
-- Do not invent quotes, statistics or product capabilities.
-- Require source evidence for factual claims.
-- Keep Instagram publishing disabled; review archived reels before posting.
+## Zero-paid-API default
 
-## Repository layout
+- FFmpeg + Pillow for rendering.
+- Kokoro TTS for local narration.
+- Local deterministic media QA; no reviewer API key required.
+- GitHub Actions on a public repository for scheduled orchestration.
 
-- `config/` — RSS sources, topics and brand settings
-- `src/` — ingestion, ranking, script, TTS and rendering pipeline
-- `templates/` — branded visual scenes
-- `scripts/` — pipeline entry point
-- `archive/` — generated reel packages, grouped by date
-- `.github/workflows/` — scheduled workflow
+Text script generation still uses `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` when configured. If no text-model endpoint is configured, the script generator uses its safe fallback. The quality gate does not treat that fallback as evidence of editorial quality.
 
-## Status
+## Quality gate
 
-Initial repository setup. See `.env.example` for configuration and `scripts/run_pipeline.py` for the pipeline entry point.
+The local reviewer checks:
+- 9:16 vertical aspect ratio
+- 30–45 second duration
+- audio presence
+- at least six sampled frames
+- meaningful visual changes throughout the full reel
+- all six scene image assets
+- subtitle asset presence
 
-## Independent reel quality gate
+This is computer-vision/media QA, not a semantic vision-language-model review. An optional OpenAI-compatible multimodal endpoint can add semantic critique, but it is disabled by default to preserve the zero-paid-API policy.
 
-Every rendered MP4 is checked by `src/review_agent.py` before it is treated as approved. The gate checks vertical dimensions, 25–50 second duration, audio presence, scene diversity and subtitle asset presence. Failed reels are moved to `archive/rejected/` with a `review.json` report rather than being treated as publish-ready.
+## Reliability and limits
 
-For an additional multimodal AI critique of sampled frames, configure these GitHub Actions values:
-- Repository secret `REVIEW_BASE_URL`: OpenAI-compatible chat-completions base URL
-- Repository secret `REVIEW_API_KEY`: API key for that endpoint
-- Repository variable `REVIEW_MODEL`: a vision-capable model identifier
+- One story/reel per scheduled run.
+- Up to three render/review attempts; if still rejected, the run fails closed and no reel is marked approved.
+- No Instagram publishing or Meta credentials are used.
+- GitHub Actions artifacts currently retain approved reel packages for 30 days. They are not permanent archival storage.
+- Free GitHub-hosted runner availability, quotas, dependency changes, upstream RSS feeds and model endpoint availability are outside this repository's control. No free-hosted system can guarantee three years of uninterrupted operation without any maintenance.
 
-The AI reviewer evaluates the hook, presenter/context, visual variety, pacing, readability, factual grounding, takeaway and CTA. The reviewer is independent from the script generator. Without the three review settings, only deterministic media checks run; the report says so.
+## Configuration
 
-**Current known quality gap:** the existing renderer still creates one poster-style scene with a zoom effect. The new reviewer should reject this rather than silently pass it. A multi-scene, presenter-led renderer is the next required production upgrade.
+Optional GitHub Actions secrets:
+- `LLM_BASE_URL`
+- `LLM_API_KEY`
+
+Optional repository variable:
+- `LLM_MODEL`
+
+The scheduled workflow runs daily at 09:00 India Standard Time.
+
+## Local development
+
+Install requirements, FFmpeg and the DejaVu fonts, then run:
+
+```bash
+python scripts/run_pipeline.py
+```
