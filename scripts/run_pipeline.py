@@ -4,7 +4,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from datetime import datetime, timezone
 from src.news_fetcher import fetch_items
 from src.news_ranker import rank_items
-from src.script_generator import generate_script
+from src.editorial_planner import generate_editorial_plan
 from src.voice_generator import generate_voice
 from src.reel_renderer import render
 from src.review_agent import review_reel
@@ -20,15 +20,23 @@ def main():
         raise SystemExit("No RSS stories found; fail closed and do not publish.")
     day=datetime.now(timezone.utc).strftime("%Y-%m-%d")
     story=items[0]
-    script=generate_script(story)
-    if not script or len(script.split())<55:
-        raise SystemExit("Narration script is too short or missing; refusing to create a low-quality reel.")
+
+    # Research/editorial planning is separate from rendering. The structured
+    # plan carries the selected hook, narration, six-scene storyboard and
+    # scene-specific prompts for downstream AI video generation.
+    plan=generate_editorial_plan(story)
+    script=plan["narration"].strip()
+    if not 75 <= len(script.split()) <= 110:
+        raise SystemExit("Editorial narration failed its word-count gate.")
     folder=f"archive/{day}-{slug(story['title'])}"
     os.makedirs(folder,exist_ok=True)
     with open(folder+"/script.txt","w",encoding="utf-8") as f:
         f.write(script+"\n")
     with open(folder+"/sources.json","w",encoding="utf-8") as f:
         json.dump(story,f,ensure_ascii=False,indent=2)
+    with open(folder+"/editorial_plan.json","w",encoding="utf-8") as f:
+        json.dump(plan,f,ensure_ascii=False,indent=2)
+
     voice=generate_voice(script,folder)
     if not voice or not os.path.exists(voice):
         raise SystemExit("Voice generation failed; no silent reel will be produced.")
@@ -38,15 +46,16 @@ def main():
         os.makedirs(attempt_dir,exist_ok=True)
         print(f"Render/review attempt {attempt}/{max_attempts}")
         os.environ["RENDER_VARIANT"] = str(attempt - 1)
-        video=render(story,script,attempt_dir,voice)
+        video=render(story,script,attempt_dir,voice,plan)
         try:
-            report=review_reel(video,story,script,attempt_dir)
+            report=review_reel(video,story,script,attempt_dir,plan)
         except Exception as exc:
             report={"approved":False,"review_error":f"{type(exc).__name__}: {exc}",
                     "checks":{"review_completed":False},"attempt":attempt}
             with open(os.path.join(attempt_dir,"review.json"),"w",encoding="utf-8") as f:
                 json.dump(report,f,ensure_ascii=False,indent=2)
         print("Quality review:",json.dumps(report,ensure_ascii=False))
+        best_report=report
         if report["approved"]:
             shutil.copy2(video,os.path.join(folder,"reel.mp4"))
             shutil.copy2(os.path.join(attempt_dir,"captions.ass"),os.path.join(folder,"captions.ass"))
@@ -57,7 +66,6 @@ def main():
                 with open(output_path,"a",encoding="utf-8") as output:
                     output.write(f"archive_dir={folder}\n")
             return
-        # Retry with a clean independent render. Do not publish an unapproved reel.
         time.sleep(2)
     rejected=f"archive/rejected/{day}-{slug(story['title'])}"
     os.makedirs("archive/rejected",exist_ok=True)

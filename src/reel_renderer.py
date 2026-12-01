@@ -122,27 +122,28 @@ def draw_visual(d, kind, y):
         d.line((540,y+95,540,y+235),fill=WHITE,width=12)
         d.line((540,y+235,650,y+300),fill=PURPLE,width=12)
 
-def make_scenes(story, script, outdir, variant=0):
+def make_scenes(story, script, outdir, variant=0, storyboard=None):
     os.makedirs(outdir, exist_ok=True)
     title = story.get("title", "The latest technology update")
     groups = sentence_groups(script, 5)
-    labels = ["THE HOOK", "WHAT CHANGED", "HOW IT WORKS", "WHY IT MATTERS", "THE TAKEAWAY", "FOLLOW FOR MORE"]
+    planned = (storyboard or {}).get("scenes", [])
+    labels = [s.get("headline", "") for s in planned] if len(planned) == 6 else ["THE HOOK", "WHAT CHANGED", "HOW IT WORKS", "WHY IT MATTERS", "THE TAKEAWAY", "FOLLOW FOR MORE"]
     scenes = []
     for i in range(6):
         im, d = draw_base(i, labels[i])
         if i == 0:
             draw_chip(d, (100, 275), "THE BIG UPDATE")
-            y = draw_title(d, title, 390, 76, CYAN)
+            y = draw_title(d, (storyboard or {}).get("selected_hook", title), 390, 76, CYAN)
             draw_body(d, "Here's what you need to know — and why it matters.", y+45, 38, 3)
             draw_visual(d, ["network","pipeline","terminal"][variant % 3], 1120)
         elif i in (1,2,3,4):
-            draw_title(d, ["WHAT HAPPENED?","UNDER THE HOOD","THE BIG IMPACT","WHAT TO REMEMBER"][i-1], 330, 64)
-            draw_body(d, groups[i-1], 520, 43, 7)
+            draw_title(d, labels[i] or ["WHAT HAPPENED?","UNDER THE HOOD","THE BIG IMPACT","WHAT TO REMEMBER"][i-1], 330, 64)
+            draw_body(d, ("  •  ".join(planned[i].get("overlay_text", [])[:2]) or planned[i].get("visual_description", groups[i-1])) if planned else groups[i-1], 520, 39, 6)
             draw_visual(d, ["pipeline","terminal","metric","clock"][(i-1+variant) % 4], 1030)
             draw_chip(d, (100, 1480), ["THE DEVELOPMENT","THE TECHNOLOGY","THE OPPORTUNITY","THE TAKEAWAY"][i-1], PURPLE, WHITE)
         else:
             draw_chip(d, (100, 330), "DATA  •  AI  •  CLOUD")
-            draw_title(d, "Want more practical tech updates?", 470, 78, CYAN)
+            draw_title(d, (storyboard or {}).get("cta", "Want more practical tech updates?"), 470, 70, CYAN)
             draw_body(d, "Follow Data AI News. Share this with someone building with AI.", 800, 44, 5)
             draw_visual(d, ["network","metric","pipeline"][variant % 3], 1110)
         path = os.path.join(outdir, f"scene_{i+1:02d}.png")
@@ -150,9 +151,9 @@ def make_scenes(story, script, outdir, variant=0):
         scenes.append(path)
     return scenes
 
-def render(story, script, outdir, voice_path=None):
+def render(story, script, outdir, voice_path=None, storyboard=None):
     variant = int(os.getenv("RENDER_VARIANT", "0"))
-    scenes = make_scenes(story, script, outdir, variant)
+    scenes = make_scenes(story, script, outdir, variant, storyboard)
     ass = os.path.join(outdir, "captions.ass")
     if voice_path and os.path.exists(voice_path):
         probe = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",voice_path],capture_output=True,text=True,check=True)
