@@ -31,15 +31,15 @@ def frame_metrics(paths):
     return {"frame_diversity":round(sum(scores)/len(scores),4),"distinct_frames":distinct+1}
 
 def vision_review(story, script, frames, media, metrics):
-    # Optional compatibility hook for a self-hosted, open-weight VLM endpoint.
-    # The zero-cost default does not require any external service or API key.
+    # Native Ollama multimodal API is more reliable for local vision models
+    # than the OpenAI-compatible image_url adapter.
     base=os.getenv("REVIEW_BASE_URL","").rstrip("/")
     key=os.getenv("REVIEW_API_KEY","")
     model=os.getenv("REVIEW_MODEL","")
     if not (base and key and model):
         return None
     import base64, requests
-    content=[{"type":"text","text":(
+    prompt=(
       "Act as a strict Instagram Reels creative director and fact-checking reviewer. "
       "Target style: kinetic opening hook, presenter/context, multiple distinct technical visuals, "
       "screen/UI demonstrations, readable timed captions, practical takeaway and CTA. "
@@ -48,21 +48,26 @@ def vision_review(story, script, frames, media, metrics):
       "{approved:boolean,score:0-10,defects:[...],fixes:[...]}. "
       f"Story: {story.get('title')} Source: {story.get('link')} Narration: {script} "
       f"Metadata: {json.dumps(media)} Metrics: {json.dumps(metrics)}"
-    )}]
-    for path in frames[:8]:
+    )
+    images=[]
+    for path in frames[:6]:
         with open(path,"rb") as f:
-            encoded=base64.b64encode(f.read()).decode()
-        content.append({"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+encoded}})
-    response=requests.post(base+"/chat/completions",
+            images.append(base64.b64encode(f.read()).decode())
+    # Workflow points REVIEW_BASE_URL at the local Ollama server.
+    api_root=base[:-3] if base.endswith("/v1") else base
+    response=requests.post(api_root+"/api/chat",
       headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},
-      json={"model":model,"temperature":0.1,"messages":[{"role":"user","content":content}]},timeout=120)
-    response.raise_for_status()
-    value=response.json()["choices"][0]["message"]["content"]
+      json={"model":model,"stream":False,"format":"json",
+            "messages":[{"role":"user","content":prompt,"images":images}]},
+      timeout=180)
+    if not response.ok:
+        raise RuntimeError(f"Local vision reviewer HTTP {response.status_code}: {response.text[:1200]}")
+    payload=response.json()
+    value=payload.get("message",{}).get("content","")
     start,end=value.find("{"),value.rfind("}")
     if start<0 or end<start:
         raise ValueError("Vision reviewer returned invalid JSON")
     return json.loads(value[start:end+1])
-
 def review_reel(video, story, script, outdir):
     data=probe(video)
     streams=data.get("streams",[])
