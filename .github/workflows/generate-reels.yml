@@ -40,6 +40,10 @@ jobs:
           done
           curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
           ollama pull qwen2.5vl:3b
+          # Additional vision backups: try compact models before larger alternatives.
+          ollama pull qwen3-vl:2b || echo 'WARNING: qwen3-vl backup unavailable'
+          ollama pull gemma3:4b || echo 'WARNING: gemma3 backup unavailable'
+          ollama pull minicpm-v || echo 'WARNING: minicpm-v backup unavailable'
           # Backups are best-effort: a mirror/model outage must not block the primary.
           ollama pull moondream:1.8b || echo 'WARNING: vision backup unavailable; primary remains enabled'
           ollama pull qwen2.5:3b || echo 'WARNING: text backup unavailable; primary remains enabled'
@@ -54,7 +58,7 @@ jobs:
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
           REVIEW_API_KEY: ollama-local
           REVIEW_MODEL: qwen2.5vl:3b
-          REVIEW_MODELS: qwen2.5vl:3b,moondream:1.8b
+          REVIEW_MODELS: qwen2.5vl:3b,qwen3-vl:2b,gemma3:4b,minicpm-v,moondream:1.8b
           KOKORO_VOICE: af_heart
           MAX_STORIES: "1"
           MAX_RENDER_ATTEMPTS: "3"
