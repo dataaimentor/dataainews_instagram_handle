@@ -92,10 +92,10 @@ jobs:
               "Inspect the failed job logs and failure artifact before changing production settings."
             ].join("\n");
             const existing = await github.rest.issues.listForRepo({
-              ...context.repo, state: "open", labels: "automation-alert", per_page: 100
+              ...context.repo, state: "open", per_page: 100
             });
             if (!existing.data.some(issue => issue.title.startsWith("Data AI News pipeline failed"))) {
               await github.rest.issues.create({
-                ...context.repo, title, body, labels: ["automation-alert"]
+                ...context.repo, title, body
               });
             }
