@@ -50,6 +50,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Generate and review one daily reel
+        id: generate
         env:
           LLM_BASE_URL: http://127.0.0.1:11434/v1
           LLM_API_KEY: ollama-local
@@ -69,11 +70,11 @@ jobs:
         with:
           name: data-ai-news-reel-${{ github.run_id }}
           path: |
-            archive/*/reel.mp4
-            archive/*/script.txt
-            archive/*/sources.json
-            archive/*/captions.ass
-            archive/*/review.json
+            ${{ steps.generate.outputs.archive_dir }}/reel.mp4
+            ${{ steps.generate.outputs.archive_dir }}/script.txt
+            ${{ steps.generate.outputs.archive_dir }}/sources.json
+            ${{ steps.generate.outputs.archive_dir }}/captions.ass
+            ${{ steps.generate.outputs.archive_dir }}/review.json
           if-no-files-found: error
           retention-days: 30
       - name: Upload failure diagnostics
