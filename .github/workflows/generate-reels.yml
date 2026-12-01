@@ -24,7 +24,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
-          key: ollama-qwen2.5vl-3b-v1
+          key: ollama-model-fallbacks-v2
       - name: Install system packages
         run: |
           sudo apt-get update
