@@ -52,6 +52,10 @@ def main():
             shutil.copy2(os.path.join(attempt_dir,"captions.ass"),os.path.join(folder,"captions.ass"))
             shutil.copy2(os.path.join(attempt_dir,"review.json"),os.path.join(folder,"review.json"))
             print("APPROVED:",folder)
+            output_path=os.getenv("GITHUB_OUTPUT")
+            if output_path:
+                with open(output_path,"a",encoding="utf-8") as output:
+                    output.write(f"archive_dir={folder}\\n")
             return
         # Retry with a clean independent render. Do not publish an unapproved reel.
         time.sleep(2)
