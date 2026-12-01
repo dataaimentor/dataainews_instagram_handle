@@ -1,0 +1,41 @@
+name: Generate Data AI News reels
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *' # 09:00 IST
+permissions:
+  contents: write
+concurrency:
+  group: dataai-news-reels
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate and archive reels
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          MAX_STORIES: '3'
+        run: python scripts/run_pipeline.py
+      - name: Commit archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add archive/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: archive generated Data AI News reels"
+            git push
+          else
+            echo 'No new reel artifacts to commit.'
+          fi
