@@ -1,0 +1,11 @@
+{
+  "title": "How Standard Bank Group automates AI risk assessment for generative AI",
+  "link": "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/",
+  "summary": "Standard Bank Group automated the evidence behind its generative AI approval gates. Working with AWS Professional Services, the bank built an assessment in its own AWS account that scores each use case against international AI standards and its own policies using LLM-as-a-judge on Amazon Bedrock, giving risk committees consistent, traceable evidence.",
+  "published": "2026-11-20T20:37:31+00:00",
+  "source": "AWS Machine Learning Blog",
+  "topics": [
+    "cloud",
+    "AI"
+  ]
+}
