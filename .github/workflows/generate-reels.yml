@@ -11,17 +11,19 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
       - name: Install system packages
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-      - name: Generate and archive reels
+      - name: Generate, review and archive one daily reel
         env:
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -30,16 +32,26 @@ jobs:
           REVIEW_BASE_URL: ${{ secrets.REVIEW_BASE_URL }}
           REVIEW_API_KEY: ${{ secrets.REVIEW_API_KEY }}
           REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
-          MAX_STORIES: '3'
+          MAX_REVIEW_ATTEMPTS: '3'
         run: python scripts/run_pipeline.py
-      - name: Commit archive
+      - name: Commit approved and rejected review reports
+        if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add archive/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: archive generated Data AI News reels"
+            git commit -m "chore: archive daily reel and quality report"
             git push
           else
-            echo 'No new reel artifacts to commit.'
+            echo 'No archive changes to commit.'
           fi
+      - name: Critical failure summary
+        if: failure()
+        run: |
+          echo "::error::Data AI News daily reel pipeline failed. Check this workflow run and archive/rejected review.json."
+          {
+            echo "## Data AI News — critical pipeline failure"
+            echo "The daily reel was not approved. No Instagram publishing was attempted."
+            echo "Inspect the failed step and archive/rejected review report."
+          } >> "$GITHUB_STEP_SUMMARY"

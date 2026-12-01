@@ -1,0 +1,17 @@
+daily_reels: 1
+schedule:
+  timezone: Asia/Kolkata
+  local_time: "09:00"
+quality:
+  max_attempts: 3
+  on_final_failure: fail_closed
+  publish_unreviewed: false
+budget:
+  paid_apis_allowed: false
+  free_compute_only: true
+notifications:
+  level: critical
+publishing:
+  enabled: false
+  provider: meta_graph_api
+  credentials_configured: false
