@@ -1,0 +1,42 @@
+from __future__ import annotations
+import base64, html, json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from design_system import design_for_date
+ROOT=Path(__file__).resolve().parents[1]
+def esc(v): return html.escape(str(v if v is not None else ''))
+def uri(path,mime): return 'data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()
+def render_html(story,index,date,logo_data,fonts):
+ from datetime import date as dtdate
+ label=dtdate.fromisoformat(date).strftime('%-d %b %Y').upper()
+ design=design_for_date(date); p=design['palette']; navy=p['navy']; purple=p['purple']; cover=index==0; end=index==9
+ brand=f'<div class="brand"><img src="{logo_data}"><b>Data AI <i>News</i></b></div>'
+ if cover:
+  teasers=''.join(f'<div class="teaser c{i%3}"><b>0{i+1}</b>{esc(s["headline"])}</div>' for i,s in enumerate(story['teasers'][:3]))
+  body=f'<header>{brand}<label>NEWS ROUNDUP · {label}</label></header><h1><span>8 Data &amp; AI</span><br>Stories You<br>Can’t <em>Skip</em></h1><p class="subtitle">{esc(story.get("subtitle") or "The most useful shifts in data, AI and cloud — explained simply.")}</p><div class="lower"><img class="cover-logo" src="{logo_data}"><section><small>TODAY’S TOP STORIES</small>{teasers}</section></div><footer>Data · AI · Cloud · Industry Updates <strong>Swipe →</strong></footer>'
+ elif end:
+  body=f'<header>{brand}</header><img class="end-logo" src="{logo_data}"><h1 class="end-title">Which story<br><em>surprised you?</em></h1><p class="end-sub">Drop the slide number in the comments.</p><div class="prompts"><b>Save this post for your next interview or standup</b><b>Share it with a teammate who missed the news</b></div><strong class="follow">Follow Data AI News</strong>'
+ else:
+  bullets=story.get('bullets',[])[:3]; kind=story.get('visual_type','bullets')
+  if kind=='flow': visual='<div class="flow">'+''.join(f'<div class="step c{i%3}"><b>{i+1}</b>{esc(x)}</div>'+('<span>→</span>' if i<2 else '') for i,x in enumerate(bullets))+'</div>'
+  elif kind=='cards': visual='<div class="cards">'+''.join(f'<article class="c{i%3}"><b>0{i+1}</b><p>{esc(x)}</p></article>' for i,x in enumerate(bullets))+'</div>'
+  else: visual='<ul>'+''.join(f'<li>{esc(x)}</li>' for x in bullets)+'</ul>'
+  stat=f'<aside><b>{esc(story["stat"])}</b><small>{esc(story.get("stat_label") or "reported by source")}</small></aside>' if story.get('stat') else ''
+  body=f'<header>{brand}<label>{esc(story["category"])} · {esc(story["date"])}</label></header><h1 class="story-title">{esc(story["headline"])}</h1><div class="summary">{esc(story["summary"])}{stat}</div><main><small>THE BREAKDOWN</small>{visual}</main><div class="why"><b>Why it matters:</b> {esc(story["why_it_matters"])}</div><footer><span>{esc(story["date"])}</span><span>Source: {esc(story["source_name"])}</span><strong>Swipe →</strong></footer>'
+ layout=design['layout_cycle'][max(0,index-1)%8]
+ layout_extra={'split':'main{border-radius:8px 36px 8px 36px}', 'timeline':'main{border-style:dashed}', 'cards':'main{background:'+p['panel']+'}', 'quote':'.story-title{font-style:italic}', 'diagram':'main{border-width:8px 3px 3px 8px}', 'dashboard':'main{box-shadow:14px 14px 0 '+p['accent']+'}', 'editorial':'.story-title{letter-spacing:-3px}', 'stacked':'.why{border:3px dashed '+p['accent']+'}'}.get(layout,'')
+ return f'''<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{{font-family:CN;src:url(data:font/otf;base64,{fonts['regular']})}}@font-face{{font-family:CN;src:url(data:font/otf;base64,{fonts['bold']});font-weight:700}}
+*{{box-sizing:border-box}}html,body{{margin:0;width:1080px;height:1350px}}body{{font-family:CN,'Comic Sans MS',sans-serif;color:{navy};background:#fff}}.page{{width:1080px;height:1350px;padding:38px 64px;position:relative;overflow:hidden}}header{{height:82px;display:flex;align-items:center;justify-content:space-between}}.brand{{display:flex;align-items:center;gap:12px;border:3px solid {navy};border-radius:46px;padding:5px 18px 5px 6px;font-size:27px}}.brand img{{width:58px;height:58px;object-fit:contain;border-radius:50%}}.brand i{{color:{purple};font-style:normal}}label{{background:{navy};color:white;border-radius:30px;padding:14px 22px;font-size:21px}}h1{{font-size:84px;line-height:1.0;margin:34px 0 18px}}h1 span,h1 em{{color:{purple};font-style:normal}}.subtitle{{font-size:30px;line-height:1.25;margin:0}}.lower{{display:grid;grid-template-columns:480px 1fr;gap:40px;align-items:center;margin-top:30px}}.cover-logo{{width:440px;height:440px;object-fit:contain;border:8px solid {navy};border-radius:50%}}small{{color:{purple};font-size:19px;letter-spacing:1.5px;font-weight:bold}}.teaser{{display:flex;gap:12px;align-items:center;padding:17px;border:3px solid {navy};border-radius:20px;margin:12px 0;font-size:26px;min-height:95px}}.teaser b{{color:{purple}}}.c0{{background:{p['yellow']}}}.c1{{background:{p['blue']}}}.c2{{background:{p['pinks']}}}.c3{{background:{p['accent']}}}.story-title{{font-size:72px;color:{purple};line-height:1.02;margin:34px 0 18px;max-width:930px}}.summary{{font-size:30px;line-height:1.25;height:160px;display:flex;gap:20px;align-items:flex-start;overflow:hidden}}aside{{flex:0 0 230px;background:{p['yellow']};border:4px solid {navy};border-radius:20px;padding:17px;text-align:center;display:flex;flex-direction:column}}aside b{{font-size:44px}}main{{height:585px;border:5px solid {navy};border-radius:28px;padding:48px 34px;position:relative;display:flex;justify-content:center;flex-direction:column}}main>small{{position:absolute;top:20px;left:30px}}ul{{padding-left:35px;font-size:34px;line-height:1.3}}li{{margin:23px 0}}.flow{{display:flex;align-items:center;gap:8px}}.step{{flex:1;min-height:215px;border:4px solid {navy};border-radius:22px;padding:20px 13px;text-align:center;font-size:25px;display:flex;flex-direction:column;justify-content:center}}.step b{{font-size:34px;color:{purple};margin-bottom:12px}}.flow>span{{font-size:34px;color:#D13A1F}}.cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}.cards article{{min-height:270px;border:4px solid {navy};border-radius:20px;padding:20px}}.cards article b{{font-size:30px;color:{purple}}}.cards p{{font-size:27px;line-height:1.2}}.why{{margin-top:18px;background:{p['panel']};border-radius:22px;padding:17px 22px;min-height:100px;font-size:26px;line-height:1.2}}.why b{{color:{purple}}}footer{{position:absolute;bottom:34px;left:64px;right:64px;border-top:2px solid {navy};padding-top:18px;display:flex;justify-content:space-between;font-size:23px}}footer strong{{color:{purple}}}.cover footer{{font-size:26px}}.cover footer strong,.follow{{background:{purple};color:white;border-radius:40px;padding:15px 28px}}.end-logo{{width:390px;height:390px;object-fit:contain;border:8px solid {navy};border-radius:50%;margin:25px auto 0;display:block}}.end-title{{text-align:center;font-size:74px;margin:22px 0}}.end-sub{{font-size:30px;text-align:center}}.prompts{{margin-top:75px;display:grid;gap:16px}}.prompts b{{border:4px solid {navy};border-radius:18px;padding:18px;font-size:30px;background:{p['yellow']}}}.prompts b+ b{{background:{p['blue']}}}.follow{{display:block;text-align:center;font-size:38px;margin:70px auto 0;width:max-content}}{layout_extra}
+</style></head><body><div class="page {'cover' if cover else ('ending' if end else 'story')}">{body}</div></body></html>'''
+def render_carousel(data_path,output_dir,logo_path=None):
+ data=json.loads(Path(data_path).read_text()); root=Path(__file__).resolve().parents[1]; logo=Path(logo_path) if logo_path else root/'assets'/'logo.jpeg'
+ if not logo.exists(): raise FileNotFoundError('Brand logo missing at assets/logo.jpeg')
+ logo_data=uri(logo,'image/jpeg'); fd=root/'assets'/'fonts'; fonts={k:base64.b64encode((fd/f).read_bytes()).decode() for k,f in {'regular':'ComicNeue-Regular.otf','bold':'ComicNeue-Bold.otf'}.items()}
+ slides=[{'teasers':data['stories'][:3],'subtitle':data.get('cover_subtitle')},*data['stories'],{}]; output_dir=Path(output_dir); output_dir.mkdir(parents=True,exist_ok=True)
+ with sync_playwright() as p:
+  browser=p.chromium.launch(headless=True); page=browser.new_page(viewport={'width':1080,'height':1350})
+  for i,s in enumerate(slides):
+   page.set_content(render_html(s,i,data['date'],logo_data,fonts)); page.evaluate('document.fonts.ready'); page.screenshot(path=str(output_dir/f'slide-{i+1:02d}.jpg'),type='jpeg',quality=94)
+  browser.close()
+ return sorted(output_dir.glob('slide-*.jpg'))
