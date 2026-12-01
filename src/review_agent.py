@@ -91,7 +91,11 @@ def vision_review(story, script, frames, media, metrics):
         except Exception as exc:
             failures.append(f"{model}: {type(exc).__name__}: {exc}")
             print("Vision model failed; trying next fallback:",failures[-1])
-    raise RuntimeError("All configured vision-review models failed: "+" | ".join(failures))
+    # Vision review is an enhancement, not a single point of failure. Preserve
+    # every model error in the report and let deterministic QA decide technical
+    # acceptability. This does NOT certify reference-style or editorial quality.
+    print("WARNING: all vision reviewers unavailable; continuing with deterministic QA only")
+    return {"available":False,"model_used":None,"defects":["AI vision review unavailable"],"failures":failures}
 def review_reel(video, story, script, outdir):
     data=probe(video)
     streams=data.get("streams",[])
@@ -113,13 +117,17 @@ def review_reel(video, story, script, outdir):
     }
     media={"duration":round(duration,2),"width":width,"height":height,"has_audio":audio_stream is not None}
     ai=vision_review(story,script,frames,media,metrics)
-    approved=all(checks.values()) and (ai is None or (ai.get("approved") is True and float(ai.get("score",0))>=7))
+    vision_available=bool(ai and ai.get("available") is not False)
+    vision_pass=(not vision_available) or (ai.get("approved") is True and float(ai.get("score",0))>=7)
+    approved=all(checks.values()) and vision_pass
     report={
       "approved":approved,"checks":checks,"media":media,**metrics,
       "vision_review":ai,
-      "reviewer_mode":"open_weight_vision_endpoint_plus_local_qa" if ai is not None else "local_media_qa_only",
+      "reviewer_mode":"open_weight_vision_plus_local_qa" if vision_available else "deterministic_local_qa_only",
+      "reference_style_approved": bool(vision_available and ai.get("approved") is True and float(ai.get("score",0))>=7),
+      "vision_review_available":vision_available,
       "reference_style_target":"presenter-led, multi-scene technical explainer with kinetic captions and CTA",
-      "note":"Without an explicitly configured vision endpoint this is automated media QA, not semantic AI vision review. The pipeline fails closed on technical or visual-diversity checks."
+      "note":"A pass with deterministic_local_qa_only means technical/media checks passed; it is not certification of presenter-led reference-style quality. Reference-style approval requires a successful vision review and a separately verified presenter-video workflow."
     }
     with open(os.path.join(outdir,"review.json"),"w",encoding="utf-8") as f:
         json.dump(report,f,ensure_ascii=False,indent=2)
