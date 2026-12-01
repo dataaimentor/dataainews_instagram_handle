@@ -5,13 +5,18 @@ This repository produces one source-grounded Data/AI/Cloud news reel per day. In
 ## Daily pipeline
 
 1. Fetch and rank recent RSS stories.
-2. Generate a short explainer script using an ordered Ollama model fallback chain: Qwen2.5-VL 3B, then Qwen2.5 3B.
-3. Generate narration locally with Kokoro TTS.
-4. Render six distinct 9:16 motion-graphic scenes with kinetic captions and branded diagrams.
-5. Run deterministic FFmpeg/Pillow media QA independently, then try an ordered optional vision-review chain: Qwen2.5-VL 3B, Qwen3-VL 2B, Gemma 3 4B, MiniCPM-V and Moondream 1.8B.
-6. Retry failed renders up to three times. If all attempts fail, stop and do not mark the reel approved.
-7. Upload the approved reel package as a GitHub Actions artifact.
-8. Create a GitHub issue notification on critical workflow failure.
+2. Generate a structured editorial plan with an ordered local Ollama model fallback chain. The plan contains three hook options, a selected hook, source-grounded narration, six ordered scenes, concise overlays, and a detailed AI video-generation prompt for every scene.
+3. Validate the editorial JSON and reject incomplete scene plans or narration outside the configured word-count range.
+4. Generate narration locally with Kokoro TTS.
+5. Render six distinct 9:16 motion-graphic scenes using the selected hook and storyboard headlines/overlays.
+6. Run deterministic FFmpeg/Pillow media QA independently, including a storyboard-prompt completeness check, then try an ordered optional vision-review chain.
+7. Retry failed renders up to three times. If all attempts fail, stop and do not mark the reel approved.
+8. Upload the approved reel, script, source record, captions, review and editorial plan (including scene-level video prompts) as a GitHub Actions artifact.
+9. Create a GitHub issue notification on critical workflow failure.
+
+## Editorial plan and AI video prompts
+
+Each run writes `editorial_plan.json` alongside the reel. It includes the editorial angle, three hook options, selected hook, narration, six ordered scene briefs, per-scene visual descriptions, overlay text, evidence requirements, and standalone 9:16 video-generation prompts. These prompts are production assets for a compatible video model; this workflow does not currently call a third-party video-generation service. The current renderer remains graphics-based and uses the storyboard's hook/headlines/overlays. Real product interfaces must be supplied as verified source assets, never fabricated by a video model.
 
 ## Model and cost design
 
