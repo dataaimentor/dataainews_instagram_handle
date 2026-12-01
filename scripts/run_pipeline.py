@@ -55,7 +55,7 @@ def main():
             output_path=os.getenv("GITHUB_OUTPUT")
             if output_path:
                 with open(output_path,"a",encoding="utf-8") as output:
-                    output.write(f"archive_dir={folder}\\n")
+                    output.write(f"archive_dir={folder}\n")
             return
         # Retry with a clean independent render. Do not publish an unapproved reel.
         time.sleep(2)
