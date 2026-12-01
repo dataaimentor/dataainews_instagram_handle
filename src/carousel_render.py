@@ -1,0 +1,39 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from design_system import design_for_date
+import html, json
+ROOT=Path(__file__).resolve().parents[1]
+def e(x): return html.escape(str(x if x is not None else ''))
+def render_one(data,i,logo):
+ date=data['date']; p=design_for_date(date)['palette']; stories=data['stories']; cover=i==0; end=i==9
+ logo_html=f'<img src="{logo}" class="logo">' if logo else '<span class="logo-text">DA<br>NEWS</span>'
+ badge=f'<div class="brand">{logo_html}<b>Data AI <i>News</i></b></div>'
+ header=f'<header>{badge}<label>{date if cover or end else e(stories[i-1]["category"]+" · "+stories[i-1]["date"])}</label></header>'
+ if cover:
+  teas=''.join(f'<div class="note n{j%3}"><b>0{j+1}</b>{e(s["headline"])}</div>' for j,s in enumerate(stories[:3]))
+  content=f'{header}<h1><span>8 Data &amp; AI</span><br>Stories You<br>Can’t <em>Skip</em></h1><p class="sub">{e(data.get("cover_subtitle") or "The biggest moves in data, AI and cloud — decoded.")}</p><div class="cover-grid"><div class="hero-logo">{logo_html}</div><section><small>TODAY’S TOP STORIES</small>{teas}</section></div><footer>Data · AI · Cloud · Industry Updates <b>Swipe →</b></footer>'
+ elif end:
+  content=f'{header}<div class="end-logo">{logo_html}</div><h1 class="end-title">Which story<br><em>surprised you?</em></h1><p class="sub center">Drop the slide number in the comments.</p><div class="prompts"><div class="note n1">Save this post for your next interview or standup</div><div class="note n2">Share it with a teammate who missed the news</div></div><div class="follow">Follow Data AI News</div>'
+ else:
+  s=stories[i-1]; bullets=s['bullets']; typ=s.get('visual_type','bullets')
+  if typ=='flow': visual='<div class="flow">'+''.join(f'<div class="step n{j%3}"><b>{j+1}</b>{e(x)}</div>'+('<span>→</span>' if j<2 else '') for j,x in enumerate(bullets))+'</div>'
+  elif typ=='cards': visual='<div class="cards">'+''.join(f'<article class="note n{j%3}"><b>0{j+1}</b><p>{e(x)}</p></article>' for j,x in enumerate(bullets))+'</div>'
+  else: visual='<ul>'+''.join(f'<li>{e(x)}</li>' for x in bullets)+'</ul>'
+  stat=f'<aside><strong>{e(s["stat"])}</strong><small>{e(s.get("stat_label") or "reported by source")}</small></aside>' if s.get('stat') else ''
+  layout=design_for_date(date)['layout_cycle'][(i-1)%8]
+  content=f'{header}<h1 class="story-title">{e(s["headline"])}</h1><div class="summary">{e(s["summary"])}{stat}</div><main class="layout-{layout}"><small>THE BREAKDOWN</small>{visual}</main><div class="why"><b>Why it matters:</b> {e(s["why_it_matters"])}</div><footer><span>{e(s["date"])}</span><span>Source: {e(s["source_name"])}</span><b>Swipe →</b></footer>'
+ return f'''<!doctype html><html><head><meta charset="utf-8"><style>
+*{{box-sizing:border-box}}@font-face{{font-family:ComicNeue;src:local('Comic Neue'),local('Comic Sans MS')}}html,body{{margin:0;width:1080px;height:1350px}}body{{font-family:ComicNeue,'Trebuchet MS',cursive;color:{p['navy']};background:#fff}}.page{{width:1080px;height:1350px;padding:34px 64px;position:relative;overflow:hidden}}header{{height:82px;display:flex;justify-content:space-between;align-items:center}}.brand{{display:flex;align-items:center;gap:10px;border:3px solid {p['navy']};border-radius:50px;padding:5px 18px 5px 6px;font-size:28px}}.brand i{{color:{p['purple']};font-style:normal}}.logo{{width:58px;height:58px;object-fit:contain;border-radius:50%}}.logo-text{{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:{p['accent']};font-size:17px;font-weight:bold}}label{{background:{p['navy']};color:#fff;border-radius:35px;padding:14px 22px;font-size:21px}}h1{{font-size:88px;line-height:1;margin:32px 0 17px}}h1 span,h1 em{{color:{p['purple']};font-style:normal}}.sub{{font-size:30px;line-height:1.24;margin:0}}.cover-grid{{display:grid;grid-template-columns:470px 1fr;gap:38px;align-items:center;margin-top:28px}}.hero-logo{{height:435px;width:435px;border:8px solid {p['navy']};border-radius:50%;display:grid;place-items:center;overflow:hidden}}.hero-logo .logo{{width:100%;height:100%}}small{{display:block;color:{p['purple']};font-size:19px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}}.note{{border:3px solid {p['navy']};border-radius:20px;padding:19px 22px;font-size:27px;margin:12px 0;min-height:88px;display:flex;align-items:center;gap:14px}}.note b{{color:{p['purple']};font-size:25px}}.n0{{background:{p['yellow']}}}.n1{{background:{p['blue']}}}.n2{{background:{p['pinks']}}}footer{{position:absolute;bottom:36px;left:64px;right:64px;border-top:3px solid {p['navy']};padding-top:18px;display:flex;align-items:center;justify-content:space-between;font-size:24px}}footer b{{color:{p['purple']}}}.story-title{{font-size:72px;color:{p['purple']};max-width:900px;line-height:1.02;margin:30px 0 18px}}.summary{{display:flex;align-items:flex-start;gap:20px;height:155px;font-size:29px;line-height:1.23;overflow:hidden}}aside{{flex:0 0 240px;background:{p['yellow']};border:4px solid {p['navy']};border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center}}aside strong{{font-size:42px}}main{{height:590px;border:5px solid {p['navy']};border-radius:28px;position:relative;padding:47px 32px;display:flex;justify-content:center;flex-direction:column}}main>small{{position:absolute;top:20px;left:28px}}.flow{{display:flex;align-items:center;gap:8px}}.step{{flex:1;min-height:210px;border:3px solid {p['navy']};border-radius:22px;padding:17px 12px;text-align:center;font-size:25px;display:flex;flex-direction:column;justify-content:center}}.step b{{color:{p['purple']};font-size:34px;margin-bottom:10px}}.flow>span{{font-size:32px;color:{p['accent']}}}.cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}}.cards article{{display:block;min-height:280px}}.cards p{{font-size:27px;line-height:1.2}}ul{{font-size:33px;line-height:1.3;padding-left:42px}}li{{margin:22px 0}}.why{{margin-top:18px;min-height:100px;background:{p['panel']};border-radius:22px;padding:18px 22px;font-size:25px;line-height:1.2}}.why b{{color:{p['purple']}}}.layout-timeline{{border-style:dashed}}.layout-cards{{background:{p['panel']}}}.layout-quote{{border-radius:70px 18px 70px 18px}}.layout-diagram{{border-width:8px 3px 3px 8px}}.layout-dashboard{{box-shadow:13px 13px 0 {p['accent']}}}.layout-editorial{{border-radius:5px}}.layout-stacked{{border-style:double}}.end-logo{{width:390px;height:390px;border:8px solid {p['navy']};border-radius:50%;overflow:hidden;margin:35px auto 20px;display:grid;place-items:center}}.end-logo .logo{{width:100%;height:100%}}.end-title{{text-align:center;font-size:76px;margin:15px 0}}.center{{text-align:center}}.prompts{{margin-top:65px}}.follow{{margin:65px auto 0;background:{p['purple']};color:#fff;border-radius:60px;text-align:center;padding:20px 55px;width:max-content;font-size:38px}}
+</style></head><body><div class="page">{content}</div></body></html>'''
+def render_carousel(data_path,output_dir,logo_path=None):
+ data=json.loads(Path(data_path).read_text()); root=Path(__file__).resolve().parents[1]; lp=Path(logo_path) if logo_path else root/'assets'/'logo.jpeg'; logo=None
+ if lp.exists():
+  import base64
+  logo='data:image/jpeg;base64,'+base64.b64encode(lp.read_bytes()).decode()
+ slides=[{'teasers':data['stories'][:3]},*data['stories'],{}]; out=Path(output_dir); out.mkdir(parents=True,exist_ok=True)
+ with sync_playwright() as p:
+  browser=p.chromium.launch(headless=True); page=browser.new_page(viewport={'width':1080,'height':1350})
+  for i,s in enumerate(slides):
+   page.set_content(render_one(data if i in (0,9) else {'date':data['date'],'stories':data['stories']},i,logo)); page.evaluate('document.fonts.ready'); page.screenshot(path=str(out/f'slide-{i+1:02d}.jpg'),type='jpeg',quality=94)
+  browser.close()
+ return sorted(out.glob('slide-*.jpg'))
