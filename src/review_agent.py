@@ -31,12 +31,11 @@ def frame_metrics(paths):
     return {"frame_diversity":round(sum(scores)/len(scores),4),"distinct_frames":distinct+1}
 
 def vision_review(story, script, frames, media, metrics):
-    # Native Ollama multimodal API is more reliable for local vision models
-    # than the OpenAI-compatible image_url adapter.
+    """Try local open-weight vision models in order; return first valid review."""
     base=os.getenv("REVIEW_BASE_URL","").rstrip("/")
     key=os.getenv("REVIEW_API_KEY","")
-    model=os.getenv("REVIEW_MODEL","")
-    if not (base and key and model):
+    models=[m.strip() for m in os.getenv("REVIEW_MODELS",os.getenv("REVIEW_MODEL","")).split(",") if m.strip()]
+    if not (base and key and models):
         return None
     import base64, requests
     prompt=(
@@ -53,21 +52,30 @@ def vision_review(story, script, frames, media, metrics):
     for path in frames[:6]:
         with open(path,"rb") as f:
             images.append(base64.b64encode(f.read()).decode())
-    # Workflow points REVIEW_BASE_URL at the local Ollama server.
     api_root=base[:-3] if base.endswith("/v1") else base
-    response=requests.post(api_root+"/api/chat",
-      headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},
-      json={"model":model,"stream":False,"format":"json",
-            "messages":[{"role":"user","content":prompt,"images":images}]},
-      timeout=180)
-    if not response.ok:
-        raise RuntimeError(f"Local vision reviewer HTTP {response.status_code}: {response.text[:1200]}")
-    payload=response.json()
-    value=payload.get("message",{}).get("content","")
-    start,end=value.find("{"),value.rfind("}")
-    if start<0 or end<start:
-        raise ValueError("Vision reviewer returned invalid JSON")
-    return json.loads(value[start:end+1])
+    failures=[]
+    for model in models:
+        try:
+            response=requests.post(api_root+"/api/chat",
+              headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},
+              json={"model":model,"stream":False,"format":"json",
+                    "messages":[{"role":"user","content":prompt,"images":images}]},
+              timeout=180)
+            if not response.ok:
+                raise RuntimeError(f"HTTP {response.status_code}: {response.text[:700]}")
+            payload=response.json()
+            value=payload.get("message",{}).get("content","")
+            start,end=value.find("{"),value.rfind("}")
+            if start<0 or end<start:
+                raise ValueError("Vision reviewer returned invalid JSON")
+            result=json.loads(value[start:end+1])
+            result["model_used"]=model
+            print(f"Vision review completed with model: {model}")
+            return result
+        except Exception as exc:
+            failures.append(f"{model}: {type(exc).__name__}: {exc}")
+            print("Vision model failed; trying next fallback:",failures[-1])
+    raise RuntimeError("All configured vision-review models failed: "+" | ".join(failures))
 def review_reel(video, story, script, outdir):
     data=probe(video)
     streams=data.get("streams",[])
