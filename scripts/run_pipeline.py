@@ -37,6 +37,7 @@ def main():
         attempt_dir=os.path.join(folder,f"attempt_{attempt}")
         os.makedirs(attempt_dir,exist_ok=True)
         print(f"Render/review attempt {attempt}/{max_attempts}")
+        os.environ["RENDER_VARIANT"] = str(attempt - 1)
         video=render(story,script,attempt_dir,voice)
         report=review_reel(video,story,script,attempt_dir)
         report["attempt"]=attempt
