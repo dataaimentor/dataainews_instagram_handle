@@ -151,7 +151,8 @@ def make_scenes(story, script, outdir, variant=0):
     return scenes
 
 def render(story, script, outdir, voice_path=None):
-    variant = int(os.getenv("RENDER_VARIANT", "0"))\n    scenes = make_scenes(story, script, outdir, variant)
+    variant = int(os.getenv("RENDER_VARIANT", "0"))
+    scenes = make_scenes(story, script, outdir, variant)
     ass = os.path.join(outdir, "captions.ass")
     if voice_path and os.path.exists(voice_path):
         probe = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",voice_path],capture_output=True,text=True,check=True)
