@@ -70,7 +70,7 @@ def vision_review(story, script, frames, media, metrics):
                     buffer=BytesIO()
                     image.save(buffer,format="JPEG",quality=62,optimize=True)
                     images.append(base64.b64encode(buffer.getvalue()).decode())
-            context_size=4096 if "moondream" in model.lower() else 8192
+            context_size=4096 if "moondream" in model.lower() else (8192 if "qwen2.5vl" in model.lower() else 8192)
             response=requests.post(api_root+"/api/chat",
               headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},
               json={"model":model,"stream":False,"format":"json",
