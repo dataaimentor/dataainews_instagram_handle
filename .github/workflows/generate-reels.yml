@@ -49,6 +49,8 @@ jobs:
           ollama pull qwen2.5:3b || echo 'WARNING: text backup unavailable; primary remains enabled'
       - name: Install Python dependencies
         run: pip install -r requirements.txt
+      - name: Run editorial planner unit tests
+        run: python -m unittest discover -s tests -v
       - name: Generate and review one daily reel
         id: generate
         env:
