@@ -1,0 +1,93 @@
+name: Publish prepared Data AI News carousel assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_url:
+        description: "Public HTTPS URL to the carousel ZIP (10 JPEGs + caption.md, sources.md, manifest.json)"
+        required: true
+        type: string
+      publish_date:
+        description: "Publication date (YYYY-MM-DD); defaults to today UTC"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-ai-news-carousel-assets
+  cancel-in-progress: false
+
+jobs:
+  upload-carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and validate package
+        env:
+          PACKAGE_URL: ${{ inputs.package_url }}
+          PUBLISH_DATE: ${{ inputs.publish_date }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, re, urllib.parse, urllib.request
+          url = os.environ["PACKAGE_URL"]
+          parsed = urllib.parse.urlparse(url)
+          if parsed.scheme != "https" or not parsed.netloc:
+              raise SystemExit("package_url must be a public HTTPS URL")
+          req = urllib.request.Request(url, headers={"User-Agent": "dataaimentor-carousel-ingest"})
+          with urllib.request.urlopen(req, timeout=60) as response, open("/tmp/carousel.zip", "wb") as out:
+              out.write(response.read())
+          date = os.environ.get("PUBLISH_DATE", "").strip()
+          if date and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+              raise SystemExit("publish_date must use YYYY-MM-DD")
+          with open("/tmp/publish_date", "w") as f:
+              f.write(date)
+          PY
+          mkdir -p /tmp/carousel
+          unzip -q /tmp/carousel.zip -d /tmp/carousel
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json, os
+          root = Path("/tmp/carousel")
+          files = list(root.rglob("slide-*.jpg")) + list(root.rglob("slide-*.jpeg"))
+          by_name = {p.name for p in files}
+          expected = {f"slide-{i:02d}.jpg" for i in range(1, 11)}
+          if by_name != expected:
+              raise SystemExit(f"Expected exactly slide-01.jpg..slide-10.jpg; found: {sorted(by_name)}")
+          for p in files:
+              if p.stat().st_size > 8 * 1024 * 1024:
+                  raise SystemExit(f"{p.name} exceeds 8MB")
+              with Image.open(p) as im:
+                  if im.size != (1080, 1350) or im.format != "JPEG":
+                      raise SystemExit(f"{p.name} must be a 1080x1350 JPEG")
+          for name in ("caption.md", "sources.md", "manifest.json"):
+              matches = list(root.rglob(name))
+              if not matches:
+                  raise SystemExit(f"Missing {name}")
+          manifest = json.loads(list(root.rglob("manifest.json"))[0].read_text())
+          print("Validated 10 carousel images and metadata.")
+          PY
+
+      - name: Commit dated carousel package
+        env:
+          PUBLISH_DATE_INPUT: ${{ inputs.publish_date }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DATE="$PUBLISH_DATE_INPUT"
+          if [ -z "$DATE" ]; then DATE="$(date -u +%F)"; fi
+          DEST="published/$DATE"
+          mkdir -p "$DEST"
+          find /tmp/carousel -type f \( -name 'slide-*.jpg' -o -name 'slide-*.jpeg' -o -name 'caption.md' -o -name 'sources.md' -o -name 'manifest.json' -o -name 'alt_text.txt' \) -exec cp {} "$DEST/" \;
+          test "$(find "$DEST" -maxdepth 1 -type f -name 'slide-*.jpg' | wc -l)" -eq 10
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Publish Data AI News carousel for $DATE"
+          git push
