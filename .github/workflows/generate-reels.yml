@@ -1,19 +1,25 @@
-name: Generate Data AI News reel
+name: Data AI News — Agentic Newsroom & Instagram Reels
 on:
   workflow_dispatch:
+    inputs:
+      model_profile:
+        description: Local open-model pool to load
+        required: true
+        type: choice
+        default: balanced
+        options: [balanced, expanded, research]
   schedule:
-    - cron: "30 3 * * *" # 09:00 Asia/Kolkata (UTC+5:30)
-    - cron: "30 15 * * *"
+    - cron: "30 3 * * *" # 09:00 IST daily
 permissions:
-  contents: read
+  contents: write
   issues: write
 concurrency:
-  group: dataai-news-reels
+  group: dataainews-agentic-newsroom
   cancel-in-progress: false
 jobs:
-  generate:
+  produce-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,92 +27,117 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: requirements.txt
-      - name: Cache local open-weight model
+      - name: Cache local open-weight models
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
-          key: ollama-model-fallbacks-v3
-      - name: Install system packages
+          key: dataainews-ollama-${{ inputs.model_profile || 'balanced' }}-v2
+      - name: Install media dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
-      - name: Install Ollama
-        run: curl -fsSL https://ollama.com/install.sh | sh
-      - name: Start local model server and download model if needed
+      - name: Install Ollama and start local inference server
         run: |
+          curl -fsSL https://ollama.com/install.sh | sh
           ollama serve >/tmp/ollama.log 2>&1 &
           for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            curl -fsS http://127.0.0.1:11434/api/tags >/dev/null && break
             sleep 2
           done
           curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
-          ollama pull qwen2.5vl:3b
-          # Additional vision backups: try compact models before larger alternatives.
-          ollama pull qwen3-vl:2b || echo 'WARNING: qwen3-vl backup unavailable'
-          ollama pull gemma3:4b || echo 'WARNING: gemma3 backup unavailable'
-          ollama pull minicpm-v || echo 'WARNING: minicpm-v backup unavailable'
-          # Backups are best-effort: a mirror/model outage must not block the primary.
-          ollama pull moondream:1.8b || echo 'WARNING: vision backup unavailable; primary remains enabled'
-          ollama pull qwen2.5:3b || echo 'WARNING: text backup unavailable; primary remains enabled'
+      - name: Download local open-model pool
+        env:
+          MODEL_PROFILE: ${{ inputs.model_profile || 'balanced' }}
+        run: |
+          ollama pull qwen3:4b
+          ollama pull granite3.3:2b
+          ollama pull phi4-mini:3.8b
+          if [[ "$MODEL_PROFILE" == "expanded" ]]; then
+            ollama pull qwen3:8b
+            ollama pull deepseek-r1:7b
+            ollama pull qwen3-vl:4b || echo "Optional larger vision reviewer unavailable"
+          elif [[ "$MODEL_PROFILE" == "research" ]]; then
+            ollama pull smollm2:1.7b
+            ollama pull olmo2:7b
+            ollama pull qwen2.5:7b
+            ollama pull mistral:7b
+          fi
+          ollama pull qwen3-vl:2b || echo "Optional Qwen vision reviewer unavailable"
+          ollama pull moondream:1.8b || echo "Optional Moondream vision reviewer unavailable"
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-      - name: Generate and review one daily reel
-        id: generate
+      - name: Validate newsroom Python and offline tests
+        run: |
+          python -m compileall -q src scripts tests
+          python -m unittest tests.test_agentic_newsroom -v
+      - name: Run multi-agent newsroom, render and QA
+        id: newsroom
         env:
-          LLM_BASE_URL: http://127.0.0.1:11434/v1
-          LLM_API_KEY: ollama-local
-          LLM_MODEL: qwen2.5vl:3b
-          LLM_MODELS: qwen2.5vl:3b,qwen2.5:3b
+          OLLAMA_HOST: http://127.0.0.1:11434
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_RESEARCH_USERNAMES: ${{ vars.INSTAGRAM_RESEARCH_USERNAMES }}
+          MODEL_PROFILE: ${{ inputs.model_profile || 'balanced' }}
+          NEWSROOM_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,qwen3:8b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b' || (inputs.model_profile == 'research' && 'smollm2:1.7b,olmo2:7b,qwen2.5:7b,mistral:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b') }}
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
-          REVIEW_API_KEY: ollama-local
-          REVIEW_MODEL: qwen2.5vl:3b
-          REVIEW_MODELS: qwen2.5vl:3b,qwen3-vl:2b,gemma3:4b,minicpm-v,moondream:1.8b
+          REVIEW_API_KEY: local-ollama
+          REVIEW_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3-vl:2b,qwen3-vl:4b,moondream:1.8b' || 'qwen3-vl:2b,moondream:1.8b' }}
           KOKORO_VOICE: af_heart
-          MAX_STORIES: "1"
+          NEWSROOM_MAX_ITEMS: "35"
           MAX_RENDER_ATTEMPTS: "3"
-        run: python scripts/run_pipeline.py
-      - name: Upload approved reel package
+        run: python scripts/run_agentic_pipeline.py
+      - name: Persist morning reel source history
         if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add history/reel_sources.json
+          if ! git diff --cached --quiet; then git commit -m "Record morning reel research sources $(date +%F)"; git push; fi
+      - name: Create public release asset for Meta video ingestion
+        id: release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="dataainews-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
+          gh release create "$TAG" "${{ steps.newsroom.outputs.archive_dir }}/reel.mp4#Data AI News Reel" \
+            --title "Data AI News Reel — $(date -u +%Y-%m-%d)" \
+            --notes "Approved by the multi-agent Data AI News newsroom. See the workflow artifact for source and QA reports."
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "video_url=https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
+      - name: Publish approved reel to Instagram
+        if: success() && vars.AUTO_PUBLISH == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          REEL_PUBLIC_URL: ${{ steps.release.outputs.video_url }}
+          NEWSROOM_PACKAGE: ${{ steps.newsroom.outputs.archive_dir }}/newsroom.json
+          META_GRAPH_VERSION: v23.0
+        run: |
+          if [[ -z "$INSTAGRAM_ACCESS_TOKEN" || -z "$INSTAGRAM_USER_ID" ]]; then
+            echo "AUTO_PUBLISH is enabled, but Instagram credentials are missing. Skipping posting."
+            exit 0
+          fi
+          python -m src.instagram_publisher
+      - name: Explain skipped Instagram publishing
+        if: success() && vars.AUTO_PUBLISH != 'true'
+        run: echo "Reel generated, QA-approved and released. Set AUTO_PUBLISH=true and configure Meta secrets to enable posting."
+      - name: Upload newsroom package
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: data-ai-news-reel-${{ github.run_id }}
-          path: |
-            ${{ steps.generate.outputs.archive_dir }}/reel.mp4
-            ${{ steps.generate.outputs.archive_dir }}/script.txt
-            ${{ steps.generate.outputs.archive_dir }}/sources.json
-            ${{ steps.generate.outputs.archive_dir }}/captions.ass
-            ${{ steps.generate.outputs.archive_dir }}/review.json
-          if-no-files-found: error
-          retention-days: 30
-      - name: Upload failure diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: data-ai-news-failure-${{ github.run_id }}
+          name: dataainews-newsroom-${{ github.run_id }}
           path: archive/
           if-no-files-found: ignore
-          retention-days: 14
-      - name: Create critical failure notification
+          retention-days: 30
+      - name: Notify on critical failure
         if: failure()
         uses: actions/github-script@v7
         with:
           script: |
-            const title = `Data AI News pipeline failed — run ${context.runNumber}`;
-            const body = [
-              "The scheduled Data AI News reel pipeline failed.",
-              "",
-              `- Workflow: ${context.workflow}`,
-              `- Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
-              "- Instagram publishing is not connected.",
-              "- No reel was approved or published by this workflow.",
-              "",
-              "Inspect the failed job logs and failure artifact before changing production settings."
-            ].join("\n");
-            const existing = await github.rest.issues.listForRepo({
-              ...context.repo, state: "open", per_page: 100
-            });
-            if (!existing.data.some(issue => issue.title.startsWith("Data AI News pipeline failed"))) {
-              await github.rest.issues.create({
-                ...context.repo, title, body
-              });
+            const title = `Data AI News newsroom failed — run ${context.runNumber}`;
+            const body = `The agentic newsroom failed closed; no unapproved reel was published.\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const issues = await github.rest.issues.listForRepo({...context.repo,state:"open",per_page:100});
+            if (!issues.data.some(x => x.title.startsWith("Data AI News newsroom failed"))) {
+              await github.rest.issues.create({...context.repo,title,body});
             }
