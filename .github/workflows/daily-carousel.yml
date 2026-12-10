@@ -9,7 +9,7 @@ on:
         required: true
         type: choice
         default: balanced
-        options: [balanced, expanded]
+        options: [balanced, expanded, research]
       publish:
         description: Publish GitHub Release after generation
         required: false
@@ -49,13 +49,18 @@ jobs:
             ollama pull qwen3:8b
             ollama pull deepseek-r1:7b
             ollama pull mistral-nemo:12b || echo "Optional Mistral Nemo fallback unavailable"
+          elif [[ "${{ inputs.model_profile }}" == "research" ]]; then
+            ollama pull smollm2:1.7b
+            ollama pull olmo2:7b
+            ollama pull qwen2.5:7b
+            ollama pull mistral:7b
           fi
       - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
       - run: pytest -q
       - name: Generate carousel and video
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
-          CAROUSEL_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b,qwen3:8b,mistral-nemo:12b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b' }}
+          CAROUSEL_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b,qwen3:8b,mistral-nemo:12b' || (inputs.model_profile == 'research' && 'smollm2:1.7b,olmo2:7b,qwen2.5:7b,mistral:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b') }}
         run: python src/pipeline.py
       - name: Validate media
         run: |
