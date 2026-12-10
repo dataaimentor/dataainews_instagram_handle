@@ -1,0 +1,24 @@
+name: Data AI News — CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/agentic-newsroom-v1]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install PyYAML==6.0.2 requests==2.32.3 feedparser==6.0.11
+      - name: Compile Python
+        run: python -m compileall -q src scripts tests
+      - name: Validate YAML and agent routing tests
+        run: |
+          python -c "import yaml; yaml.safe_load(open('config/model_catalog.yaml')); yaml.safe_load(open('config/sources.yaml'))"
+          python -m unittest tests.test_agentic_newsroom -v
