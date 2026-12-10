@@ -37,6 +37,7 @@ Model-card references: [Qwen3](https://github.com/QwenLM/Qwen3), [Granite 3.3 2B
 
 - Balanced (daily default): Qwen3 4B + Granite 2B + Phi-4-mini 3.8B; optional Qwen3-VL 2B review.
 - Expanded (manual dispatch): adds Qwen3 8B, DeepSeek-R1 7B and Qwen3-VL 4B.
+- Research (manual dispatch): switches to independent Apache-2.0/MIT families — SmolLM2 1.7B, OLMo 2 7B, Qwen2.5 7B and Mistral 7B.
 - Add new models only after confirming exact checkpoint, runtime tag, upstream license, hardware fit and task quality. Open weights are not automatically OSI open source; license metadata is recorded per checkpoint.
 - No OpenAI, Gemini, Claude, hosted inference or paid model APIs are used. Kokoro TTS and media rendering remain local.
 
