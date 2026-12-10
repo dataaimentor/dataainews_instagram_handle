@@ -7,7 +7,6 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 import feedparser, requests
 from bs4 import BeautifulSoup
-from google import genai
 from carousel_render import render_carousel
 from video_renderer import build_video
 ROOT=Path(__file__).resolve().parents[1]
@@ -51,14 +50,32 @@ def candidates(now):
 def history():
  p=ROOT/'history'/'posted_urls.json'
  return json.loads(p.read_text()) if p.exists() else {'urls':[],'dates':[]}
-def gemini_select(items,date_str):
- if not os.getenv('GEMINI_API_KEY'): raise PipelineError('Set GEMINI_API_KEY in repository Secrets.')
- prompt='''Select exactly 8 distinct stories from VERIFIED article text. Do not invent facts, figures, quotes, dates or capabilities. Attribute company claims and allegations. Return JSON only with date, cover_subtitle, stories. Each story: category, headline <=40 chars, summary <=180 chars, summary_evidence exact contiguous quote, bullets array of exactly 3 points <=95 chars, bullet_evidence exact quotes array of 3, visual_type flow/cards/bullets, why_it_matters <=120 chars, source_name, source_url exactly from candidate, optional stat_value/stat_label/stat_evidence. A statistic is valid only with exact evidence containing its number. If fewer than eight good distinct stories, return stories: [].'''
- cli=genai.Client(api_key=os.environ['GEMINI_API_KEY'])
- res=cli.models.generate_content(model=os.getenv('GEMINI_MODEL','gemini-2.5-flash'),contents=prompt+'\nDATE: '+date_str+'\nCANDIDATES:\n'+json.dumps(items,ensure_ascii=False))
- raw=(res.text or '').strip().removeprefix('```json').removesuffix('```').strip()
- try: return json.loads(raw)
- except Exception as ex: raise PipelineError('Gemini returned invalid JSON: '+str(ex))
+def ollama_select(items,date_str):
+ models=[x.strip() for x in os.getenv("CAROUSEL_MODELS","qwen3:4b,granite3.3:2b,phi4-mini:3.8b").split(",") if x.strip()]
+ if not models: raise PipelineError("No local open models configured.")
+ # Keep the prompt within realistic context limits on CPU runners.
+ compact=[{k:c.get(k) for k in ("title","url","published","source_name")} | {"source_text":c.get("source_text","")[:2600]} for c in items[:24]]
+ prompt='''You are the editor of Data AI News. Select exactly 8 distinct, recent stories from the supplied VERIFIED article text. Do not invent facts, figures, quotes, dates or capabilities. Attribute company claims and allegations. Return JSON only with date, cover_subtitle, stories. Each story: category, headline <=40 chars, summary <=180 chars, summary_evidence exact contiguous quote, bullets array of exactly 3 points <=95 chars, bullet_evidence exact quotes array of 3, visual_type flow/cards/bullets, why_it_matters <=120 chars, source_name, source_url exactly from candidate, optional stat_value/stat_label/stat_evidence. A statistic is valid only with exact evidence containing its number. If fewer than eight good distinct stories, return stories: [].'''
+ prompt += '\nDATE: '+date_str+'\nCANDIDATES:\n'+json.dumps(compact,ensure_ascii=False)
+ failures=[]
+ for model in models:
+  try:
+   response=requests.post(os.getenv("OLLAMA_HOST","http://127.0.0.1:11434").rstrip("/")+"/api/chat",
+    json={"model":model,"stream":False,"format":"json","options":{"temperature":0.1,"num_ctx":16384,"num_predict":5000},
+          "messages":[{"role":"user","content":prompt}]},timeout=int(os.getenv("CAROUSEL_AGENT_TIMEOUT","300")))
+   response.raise_for_status()
+   raw=response.json().get("message",{}).get("content","").strip()
+   left,right=raw.find("{"),raw.rfind("}")
+   if left<0 or right<left: raise ValueError("Model did not return a JSON object")
+   data=json.loads(raw[left:right+1])
+   if not isinstance(data,dict): raise ValueError("Expected JSON object")
+   data["_model_used"]=model
+   print("Carousel editor model:",model)
+   return data
+  except Exception as exc:
+   failures.append(f"{model}: {type(exc).__name__}: {exc}")
+   print("Carousel model fallback:",failures[-1],file=sys.stderr)
+ raise PipelineError("All local model candidates failed: "+" | ".join(failures))
 def validate(data,items,old,date_str):
  stories=data.get('stories',[])
  if len(stories)<8: raise PipelineError(f'Only {len(stories)} verified stories. Minimum is 8; nothing generated/published.')
@@ -97,7 +114,7 @@ def run():
  now=datetime.now(timezone.utc); date_str=now.astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat(); hist=history()
  candidates=[c for c in candidates_now(now) if c['url'] not in set(hist.get('urls',[]))]
  if len(candidates)<8: raise PipelineError(f'Only {len(candidates)} fresh verified stories; threshold is 8.')
- edition=validate(gemini_select(candidates,date_str),candidates,set(hist.get('urls',[])),date_str)
+ edition=validate(ollama_select(candidates,date_str),candidates,set(hist.get('urls',[])),date_str)
  out=ROOT/'output'/date_str; out.mkdir(parents=True,exist_ok=True)
  (out/'edition.json').write_text(json.dumps(edition,ensure_ascii=False,indent=2))
  (out/'caption.txt').write_text(make_caption(edition))
