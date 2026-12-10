@@ -73,7 +73,7 @@ def ollama_select(items,date_str):
  # Keep the prompt within realistic context limits on CPU runners.
  compact=[{k:c.get(k) for k in ("title","url","published","source_name")} | {"source_text":c.get("source_text","")[:1800]} for c in items[:12]]
  prompt='''You are the editor and visual director of Data AI News. Select exactly 8 distinct, recent stories from supplied VERIFIED article text. Do not invent facts, figures, quotes, dates, capabilities or source claims. Attribute company claims and allegations. Return JSON only with date, cover_subtitle, cover_concept, stories. The cover_concept must describe a genuinely distinct visual concept and composition, not just a headline swap. Each story: category, headline <=40 chars, summary <=180 chars, summary_evidence exact contiguous quote, bullets array of exactly 3 points <=95 chars, bullet_evidence exact quotes array of 3, visual_type one of flow, comparison, timeline, architecture, dashboard, quote, map, cards, bullets, ecosystem, why_it_matters <=120 chars, source_name, source_url exactly from candidate, optional stat_value/stat_label/stat_evidence. Use a purposeful different visual_type across adjacent stories when suitable. A statistic is valid only with exact evidence containing its number. If fewer than eight good distinct stories, return stories: [].'''
- prompt += "\\nVISUAL CREATIVE BRIEF:\\n"+load_creative_brief()
+ prompt += "\nVISUAL CREATIVE BRIEF:\n"+load_creative_brief()
  prompt += '\nDATE: '+date_str+'\nCANDIDATES:\n'+json.dumps(compact,ensure_ascii=False)
  failures=[]
  for model in models:
@@ -124,7 +124,7 @@ def validate(data,items,old,date_str):
  return {'date':date_str,'cover_subtitle':data.get('cover_subtitle',''),'cover_concept':data.get('cover_concept',''),'stories':stories}
 def make_caption(data):
  label=datetime.fromisoformat(data['date']).strftime('%d %B %Y')
- lines=[f'Data AI News | {label}','']+[f'{i}. {s["headline"]}' for i,s in enumerate(data['stories'][:4],1)]+['','#TechNews #ArtificialIntelligence #DataEngineering #CloudComputing #TechUpdates']
+ lines=[f'Data AI News | {label}','']+[f'{i}. {s["headline"]}' for i,s in enumerate(data['stories'][:4],1)]+['','Follow @dataaimentor for practical Data & AI updates.','','#TechNews #ArtificialIntelligence #DataEngineering #CloudComputing #TechUpdates']
  text='\n'.join(lines)
  if len([x for x in lines if re.match(r'^\d+\. ',x)])!=4 or len(re.findall(r'(?<!\w)#[\w]+',text))!=5: raise PipelineError('Caption validation failed.')
  return text
