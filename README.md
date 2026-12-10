@@ -29,7 +29,7 @@ All agent inference runs locally through Ollama on the GitHub Actions runner. Th
 - Narration: Kokoro TTS locally
 - Rendering and deterministic QA: Pillow + FFmpeg
 
-Model license references: [Qwen3-4B (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-4B) and [Qwen3-VL-2B-Instruct (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct). GitHub-hosted CPU execution can be slow and has quota/runtime limits.
+Model license references: [Qwen3-4B (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-4B), [Qwen3-VL-2B-Instruct (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct), and [Kokoro-82M TTS (Apache-2.0)](https://huggingface.co/hexgrad/Kokoro-82M). GitHub-hosted CPU execution can be slow and has quota/runtime limits.
 
 ## Daily operation
 
