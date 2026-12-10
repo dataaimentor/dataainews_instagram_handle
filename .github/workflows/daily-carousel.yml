@@ -91,34 +91,36 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add published history
           if ! git diff --cached --quiet; then git commit -m "Add Data AI News edition $(date +%F)"; git push; fi
+      - id: date
+        name: Set India publication date
+        run: echo "value=$(TZ=Asia/Kolkata date +%F)" >> "$GITHUB_OUTPUT"
       - id: gate
         name: Evaluate publication gate
         shell: bash
         run: |
           publish=false
-          if [[ "${{ github.event_name }}" == "schedule" && "${{ vars.AUTO_PUBLISH }}" == "true" ]]; then publish=true; fi
+          if [[ "${{ vars.AUTO_PUBLISH }}" == "true" ]]; then publish=true; fi
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.publish }}" == "true" ]]; then publish=true; fi
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
-      - id: release
-        name: Create draft release and upload assets in order
+      - id: instagram
+        name: Publish verified carousel to @dataainews
         if: steps.gate.outputs.publish == 'true'
-        run: |
-          DATE=$(date +%F); TAG="data-ai-news-${DATE}"; DIR="published/${DATE}"
-          if gh release view "$TAG" >/dev/null 2>&1; then echo 'created=false' >> "$GITHUB_OUTPUT"; echo 'Release exists; skip.'; exit 0; fi
-          gh release create "$TAG" --draft --title "Data AI News · ${DATE}" --notes-file "$DIR/caption.txt"
-          for n in $(seq -w 1 10); do gh release upload "$TAG" "$DIR/slide-${n}.jpg"; done
-          gh release upload "$TAG" "$DIR/video/data-ai-news.mp4"
-          gh release edit "$TAG" --draft=false
-          echo 'created=true' >> "$GITHUB_OUTPUT"
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          META_GRAPH_VERSION: v23.0
+          PUBLISH_DATE: ${{ steps.date.outputs.value }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python -m src.instagram_carousel_publisher
       - name: Record published source URLs
-        if: steps.release.outputs.created == 'true'
+        if: steps.instagram.outputs.instagram_media_id != ''
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           from datetime import datetime
           day=datetime.now().strftime('%Y-%m-%d')
-          edition=json.loads((Path('output')/day/'edition.json').read_text())
+          edition=json.loads((Path('published')/day/'edition.json').read_text())
           p=Path('history/posted_urls.json'); p.parent.mkdir(exist_ok=True)
           h=json.loads(p.read_text()) if p.exists() else {'urls':[],'dates':[]}
           h['urls']=sorted(set(h.get('urls',[]))|{s['source_url'] for s in edition['stories']})
@@ -129,4 +131,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add history/posted_urls.json && git commit -m "Record published Data AI News sources $(date +%F)" && git push
       - if: steps.gate.outputs.publish != 'true'
-        run: echo 'Publishing disabled; edition committed only.'
+        run: echo 'Instagram publishing disabled; edition generated and committed only.'
