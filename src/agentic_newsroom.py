@@ -35,7 +35,9 @@ class Ollama:
         raise RuntimeError(f"Agent {agent} failed on every configured open model: {' | '.join(failures)}")
 
 def _compact(item):
-    return {k:str(item.get(k,""))[:1800] for k in ("title","summary","link","published","source")}
+    # Keep the scout prompt inside small-model context limits.
+    limits={"title":220,"summary":700,"link":220,"published":40,"source":90}
+    return {k:str(item.get(k,""))[:limits[k]] for k in limits}
 
 def cluster_sources(items):
     """Group near-identical headlines from distinct RSS publishers."""
@@ -75,7 +77,7 @@ class DataAINewsroom:
         clusters=cluster_sources(fresh)
         scout=self.stage("news_scout",
           "You are a technology-news desk researcher. Select up to 5 genuinely recent, specific developments in AI, data engineering, open-source models, cloud, chips, robotics or developer tools. Prefer primary-source announcements, concrete releases and material changes. Reject generic opinion, vague hype, old items and duplicate coverage. Do not invent facts. Return source_group indices and concise reason.",
-          {"source_groups":[{"group_id":i,"items":[_compact(x) for x in g[:3]]} for i,g in enumerate(clusters[:18])]},
+          {"source_groups":[{"group_id":i,"items":[_compact(x) for x in g[:2]]} for i,g in enumerate(clusters[:15])]},
           '{"shortlist":[{"group_id":0,"topic":"...","why_now":"...","importance":1-10}]}')
         shortlist=[]
         for entry in scout.get("shortlist",[])[:5]:
