@@ -10,8 +10,11 @@ This feature branch adds a daily editorial format alongside the existing one-sto
 - Release gate: scheduled runs publish only when repository variable AUTO_PUBLISH=true; workflow_dispatch has publish=false by default.
 - Release: draft release, upload slide-01 through slide-10 in order, upload data-ai-news.mp4, use caption.txt as notes, then publish. Skip if the date tag already exists.
 
-## Secrets
-Set repository secret GEMINI_API_KEY. Set repository variable AUTO_PUBLISH to false initially. Never commit API keys.
+## Local open-model inference
+
+The carousel editor now uses Ollama on the GitHub Actions runner; no Gemini or hosted inference key is needed. The balanced profile routes through Qwen3 4B, IBM Granite 3.3 2B and Phi-4-mini 3.8B. Manual dispatch can select the expanded pool, adding Qwen3 8B, DeepSeek-R1 7B and Mistral-Nemo 12B. These checkpoints are published under Apache-2.0 or MIT terms; confirm each upstream model card and derivative base-model terms before redistributing weights. All model inference remains local.
+
+Set repository variable AUTO_PUBLISH to false initially. Never commit API keys.
 
 ## Local setup
 Install Python 3.12, FFmpeg, requirements and Playwright Chromium:
