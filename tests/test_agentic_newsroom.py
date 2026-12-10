@@ -1,9 +1,21 @@
 import os
+import yaml
 import unittest
 from unittest.mock import patch
 from src.agentic_newsroom import DataAINewsroom, Ollama, cluster_sources, _compact
 
 class AgenticNewsroomTests(unittest.TestCase):
+    def test_model_catalog_profiles_and_routes_are_valid(self):
+        with open("config/model_catalog.yaml",encoding="utf-8") as handle:
+            catalog=yaml.safe_load(handle)
+        self.assertIn("balanced",catalog["profiles"])
+        self.assertIn("expanded",catalog["profiles"])
+        available={m["id"] for m in catalog["models"]}
+        for profile in catalog["profiles"].values():
+            self.assertTrue(set(profile["text_models"]).issubset(available))
+        for route in catalog["agent_routes"].values():
+            self.assertTrue(set(route).issubset(available))
+
     def test_agent_model_routing_uses_only_loaded_models(self):
         with patch.dict(os.environ,{"MODEL_PROFILE":"balanced","NEWSROOM_MODELS":"qwen3:4b,granite3.3:2b,phi4-mini:3.8b"}):
             llm=Ollama()
