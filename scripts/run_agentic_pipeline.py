@@ -3,6 +3,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from datetime import datetime,timezone
 from src.news_fetcher import fetch_items
+from src.internet_news_agent import discover_public_news
+from src.instagram_research_agent import fetch_public_professional_account_signals
 from src.news_ranker import rank_items
 from src.agentic_newsroom import DataAINewsroom
 from src.voice_generator import generate_voice
@@ -13,6 +15,20 @@ def slug(s): return re.sub(r"[^a-z0-9]+","-",s.lower()).strip("-")[:55] or "news
 
 def main():
     raw=fetch_items()
+    # Independent internet discovery expands beyond the curated RSS source list.
+    raw.extend(discover_public_news())
+    # Optional public-professional Instagram signals are leads only, never factual evidence.
+    for signal in fetch_public_professional_account_signals():
+        caption=signal.get("caption","")
+        raw.append({
+            "title": (caption.splitlines()[0] if caption else f"Instagram trend signal from @{signal['username']}")[:220],
+            "link": signal.get("permalink",""),
+            "summary": caption,
+            "published": signal.get("timestamp",""),
+            "source": f"Instagram @{signal['username']} (signal only)",
+            "topics": ["trend signal"],
+            "signal_only": True,
+        })
     ranked=rank_items(raw,limit=int(os.getenv("NEWSROOM_MAX_ITEMS","35")))
     if not ranked: raise SystemExit("No fresh RSS stories; fail closed.")
     newsroom=DataAINewsroom()
@@ -45,6 +61,14 @@ def main():
             output=os.getenv("GITHUB_OUTPUT")
             if output:
                 with open(output,"a") as f: f.write(f"archive_dir={folder}\n")
+            # Persist selected source URLs so the evening carousel can avoid morning reel topics.
+            history_path=Path("history/reel_sources.json")
+            history_path.parent.mkdir(parents=True,exist_ok=True)
+            history=json.loads(history_path.read_text()) if history_path.exists() else {"urls":[]}
+            urls={story.get("link","")}
+            urls.update(x.get("link","") for x in package.get("all_sources",[]))
+            history["urls"]=sorted(set(history.get("urls",[])) | {u for u in urls if u})
+            history_path.write_text(json.dumps(history,indent=2))
             print("APPROVED:",folder); return
         time.sleep(2)
     raise SystemExit(f"Media QA rejected reel after {attempts} attempts; nothing will be published: {folder}")
