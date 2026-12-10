@@ -18,6 +18,14 @@ def render_one(data,i,logo):
   s=stories[i-1]; bullets=s['bullets']; typ=s.get('visual_type','bullets')
   if typ in ('flow','architecture'): visual='<div class="flow">'+''.join(f'<div class="step n{j%3}"><b>{j+1}</b>{e(x)}</div>'+('<span>→</span>' if j<2 else '') for j,x in enumerate(bullets))+'</div>'
   elif typ in ('cards','comparison','ecosystem','dashboard'): visual='<div class="cards">'+''.join(f'<article class="note n{j%3}"><b>0{j+1}</b><p>{e(x)}</p></article>' for j,x in enumerate(bullets))+'</div>'
+  elif typ=='timeline':
+   visual='<div class="timeline">'+''.join(f'<div class="timeline-item"><b>0{j+1}</b><span>{e(x)}</span></div>' for j,x in enumerate(bullets))+'</div>'
+  elif typ=='quote':
+   visual=f'<blockquote>“{e(s.get("summary_evidence",""))}”</blockquote><ul>'+''.join(f'<li>{e(x)}</li>' for x in bullets)+'</ul>'
+  elif typ=='map':
+   places=s.get('locations',[])
+   if len(places)<2: raise ValueError('Map visual requires at least two source-backed locations')
+   visual='<div class="cards">'+''.join(f'<article class="note n{j%3}"><b>{e(x.get("name",""))}</b><p>{e(x.get("context",""))}</p></article>' for j,x in enumerate(places[:3]))+'</div>'
   else: visual='<ul>'+''.join(f'<li>{e(x)}</li>' for x in bullets)+'</ul>'
   stat=f'<aside><strong>{e(s["stat"])}</strong><small>{e(s.get("stat_label") or "reported by source")}</small></aside>' if s.get('stat') else ''
   layout=design_for_date(date)['layout_cycle'][(i-1)%8]
