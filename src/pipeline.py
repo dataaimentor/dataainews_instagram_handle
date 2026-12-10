@@ -52,7 +52,17 @@ def history():
  return json.loads(p.read_text()) if p.exists() else {'urls':[],'dates':[]}
 def reel_history():
  p=ROOT/'history'/'reel_sources.json'
+ return json.loads(p.read_text()) if p.exists() else {'urls':[],'titles':[]}
+def carousel_history():
+ p=ROOT/'history'/'carousel_sources.json'
  return json.loads(p.read_text()) if p.exists() else {'urls':[]}
+def title_key(value):
+ return re.sub(r'[^a-z0-9]+',' ',str(value).lower()).strip()
+def overlaps_reel_story(candidate, titles):
+ from difflib import SequenceMatcher
+ key=title_key(candidate)
+ if not key: return False
+ return any(SequenceMatcher(None,key,title_key(old)).ratio() >= 0.72 for old in titles if old)
 def ollama_select(items,date_str):
  models=[x.strip() for x in os.getenv("CAROUSEL_MODELS","qwen3:4b,granite3.3:2b,phi4-mini:3.8b").split(",") if x.strip()]
  if not models: raise PipelineError("No local open models configured.")
@@ -115,8 +125,11 @@ def make_caption(data):
  return text
 def run():
  now=datetime.now(timezone.utc); date_str=now.astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat(); hist=history()
- reel_urls=set(reel_history().get('urls',[]))
- candidates=[c for c in candidates_now(now) if c['url'] not in set(hist.get('urls',[])) and c['url'] not in reel_urls]
+ reels=reel_history(); carousel_sources=carousel_history()
+ blocked_urls=set(hist.get('urls',[])) | set(reels.get('urls',[])) | set(carousel_sources.get('urls',[]))
+ reel_titles=reels.get('titles',[])
+ candidates=[c for c in candidates_now(now)
+             if c['url'] not in blocked_urls and not overlaps_reel_story(c['title'],reel_titles)]
  if len(candidates)<8: raise PipelineError(f'Only {len(candidates)} fresh verified stories; threshold is 8.')
  selected=ollama_select(candidates,date_str)
  edition=validate(selected,candidates,set(hist.get('urls',[])),date_str)
