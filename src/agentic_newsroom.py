@@ -146,6 +146,14 @@ class DataAINewsroom:
         try: selected_group=int(research.get("recommended_group_id"))
         except Exception: selected_group=int(shortlist[0]["scout"]["group_id"])
         selected=next((x for x in shortlist if int(x["scout"]["group_id"])==selected_group),shortlist[0])
+        # Do not trust an LLM-generated source count; derive publisher diversity from fetched records.
+        actual_publishers=sorted({str(x.get("source","")).strip() for x in selected.get("sources",[]) if x.get("source")})
+        research["source_count"]=len(actual_publishers)
+        research["source_names"]=actual_publishers
+        if len(actual_publishers)<2:
+            research["corroboration"]="single_source"
+        elif research.get("corroboration")=="single_source":
+            research["corroboration"]="partial"
         if research.get("reject") is True or float(research.get("confidence",0))<0.55:
             # Do not manufacture a story to satisfy a schedule.
             raise RuntimeError("Source Verifier rejected all candidates or confidence was below 0.55")
