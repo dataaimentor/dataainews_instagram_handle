@@ -22,14 +22,14 @@ The system reuses the existing `src/reel_renderer.py`, `src/voice_generator.py` 
 
 ## Open-source model and license policy
 
-All agent inference runs locally through Ollama on the GitHub Actions runner. There are no OpenAI, Gemini, Claude, hosted inference or paid model API calls.
+All agent inference runs locally through Ollama on the GitHub Actions runner. The selected Qwen3 and Qwen3-VL checkpoints are published under Apache-2.0. No OpenAI, Gemini, Claude, Llama, Gemma, hosted inference or paid model API calls are used.
 
-- Text agent chain: `qwen2.5:3b` → `llama3.2:3b` → `gemma3:4b`
-- Optional visual critique: `qwen2.5vl:3b` → `qwen3-vl:2b` → `moondream:1.8b`
+- Text agent chain: `qwen3:4b` → `qwen3:8b`
+- Optional visual critique: `qwen3-vl:2b` → `qwen3-vl:4b`
 - Narration: Kokoro TTS locally
 - Rendering and deterministic QA: Pillow + FFmpeg
 
-Model weights are open-weight; check each model's own license and usage terms before redistributing outputs or weights. GitHub-hosted CPU execution can be slow and has quota/runtime limits.
+Model license references: [Qwen3-4B (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-4B) and [Qwen3-VL-2B-Instruct (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct). GitHub-hosted CPU execution can be slow and has quota/runtime limits.
 
 ## Daily operation
 
