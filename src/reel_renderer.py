@@ -55,13 +55,18 @@ def sentence_groups(script, count=5):
     return [" ".join(g) for g in groups]
 
 def draw_base(index, label):
+    logo_path=os.path.join(os.path.dirname(__file__),"..","assets","data-ai-news-logo.jpeg")
+    if not os.path.exists(logo_path) or os.path.getsize(logo_path)<1000:
+        raise RuntimeError(f"Official Data AI News logo is missing or invalid: {logo_path}")
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.ellipse((720, -240, 1320, 360), fill="#142B4B")
     d.ellipse((-360, 1500, 320, 2180), fill="#142B4B")
     d.rounded_rectangle((54, 70, 1026, 1848), radius=48, fill=PANEL, outline="#234866", width=3)
-    d.text((100, 118), "DATA AI NEWS", font=font(34, True), fill=CYAN)
-    d.text((100, 180), label.upper(), font=font(25, True), fill=PURPLE)
+    logo=Image.open(logo_path).convert("RGB").resize((64,64))
+    im.paste(logo,(96,100))
+    d.text((180, 112), "DATA AI NEWS", font=font(34, True), fill=CYAN)
+    d.text((180, 170), label.upper(), font=font(25, True), fill=PURPLE)
     d.rounded_rectangle((100, 1740, 980, 1750), radius=5, fill="#29445E")
     d.rounded_rectangle((100, 1740, 100 + int(880 * (index + 1) / 6), 1750), radius=5, fill=CYAN)
     d.text((100, 1785), "LEARN. DISCOVER. BUILD.", font=font(24, True), fill=MUTED)
