@@ -1,11 +1,17 @@
 """Publish an approved public-release video asset as an Instagram Reel."""
-import os,sys,time,requests
+import json,os,time,requests
 
 def main():
     token=os.environ["INSTAGRAM_ACCESS_TOKEN"]
     user=os.environ["INSTAGRAM_USER_ID"]
     video_url=os.environ["REEL_PUBLIC_URL"]
-    caption=os.environ["REEL_CAPTION"]
+    package=json.load(open(os.environ["NEWSROOM_PACKAGE"],encoding="utf-8"))
+    story=package["story"]
+    sources=package.get("all_sources",[])
+    caption=(story.get("title","Data AI News")+"\n\n"+package.get("narration","")+
+      "\n\nSources:\n"+"\n".join(x.get("link","") for x in sources[:3] if x.get("link"))+
+      "\n\n#DataAI #AI #DataEngineering #TechNews #OpenSourceAI")
+    caption=caption[:2150]
     version=os.getenv("META_GRAPH_VERSION","v23.0")
     base=f"https://graph.facebook.com/{version}"
     r=requests.post(f"{base}/{user}/media",data={
@@ -29,6 +35,7 @@ def main():
     p.raise_for_status()
     media_id=p.json().get("id")
     print("PUBLISHED Instagram Reel:",media_id)
-    with open(os.getenv("GITHUB_OUTPUT","/dev/null"),"a") as f: f.write(f"instagram_media_id={media_id}\n")
+    with open(os.getenv("GITHUB_OUTPUT","/dev/null"),"a") as f:
+        f.write(f"instagram_media_id={media_id}\n")
 
 if __name__=="__main__": main()
