@@ -68,7 +68,7 @@ def fetch_article_excerpt(url):
         if "html" not in response.headers.get("content-type","").lower(): return ""
         parser=ArticleExtractor()
         parser.feed(response.text[:1_000_000])
-        return " ".join(parser.parts)[:3500]
+        return " ".join(parser.parts)[:1800]
     except Exception as exc:
         print(f"[RESEARCH] article fetch unavailable: {type(exc).__name__}: {exc}")
         return ""
