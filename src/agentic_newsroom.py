@@ -1,5 +1,6 @@
 """Multi-agent Data AI News newsroom. Every LLM call is local Ollama inference."""
 import json, os, re
+from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
 from html.parser import HTMLParser
@@ -109,6 +110,12 @@ def enrich_shortlist(shortlist):
             source["article_fetch_status"]="fetched" if cache[url] else "rss_only"
     return shortlist
 
+def load_reel_creative_brief():
+    path=Path(__file__).resolve().parents[1]/"config"/"reel_creative_brief.md"
+    if not path.exists():
+        raise RuntimeError("Reel creative brief is missing")
+    return path.read_text(encoding="utf-8")
+
 def validate_storyboard(storyboard):
     scenes=storyboard.get("scenes") if isinstance(storyboard,dict) else None
     if not isinstance(scenes,list) or len(scenes)!=6:
@@ -217,7 +224,7 @@ class DataAINewsroom:
             raise RuntimeError(f"Scriptwriter returned invalid narration length: {len(narration.split())} words")
         # Agent 7: storyboard defines visual beats consumed by the package and QA.
         storyboard=self.stage("storyboard_director",
-          "Design six clear vertical 9:16 motion-graphic scenes for a technical news reel. Each scene must communicate one beat and be visually distinct. No fake screenshots, fake product UI, fabricated charts or logos. Scene 1 hook, 2 event, 3 technical detail, 4 implications, 5 takeaway, 6 CTA. For every scene also create a standalone video-generation prompt describing subject, action, environment, camera/framing, motion, lighting, palette and 9:16 composition. Do not ask a video model to render text, brand logos, product interfaces or factual charts; use verified assets for real interfaces. Add up to two short overlay text strings and mark evidence_needed=true when a real source asset is required.",
+          "Design six clear vertical 9:16 motion-graphic scenes for a technical news reel. Each scene must communicate one beat and be visually distinct. No fake screenshots, fake product UI, fabricated charts or logos. Scene 1 hook, 2 event, 3 technical detail, 4 implications, 5 takeaway, 6 CTA. For every scene also create a standalone video-generation prompt describing subject, action, environment, camera/framing, motion, lighting, palette and 9:16 composition. Do not ask a video model to render text, brand logos, product interfaces or factual charts; use verified assets for real interfaces. Add up to two short overlay text strings and mark evidence_needed=true when a real source asset is required. Apply this brief: "+load_reel_creative_brief(),
           {"title":script.get("title"),"narration":narration,"keywords":script.get("on_screen_keywords",[]),"angle":strategy.get("angle")},
           '{"scenes":[{"number":1,"purpose":"...","visual":"...","caption":"...","visual_type":"editorial_graphic|technical_diagram|code_visual|product_evidence|cinematic_broll","video_prompt":"standalone 9:16 video prompt","overlay_text":["..."],"evidence_needed":false}]}')
         # Agent 8: pre-production editorial QA.
