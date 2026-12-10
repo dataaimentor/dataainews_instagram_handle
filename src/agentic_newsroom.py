@@ -5,18 +5,39 @@ from collections import defaultdict
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 import requests
+import yaml
 
 class Ollama:
     def __init__(self):
         self.base=os.getenv("OLLAMA_HOST","http://127.0.0.1:11434").rstrip("/")
-        self.models=[m.strip() for m in os.getenv("NEWSROOM_MODELS","qwen3:4b,qwen3:8b").split(",") if m.strip()]
+        self.profile=os.getenv("MODEL_PROFILE","balanced").strip().lower()
+        self.catalog_path=os.getenv("MODEL_CATALOG","config/model_catalog.yaml")
+        try:
+            with open(self.catalog_path,encoding="utf-8") as handle:
+                self.catalog=yaml.safe_load(handle) or {}
+        except (OSError, yaml.YAMLError):
+            self.catalog={}
+        profiles=self.catalog.get("profiles",{})
+        selected=profiles.get(self.profile,profiles.get("balanced",{}))
+        defaults=selected.get("text_models",["qwen3:4b"])
+        self.models=[m.strip() for m in os.getenv("NEWSROOM_MODELS",",".join(defaults)).split(",") if m.strip()]
+        self.agent_routes=self.catalog.get("agent_routes",{})
         self.timeout=int(os.getenv("AGENT_TIMEOUT","180"))
+
+    def model_chain(self, agent):
+        configured=self.agent_routes.get(agent,[])
+        if configured:
+            available=set(self.models)
+            chain=[model for model in configured if model in available]
+            if chain:
+                return chain
+        return self.models
 
     def ask(self, agent, system, payload, schema_hint):
         prompt=(f"{system}\n\nINPUT JSON:\n{json.dumps(payload,ensure_ascii=False)}"
                 f"\n\nReturn one valid JSON object only. Required shape: {schema_hint}")
         failures=[]
-        for model in self.models:
+        for model in self.model_chain(agent):
             try:
                 r=requests.post(self.base+"/api/chat",json={
                     "model":model,"stream":False,"format":"json",
