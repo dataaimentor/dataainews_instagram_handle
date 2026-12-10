@@ -2,10 +2,10 @@ version: 1
 profiles:
   balanced:
     text_models: [qwen3:4b, granite3.3:2b, phi4-mini:3.8b]
-    vision_models: [qwen3-vl:2b]
+    vision_models: [qwen3-vl:2b, moondream:1.8b]
   expanded:
     text_models: [qwen3:4b, qwen3:8b, granite3.3:2b, phi4-mini:3.8b, deepseek-r1:7b]
-    vision_models: [qwen3-vl:2b, qwen3-vl:4b]
+    vision_models: [qwen3-vl:2b, qwen3-vl:4b, moondream:1.8b]
   research:
     text_models: [smollm2:1.7b, olmo2:7b, qwen2.5:7b, mistral:7b]
     vision_models: [qwen3-vl:2b]
@@ -30,4 +30,5 @@ models:
   - {id: olmo2:7b, family: AI2 OLMo 2, license: Apache-2.0, task: open-research-and-instruction, model_card: https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct, profile: research}
   - {id: qwen2.5:7b, family: Qwen2.5, license: Apache-2.0, task: alternative-general-instruct, model_card: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct, profile: research}
   - {id: mistral:7b, family: Mistral 7B, license: Apache-2.0, task: alternative-general-instruct, model_card: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3, profile: research}
+  - {id: moondream:1.8b, family: Moondream 2, license: Apache-2.0, task: lightweight-visual-critique, model_card: https://huggingface.co/vikhyatk/moondream2, profile: balanced-expanded-research}
   - {id: kokoro-82m, family: Kokoro, license: Apache-2.0, task: local-tts, model_card: https://huggingface.co/hexgrad/Kokoro-82M, profile: always}
