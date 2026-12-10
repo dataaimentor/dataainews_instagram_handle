@@ -1,75 +1,78 @@
-# Data AI News — automated reel production
+# Data AI News — Agentic Newsroom (@dataainews)
 
-This repository produces one source-grounded Data/AI/Cloud news reel per day. Instagram publishing is intentionally not connected yet.
+A daily, source-grounded technology-news newsroom that discovers current Data/AI developments, independently reviews evidence, writes a short explainer, produces a branded vertical reel and gates publication on editorial and media QA.
 
-## Daily pipeline
+## Multi-agent newsroom
 
-1. Fetch and rank recent RSS stories.
-2. Generate a short explainer script using an ordered Ollama model fallback chain: Qwen2.5-VL 3B, then Qwen2.5 3B.
-3. Generate narration locally with Kokoro TTS.
-4. Render six distinct 9:16 motion-graphic scenes with kinetic captions and branded diagrams.
-5. Run deterministic FFmpeg/Pillow media QA independently, then try an ordered optional vision-review chain: Qwen2.5-VL 3B, Qwen3-VL 2B, Gemma 3 4B, MiniCPM-V and Moondream 1.8B.
-6. Retry failed renders up to three times. If all attempts fail, stop and do not mark the reel approved.
-7. Upload the approved reel package as a GitHub Actions artifact.
-8. Create a GitHub issue notification on critical workflow failure.
+| Agent | Responsibility |
+|---|---|
+| News Scout | Clusters RSS coverage, finds timely developments and shortlists candidates |
+| Source Verifier | Checks source diversity, evidence quality, recency and uncertainty |
+| Fact Checker | Challenges every factual claim against the supplied evidence |
+| Editorial Strategist | Selects the angle and audience takeaway for Data/AI builders |
+| Hook Specialist | Creates and scores distinct, non-clickbait openings |
+| Scriptwriter | Produces a 35–45 second source-grounded narration |
+| Storyboard Director | Designs six distinct vertical scene beats |
+| Editorial QA | Independently rejects weak, repetitive or unsupported packages |
+| Voice & Video Producer | Kokoro narration + existing Pillow/FFmpeg motion-graphic renderer |
+| Media QA | Existing deterministic media checks plus optional local vision-model critique |
+| Supervisor | Enforces stage order, evidence hand-offs, retries and fail-closed publishing |
 
-## Model and cost design
+The system reuses the existing `src/reel_renderer.py`, `src/voice_generator.py` and `src/review_agent.py`; it adds an explicit newsroom orchestration layer rather than replacing working media production code.
 
-- Script generation primary: `qwen2.5vl:3b`; fallback: `qwen2.5:3b`.
-- Visual review chain: `qwen2.5vl:3b`, `qwen3-vl:2b`, `gemma3:4b`, `minicpm-v`, then `moondream:1.8b`.
-- Models are open-weight and run locally through Ollama on the GitHub-hosted CPU runner; no external inference API is called.
-- Script generation tries its configured text models in order. Vision review tries its configured models in order. If all vision models fail, deterministic media QA still runs and can approve technical integrity; the report explicitly marks `reference_style_approved=false`. A technical pass is not proof of reference-level editorial quality.
-- Backup downloads are best-effort; a backup registry/model download outage does not prevent the primary model from running. If a backup is not present locally, it cannot serve as a fallback.
-- Rendering: FFmpeg + Pillow. Narration: Kokoro TTS. Deterministic media QA remains active regardless of VLM availability.
-- Model files are cached between workflow runs where GitHub Actions cache permits.
+## Open-weight AI only
 
-No OpenAI, Gemini, Kaggle, Colab, or paid inference key is required. The GitHub-hosted runner and cache are subject to GitHub's current quotas, policies and availability. Public repository runner usage is currently free under GitHub's published policy, but this is not a guarantee of three years of unchanged terms.
+All agent inference runs locally through Ollama on the GitHub Actions runner. There are no OpenAI, Gemini, Claude, hosted inference or paid model API calls.
 
-## AI presenter roadmap
+- Text agent chain: `qwen2.5:3b` → `llama3.2:3b` → `gemma3:4b`
+- Optional visual critique: `qwen2.5vl:3b` → `qwen3-vl:2b` → `moondream:1.8b`
+- Narration: Kokoro TTS locally
+- Rendering and deterministic QA: Pillow + FFmpeg
 
-The selected open-source lip-sync candidate is MuseTalk 1.5, subject to a policy-compliant GPU runtime. See [Presenter lip-sync integration plan](docs/PRESENTER_LIPSYNC.md). Google Colab managed runtimes are intentionally not used for unattended lip-sync generation because their published policy prohibits creating deepfakes. The original presenter video must remain private and must not be committed to this public repository. Until a permitted GPU worker is configured and tested, the existing graphics-only renderer remains the active path.
+Model weights are open-weight; check each model's own license and usage terms before redistributing outputs or weights. GitHub-hosted CPU execution can be slow and has quota/runtime limits.
 
-## Reference creative direction
+## Daily operation
 
-The supplied reference is a 37.4-second presenter-led vertical explainer. Its visual grammar includes a fast hook, direct-to-camera presenter segments, technical illustrations, interface demonstrations, timed keyword captions, a practical takeaway and a CTA.
+`.github/workflows/generate-reels.yml` runs daily at 09:00 India time (03:30 UTC), and can also be started manually.
 
-The current renderer implements the multi-scene motion-graphic structure, technical diagrams and captions. It does **not** fabricate presenter footage. To reproduce the reference's real-presenter sections, add an authorized reusable presenter clip/footage asset later.
+1. Read configured RSS feeds and rank recent candidates.
+2. Run the specialist agents in sequence, retaining structured JSON outputs and model trace.
+3. Fail closed if source verification, fact-checking or editorial QA rejects the package.
+4. Generate Kokoro narration and render a 9:16 reel using the existing six-scene renderer.
+5. Run deterministic and optional vision-based media QA; retry up to three times.
+6. Create a public GitHub Release asset for the approved video and upload a full newsroom artifact.
+7. Publish to Instagram only when the explicit publishing switch and both Meta credentials are configured.
 
-## Quality gate
+## Enable Instagram publishing
 
-The local reviewer checks:
-- 9:16 vertical aspect ratio
-- 30–45 second duration
-- audio presence
-- at least six sampled frames across the entire reel
-- meaningful visual changes throughout the reel
-- all six scene image assets
-- subtitle asset presence
-- VLM critique of hook, scene variety, pacing, readability, narrative, factual grounding and CTA
+The workflow supports Instagram Graph API Reels publishing. Configure these repository settings:
 
-The reviewer tries the configured vision models in order. If all fail, deterministic media checks still decide technical integrity, and the report clearly records that semantic vision review was unavailable. Technical approval must not be confused with matching the presenter-led reference.
+- Repository Actions variable `AUTO_PUBLISH=true`
+- Repository Actions secret `INSTAGRAM_ACCESS_TOKEN` — a valid long-lived token with the required Instagram publishing permissions
+- Repository Actions secret `INSTAGRAM_USER_ID` — the Instagram professional account ID
 
-## Reliability policy
+The account must be eligible for Instagram Graph API publishing and the token must have the required permissions. The workflow creates a public GitHub Release asset so Meta can fetch the video URL. **Until the variable and secrets are configured, the workflow only generates, QA-checks and releases the reel; it does not post.** Confirm the first run manually before relying on scheduled publishing.
 
-- One reel per daily run at 09:00 India Standard Time.
-- Up to three render/review attempts; if still rejected, the run fails and no reel is approved.
-- Critical workflow failures create a GitHub issue notification.
-- No Instagram publishing or Meta credentials are used.
-- Approved packages are stored as GitHub Actions artifacts for 30 days; failure diagnostics are retained for 14 days. Artifacts are not permanent archival storage.
-- Model download, CPU inference, dependency installation and rendering must complete within the 90-minute job timeout.
-- Free hosted compute, cache availability, upstream RSS feeds, Meta policies (when publishing is later enabled), and dependency/model changes remain external risks. No free-hosted system can guarantee three years of uninterrupted operation without any maintenance.
+## Reliability and editorial safeguards
 
-## Configuration
-
-No API secrets are required for local model inference. The workflow downloads the primary and backup Ollama models (backup downloads are best-effort) and caches them.
+- A schedule is not a reason to invent a story: no suitable evidence means no reel.
+- The source verifier does not claim to have read article bodies; it evaluates the configured RSS evidence and URLs.
+- Single-source stories are labeled as such; no fake corroboration.
+- Fact-checking and editorial QA must pass before rendering is considered publishable.
+- Technical QA and semantic vision review are reported separately; technical checks do not prove factual accuracy.
+- Failed model chains, invalid JSON, rejected editorial review, render failures or media QA failures stop publication.
+- Release assets are public. Do not include private footage, personal information or credentials in the package.
 
 ## Local development
 
-Install requirements, FFmpeg and DejaVu fonts, install Ollama, pull `qwen2.5vl:3b`, start `ollama serve`, then run:
-
 ```bash
+pip install -r requirements.txt
+sudo apt-get install ffmpeg fonts-dejavu-core espeak-ng
+ollama serve
+ollama pull qwen2.5:3b
 ollama pull qwen2.5vl:3b
 ollama pull moondream:1.8b
-ollama pull qwen2.5:3b
-python scripts/run_pipeline.py
+python scripts/run_agentic_pipeline.py
 ```
+
+The existing `scripts/run_pipeline.py` remains available as the legacy single-pass pipeline.
