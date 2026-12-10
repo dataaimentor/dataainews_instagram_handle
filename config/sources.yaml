@@ -14,3 +14,18 @@ sources:
   - name: Microsoft Azure Blog
     url: https://azure.microsoft.com/en-us/blog/feed/
     topics: [cloud, data, AI]
+  - name: NVIDIA Blog
+    url: https://blogs.nvidia.com/feed/
+    topics: [AI, GPUs, infrastructure]
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    topics: [AI, startups, products]
+  - name: VentureBeat AI
+    url: https://venturebeat.com/category/ai/feed/
+    topics: [AI, enterprise, agents]
+  - name: Databricks Blog
+    url: https://www.databricks.com/blog/feed
+    topics: [data engineering, lakehouse, AI]
+  - name: InfoQ AI ML and Data Engineering
+    url: https://www.infoq.com/ai-ml-data-eng/news/rss/
+    topics: [AI, data engineering, MLOps]
