@@ -15,20 +15,21 @@ def slug(s): return re.sub(r"[^a-z0-9]+","-",s.lower()).strip("-")[:55] or "news
 
 def main():
     raw=fetch_items()
-    # Independent internet discovery expands beyond the curated RSS source list.
-    raw.extend(discover_public_news())
-    # Optional public-professional Instagram signals are leads only, never factual evidence.
-    for signal in fetch_public_professional_account_signals():
+    # Public Instagram account metadata is a trend signal only; it never becomes news evidence.
+    ig_signals=fetch_public_professional_account_signals()
+    trend_terms=[]
+    for signal in ig_signals:
         caption=signal.get("caption","")
-        raw.append({
-            "title": (caption.splitlines()[0] if caption else f"Instagram trend signal from @{signal['username']}")[:220],
-            "link": signal.get("permalink",""),
-            "summary": caption,
-            "published": signal.get("timestamp",""),
-            "source": f"Instagram @{signal['username']} (signal only)",
-            "topics": ["trend signal"],
-            "signal_only": True,
-        })
+        hashtags=re.findall(r"#([A-Za-z][A-Za-z0-9_]{2,40})",caption)
+        words=[w for w in re.findall(r"[A-Za-z][A-Za-z0-9.-]{3,30}",caption)
+               if w.lower() not in {"this","that","with","from","have","your","about","what","when","will","just","more","into","their","they","them","than","then","today","video","reel","post"}]
+        for term in hashtags + words[:2]:
+            if term.lower() not in {x.lower() for x in trend_terms}:
+                trend_terms.append(term)
+            if len(trend_terms)>=3: break
+        if len(trend_terms)>=3: break
+    # Internet discovery agent searches fresh stories and uses Instagram trends to shape query expansion.
+    raw.extend(discover_public_news(extra_queries=trend_terms))
     ranked=rank_items(raw,limit=int(os.getenv("NEWSROOM_MAX_ITEMS","35")))
     if not ranked: raise SystemExit("No fresh RSS stories; fail closed.")
     newsroom=DataAINewsroom()
