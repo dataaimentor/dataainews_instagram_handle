@@ -7,7 +7,7 @@ import requests
 class Ollama:
     def __init__(self):
         self.base=os.getenv("OLLAMA_HOST","http://127.0.0.1:11434").rstrip("/")
-        self.models=[m.strip() for m in os.getenv("NEWSROOM_MODELS","qwen2.5:3b,llama3.2:3b,gemma3:4b").split(",") if m.strip()]
+        self.models=[m.strip() for m in os.getenv("NEWSROOM_MODELS","qwen3:4b,qwen3:8b").split(",") if m.strip()]
         self.timeout=int(os.getenv("AGENT_TIMEOUT","180"))
 
     def ask(self, agent, system, payload, schema_hint):
