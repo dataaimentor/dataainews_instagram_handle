@@ -1,6 +1,13 @@
 name: Data AI News — Agentic Newsroom & Instagram Reels
 on:
   workflow_dispatch:
+    inputs:
+      model_profile:
+        description: Local open-model pool to load
+        required: true
+        type: choice
+        default: balanced
+        options: [balanced, expanded]
   schedule:
     - cron: "30 3 * * *" # 09:00 IST daily
 permissions:
@@ -24,7 +31,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
-          key: dataainews-ollama-qwen3-apache-v1
+          key: dataainews-ollama-${{ inputs.model_profile || 'balanced' }}-v2
       - name: Install media dependencies
         run: |
           sudo apt-get update
@@ -38,14 +45,19 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
-      - name: Download Apache-2.0 Qwen3 model chain
+      - name: Download local open-model pool
+        env:
+          MODEL_PROFILE: ${{ inputs.model_profile || 'balanced' }}
         run: |
           ollama pull qwen3:4b
-          ollama pull qwen3:8b || echo "Optional text fallback unavailable"
-          echo "Text fallback chain is limited to Apache-2.0 Qwen3 models"
+          ollama pull granite3.3:2b
+          ollama pull phi4-mini:3.8b
+          if [[ "$MODEL_PROFILE" == "expanded" ]]; then
+            ollama pull qwen3:8b
+            ollama pull deepseek-r1:7b
+            ollama pull qwen3-vl:4b || echo "Optional larger vision reviewer unavailable"
+          fi
           ollama pull qwen3-vl:2b || echo "Optional vision reviewer unavailable"
-          ollama pull qwen3-vl:4b || echo "Optional vision fallback unavailable"
-          echo "Vision fallback chain is limited to Apache-2.0 Qwen3-VL models"
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Validate newsroom Python and offline tests
@@ -56,10 +68,11 @@ jobs:
         id: newsroom
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
-          NEWSROOM_MODELS: qwen3:4b,qwen3:8b
+          MODEL_PROFILE: ${{ inputs.model_profile || 'balanced' }}
+          NEWSROOM_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,qwen3:8b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b' }}
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
           REVIEW_API_KEY: local-ollama
-          REVIEW_MODELS: qwen3-vl:2b,qwen3-vl:4b
+          REVIEW_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3-vl:2b,qwen3-vl:4b' || 'qwen3-vl:2b' }}
           KOKORO_VOICE: af_heart
           NEWSROOM_MAX_ITEMS: "35"
           MAX_RENDER_ATTEMPTS: "3"
