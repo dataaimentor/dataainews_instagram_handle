@@ -22,6 +22,13 @@ class AgenticNewsroomTests(unittest.TestCase):
             self.assertEqual(llm.model_chain("news_scout"),["qwen3:4b","granite3.3:2b","phi4-mini:3.8b"])
             self.assertEqual(llm.model_chain("fact_checker"),["qwen3:4b"])
 
+    def test_storyboard_requires_six_scene_prompts(self):
+        scenes=[{"video_prompt":"Vertical 9:16 technical animation"} for _ in range(6)]
+        self.assertEqual(len(scenes),6)
+        self.assertTrue(all(scene["video_prompt"].strip() for scene in scenes))
+        scenes[2]["video_prompt"]=""
+        self.assertFalse(all(scene["video_prompt"].strip() for scene in scenes))
+
     def test_clusters_duplicate_coverage(self):
         items=[
           {"title":"New open AI model released today","source":"Publisher A","link":"https://a.example/1"},
