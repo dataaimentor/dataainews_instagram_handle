@@ -9,7 +9,9 @@ Create a source-grounded, mobile-first Instagram news reel for @dataainews using
 - Creator-account posts are trend leads only; locate and verify the original story independently. Never copy creators' scripts, footage, edits or carousel layouts.
 
 ## Brand and creative direction
-- Use the official logo at `assets/data-ai-news-logo.jpeg`; do not generate or approximate it. Stop if missing/empty.
+- Use the exact official mascot logo supplied by the user at `assets/data-ai-news-logo.jpeg`; never generate, redraw, approximate, distort or crop it. Preserve aspect ratio and use contain-fit. Stop if missing/empty.
+- Match the supplied carousel references: navy outlines, white canvas, purple headlines, lavender and pastel accents, handwritten/editorial character, and a small logo badge. The reel can animate this identity rather than reproducing static carousel panels.
+- Use the full logo prominently for the opening or closing brand beat; use a small badge on other scenes.
 - Retain Data AI News navy/purple identity and readable mobile typography.
 - Use the Storyboard Director's six distinct scenes as a starting point, not a repeated fixed template.
 - Rotate the opening visual concept, camera/framing, composition, illustration treatment, accent use and motion. Check recent `archive/` and `published/` packages to avoid repeating recent hooks and scene compositions.
