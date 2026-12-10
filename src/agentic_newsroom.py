@@ -109,6 +109,15 @@ def enrich_shortlist(shortlist):
             source["article_fetch_status"]="fetched" if cache[url] else "rss_only"
     return shortlist
 
+def validate_storyboard(storyboard):
+    scenes=storyboard.get("scenes") if isinstance(storyboard,dict) else None
+    if not isinstance(scenes,list) or len(scenes)!=6:
+        raise RuntimeError("Storyboard Director must return exactly six scenes")
+    for index,scene in enumerate(scenes,1):
+        if not isinstance(scene,dict) or not str(scene.get("video_prompt","")).strip():
+            raise RuntimeError(f"Storyboard scene {index} is missing its standalone video prompt")
+    return storyboard
+
 def cluster_sources(items):
     """Group near-identical headlines from distinct RSS publishers."""
     groups=defaultdict(list)
