@@ -50,6 +50,9 @@ def candidates(now):
 def history():
  p=ROOT/'history'/'posted_urls.json'
  return json.loads(p.read_text()) if p.exists() else {'urls':[],'dates':[]}
+def reel_history():
+ p=ROOT/'history'/'reel_sources.json'
+ return json.loads(p.read_text()) if p.exists() else {'urls':[]}
 def ollama_select(items,date_str):
  models=[x.strip() for x in os.getenv("CAROUSEL_MODELS","qwen3:4b,granite3.3:2b,phi4-mini:3.8b").split(",") if x.strip()]
  if not models: raise PipelineError("No local open models configured.")
@@ -112,7 +115,8 @@ def make_caption(data):
  return text
 def run():
  now=datetime.now(timezone.utc); date_str=now.astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat(); hist=history()
- candidates=[c for c in candidates_now(now) if c['url'] not in set(hist.get('urls',[]))]
+ reel_urls=set(reel_history().get('urls',[]))
+ candidates=[c for c in candidates_now(now) if c['url'] not in set(hist.get('urls',[])) and c['url'] not in reel_urls]
  if len(candidates)<8: raise PipelineError(f'Only {len(candidates)} fresh verified stories; threshold is 8.')
  selected=ollama_select(candidates,date_str)
  edition=validate(selected,candidates,set(hist.get('urls',[])),date_str)
@@ -127,6 +131,11 @@ def run():
  if len(slides)!=10: raise PipelineError('Expected 10 carousel slides.')
  video=build_video(out/'edition.json',out/'video')
  if not Path(video).exists() or Path(video).stat().st_size<100000: raise PipelineError('MP4 generation failed.')
+ # Persist evening edition sources regardless of whether Instagram publishing is enabled.
+ p=ROOT/'history'/'carousel_sources.json'; p.parent.mkdir(parents=True,exist_ok=True)
+ h=json.loads(p.read_text()) if p.exists() else {'urls':[]}
+ h['urls']=sorted(set(h.get('urls',[])) | {s['source_url'] for s in edition['stories']})
+ p.write_text(json.dumps(h,indent=2))
  print('Created 10 slides and video:',video); return out
 # Keep helper name distinct from the run() local variable.
 def candidates_now(now): return candidates(now)
