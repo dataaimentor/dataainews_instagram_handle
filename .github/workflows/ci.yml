@@ -20,5 +20,5 @@ jobs:
         run: python -m compileall -q src scripts tests
       - name: Validate YAML and agent routing tests
         run: |
-          python -c "import yaml; yaml.safe_load(open('config/model_catalog.yaml')); yaml.safe_load(open('config/sources.yaml'))"
-          python -m unittest tests.test_agentic_newsroom -v
+          python -c "import yaml; [yaml.safe_load(open(p)) for p in ['config/model_catalog.yaml','config/sources.yaml','.github/workflows/generate-reels.yml','.github/workflows/daily-carousel.yml']]"
+          python -m unittest tests.test_agentic_newsroom tests.test_research_agents -v
