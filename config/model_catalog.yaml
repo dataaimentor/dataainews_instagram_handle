@@ -23,4 +23,4 @@ models:
   - {id: deepseek-r1:7b, family: DeepSeek-R1 distilled, license: MIT-release-check-base-terms, task: adversarial-reasoning-fact-check, model_card: https://github.com/deepseek-ai/DeepSeek-R1, profile: expanded}
   - {id: qwen3-vl:2b, family: Qwen3-VL, license: Apache-2.0, task: visual-review, model_card: https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct, profile: balanced}
   - {id: qwen3-vl:4b, family: Qwen3-VL, license: Apache-2.0, task: stronger-visual-review, model_card: https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct, profile: expanded}
-  - {id: kokoro-82m, family: Kokoro, license: Apache-2.0, task: local-tts, model_card: https://huggingface.co/hexgrad/Kokoro-82M, profile: always
+  - {id: kokoro-82m, family: Kokoro, license: Apache-2.0, task: local-tts, model_card: https://huggingface.co/hexgrad/Kokoro-82M, profile: always}
