@@ -1,7 +1,7 @@
 name: Data AI News daily carousel and roundup video
 on:
   schedule:
-    - cron: '30 3 * * *'
+    - cron: '30 12 * * *' # 18:00 IST daily
   workflow_dispatch:
     inputs:
       model_profile:
@@ -60,6 +60,9 @@ jobs:
       - name: Generate carousel and video
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      INSTAGRAM_RESEARCH_USERNAMES: ${{ vars.INSTAGRAM_RESEARCH_USERNAMES }}
           CAROUSEL_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b,qwen3:8b,mistral-nemo:12b' || (inputs.model_profile == 'research' && 'smollm2:1.7b,olmo2:7b,qwen2.5:7b,mistral:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b') }}
         run: python src/pipeline.py
       - name: Validate media
