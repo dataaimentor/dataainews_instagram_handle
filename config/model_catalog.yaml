@@ -30,5 +30,5 @@ models:
   - {id: olmo2:7b, family: AI2 OLMo 2, license: Apache-2.0, task: open-research-and-instruction, model_card: https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct, profile: research}
   - {id: qwen2.5:7b, family: Qwen2.5, license: Apache-2.0, task: alternative-general-instruct, model_card: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct, profile: research}
   - {id: mistral:7b, family: Mistral 7B, license: Apache-2.0, task: alternative-general-instruct, model_card: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3, profile: research}
-  - {id: moondream:1.8b, family: Moondream 2, license: Apache-2.0, task: lightweight-visual-critique, model_card: https://huggingface.co/vikhyatk/moondream2, profile: balanced-expanded-research}
+  - {id: moondream:1.8b, family: Moondream 2, license: Apache-2.0, task: lightweight-visual-critique, model_card: https://huggingface.co/vikhyatk/moondream2, profile: all}
   - {id: kokoro-82m, family: Kokoro, license: Apache-2.0, task: local-tts, model_card: https://huggingface.co/hexgrad/Kokoro-82M, profile: always}
