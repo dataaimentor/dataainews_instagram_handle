@@ -2,7 +2,7 @@ import os
 import yaml
 import unittest
 from unittest.mock import patch
-from src.agentic_newsroom import DataAINewsroom, Ollama, cluster_sources, _compact
+from src.agentic_newsroom import DataAINewsroom, Ollama, cluster_sources, _compact, validate_storyboard
 
 class AgenticNewsroomTests(unittest.TestCase):
     def test_model_catalog_profiles_and_routes_are_valid(self):
@@ -23,11 +23,13 @@ class AgenticNewsroomTests(unittest.TestCase):
             self.assertEqual(llm.model_chain("fact_checker"),["qwen3:4b"])
 
     def test_storyboard_requires_six_scene_prompts(self):
-        scenes=[{"video_prompt":"Vertical 9:16 technical animation"} for _ in range(6)]
-        self.assertEqual(len(scenes),6)
-        self.assertTrue(all(scene["video_prompt"].strip() for scene in scenes))
-        scenes[2]["video_prompt"]=""
-        self.assertFalse(all(scene["video_prompt"].strip() for scene in scenes))
+        plan={"scenes":[{"video_prompt":"Vertical 9:16 technical animation"} for _ in range(6)]}
+        self.assertIs(validate_storyboard(plan),plan)
+        plan["scenes"][2]["video_prompt"]=""
+        with self.assertRaisesRegex(RuntimeError,"scene 3"):
+            validate_storyboard(plan)
+        with self.assertRaisesRegex(RuntimeError,"exactly six"):
+            validate_storyboard({"scenes":[]})
 
     def test_clusters_duplicate_coverage(self):
         items=[
