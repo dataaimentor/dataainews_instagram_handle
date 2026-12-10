@@ -64,7 +64,7 @@ The carousel workflow is independent from the single-story daily reel workflow. 
 
 ## Daily operation
 
-`.github/workflows/generate-reels.yml` runs daily at 09:00 India time (03:30 UTC), and can also be started manually.
+`.github/workflows/generate-reels.yml` runs daily at 09:00 India time (03:30 UTC). `.github/workflows/daily-carousel.yml` runs independently at 18:00 India time (12:30 UTC). Both can also be started manually. The reel writes `history/reel_sources.json`; the evening carousel excludes those URLs and records its own sources in `history/carousel_sources.json`, so the formats have separate discovery cycles and avoid same-day repeats.
 
 1. Read configured RSS feeds, normalize publication dates, enforce a seven-day freshness window and rank candidates. Fetch up to six public article excerpts for research; RSS summaries remain the fallback.
 2. Run the specialist agents in sequence, retaining structured JSON outputs and model trace.
@@ -73,6 +73,13 @@ The carousel workflow is independent from the single-story daily reel workflow. 
 5. Run deterministic and optional vision-based media QA; retry up to three times.
 6. Create a public GitHub Release asset for the approved video and upload a full newsroom artifact.
 7. Publish to Instagram only when the explicit publishing switch and both Meta credentials are configured.
+
+## Internet and Instagram research agents
+
+- `src/internet_news_agent.py` searches Google News RSS and GDELT for current AI, data, cloud, model and infrastructure stories. These are discovery leads, not trusted facts; source verification must fetch the original publisher and ground every claim before production.
+- `src/instagram_research_agent.py` optionally uses Meta's Instagram Graph API Business Discovery endpoint to inspect recent public media metadata from public professional accounts. It does not scrape Instagram pages, bypass login, access private accounts, download other creators' videos or reuse their content.
+- Configure the repository Actions variable `INSTAGRAM_RESEARCH_USERNAMES` as comma-separated public professional-account usernames (without @). It requires `INSTAGRAM_ACCESS_TOKEN` and `INSTAGRAM_USER_ID` for your own eligible Instagram professional account, with the required Meta permissions and Business Discovery access. If these are absent, Instagram research safely skips.
+- Instagram captions and engagement are used only as trend signals; the newsroom must independently locate and verify original news sources. Do not copy another creator's script, edit, footage or carousel.
 
 ## Enable Instagram publishing
 
