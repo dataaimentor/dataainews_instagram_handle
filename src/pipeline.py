@@ -114,7 +114,9 @@ def run():
  now=datetime.now(timezone.utc); date_str=now.astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat(); hist=history()
  candidates=[c for c in candidates_now(now) if c['url'] not in set(hist.get('urls',[]))]
  if len(candidates)<8: raise PipelineError(f'Only {len(candidates)} fresh verified stories; threshold is 8.')
- edition=validate(ollama_select(candidates,date_str),candidates,set(hist.get('urls',[])),date_str)
+ selected=ollama_select(candidates,date_str)
+ edition=validate(selected,candidates,set(hist.get('urls',[])),date_str)
+ edition['editor_model']=selected.get('_model_used','unknown')
  out=ROOT/'output'/date_str; out.mkdir(parents=True,exist_ok=True)
  (out/'edition.json').write_text(json.dumps(edition,ensure_ascii=False,indent=2))
  (out/'caption.txt').write_text(make_caption(edition))
