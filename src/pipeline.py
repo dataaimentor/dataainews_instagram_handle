@@ -63,12 +63,17 @@ def overlaps_reel_story(candidate, titles):
  key=title_key(candidate)
  if not key: return False
  return any(SequenceMatcher(None,key,title_key(old)).ratio() >= 0.72 for old in titles if old)
+def load_creative_brief():
+ p=ROOT/'config'/'carousel_creative_brief.md'
+ if not p.exists(): raise PipelineError('Carousel creative brief is missing.')
+ return p.read_text(encoding='utf-8')
 def ollama_select(items,date_str):
  models=[x.strip() for x in os.getenv("CAROUSEL_MODELS","qwen3:4b,granite3.3:2b,phi4-mini:3.8b").split(",") if x.strip()]
  if not models: raise PipelineError("No local open models configured.")
  # Keep the prompt within realistic context limits on CPU runners.
  compact=[{k:c.get(k) for k in ("title","url","published","source_name")} | {"source_text":c.get("source_text","")[:1800]} for c in items[:12]]
- prompt='''You are the editor of Data AI News. Select exactly 8 distinct, recent stories from the supplied VERIFIED article text. Do not invent facts, figures, quotes, dates or capabilities. Attribute company claims and allegations. Return JSON only with date, cover_subtitle, stories. Each story: category, headline <=40 chars, summary <=180 chars, summary_evidence exact contiguous quote, bullets array of exactly 3 points <=95 chars, bullet_evidence exact quotes array of 3, visual_type flow/cards/bullets, why_it_matters <=120 chars, source_name, source_url exactly from candidate, optional stat_value/stat_label/stat_evidence. A statistic is valid only with exact evidence containing its number. If fewer than eight good distinct stories, return stories: [].'''
+ prompt='''You are the editor and visual director of Data AI News. Select exactly 8 distinct, recent stories from supplied VERIFIED article text. Do not invent facts, figures, quotes, dates, capabilities or source claims. Attribute company claims and allegations. Return JSON only with date, cover_subtitle, cover_concept, stories. The cover_concept must describe a genuinely distinct visual concept and composition, not just a headline swap. Each story: category, headline <=40 chars, summary <=180 chars, summary_evidence exact contiguous quote, bullets array of exactly 3 points <=95 chars, bullet_evidence exact quotes array of 3, visual_type one of flow, comparison, timeline, architecture, dashboard, quote, map, cards, bullets, ecosystem, why_it_matters <=120 chars, source_name, source_url exactly from candidate, optional stat_value/stat_label/stat_evidence. Use a purposeful different visual_type across adjacent stories when suitable. A statistic is valid only with exact evidence containing its number. If fewer than eight good distinct stories, return stories: [].'''
+ prompt += "\\nVISUAL CREATIVE BRIEF:\\n"+load_creative_brief()
  prompt += '\nDATE: '+date_str+'\nCANDIDATES:\n'+json.dumps(compact,ensure_ascii=False)
  failures=[]
  for model in models:
@@ -103,7 +108,7 @@ def validate(data,items,old,date_str):
    if not s.get(key) or len(s[key])>lim: raise PipelineError(f'Story {i}: invalid {key}.')
   bullets=s.get('bullets',[]); evidence=s.get('bullet_evidence',[])
   if len(bullets)!=3 or any(not b or len(b)>95 for b in bullets): raise PipelineError(f'Story {i}: three concise bullets required.')
-  if s.get('visual_type') not in ('flow','cards','bullets'): raise PipelineError(f'Story {i}: unsupported visual type.')
+  if s.get('visual_type') not in ('flow','comparison','timeline','architecture','dashboard','quote','map','cards','bullets','ecosystem'): raise PipelineError(f'Story {i}: unsupported visual type.')
   if not s.get('summary_evidence') or s['summary_evidence'].casefold() not in source.casefold(): raise PipelineError(f'Story {i}: summary is not source-grounded.')
   if len(evidence)!=3 or any(not q or q.casefold() not in source.casefold() for q in evidence): raise PipelineError(f'Story {i}: bullet evidence missing.')
   dt=parse_dt(c['published'])
@@ -134,10 +139,9 @@ def run():
  selected=ollama_select(candidates,date_str)
  edition=validate(selected,candidates,set(hist.get('urls',[])),date_str)
  edition['editor_model']=selected.get('_model_used','unknown')
- out=ROOT/'output'/date_str; out.mkdir(parents=True,exist_ok=True)
+ out=ROOT/'published'/date_str; out.mkdir(parents=True,exist_ok=True)
  (out/'edition.json').write_text(json.dumps(edition,ensure_ascii=False,indent=2))
- (out/'caption.txt').write_text(make_caption(edition))
- (out/'video_caption.txt').write_text(f'Data AI News | {datetime.fromisoformat(date_str).strftime("%d %B %Y")}\n\nToday’s tech headlines in under 40 seconds.\n\n#TechNews #ArtificialIntelligence #DataEngineering #CloudComputing #TechUpdates\n')
+ caption=make_caption(edition)\n (out/'caption.md').write_text(caption+'\\n')\n (out/'caption.txt').write_text(caption+'\\n')\n (out/'video_caption.txt').write_text(f'Data AI News | {datetime.fromisoformat(date_str).strftime("%d %B %Y")}\n\nToday’s tech headlines in under 40 seconds.\n\n#TechNews #ArtificialIntelligence #DataEngineering #CloudComputing #TechUpdates\n')
  links='\n'.join(f'{i}. **{s["source_name"]}** — [{s["headline"]}]({s["source_url"]})' for i,s in enumerate(edition['stories'],1))
  (out/'sources.md').write_text(f'# Sources · {date_str}\n\n{links}\n')
  slides=render_carousel(out/'edition.json',out)
@@ -149,6 +153,18 @@ def run():
  h=json.loads(p.read_text()) if p.exists() else {'urls':[]}
  h['urls']=sorted(set(h.get('urls',[])) | {s['source_url'] for s in edition['stories']})
  p.write_text(json.dumps(h,indent=2))
+ manifest={
+  'date':date_str,'account':{'username':'dataainews','id':'17841425177826289'},
+  'dimensions':{'width':1080,'height':1350,'aspect_ratio':'4:5'},
+  'slides':[{'file':p.name,'order':i+1,'bytes':p.stat().st_size,'stories':[edition['stories'][i-1]['source_url']] if 1<=i<=8 else []}
+            for i,p in enumerate(slides)],
+  'sources':[{'headline':s['headline'],'url':s['source_url'],'publisher':s['source_name']} for s in edition['stories']],
+  'logo_asset':'assets/data-ai-news-logo.jpeg','editor_model':edition['editor_model'],
+  'validation':{'slide_count':len(slides),'all_jpeg':all(p.suffix.lower()=='.jpg' for p in slides),
+                'all_under_8mb':all(p.stat().st_size<8*1024*1024 for p in slides)}
+ }
+ if not manifest['validation']['all_jpeg'] or not manifest['validation']['all_under_8mb']: raise PipelineError('Slide file validation failed.')
+ (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
  print('Created 10 slides and video:',video); return out
 # Keep helper name distinct from the run() local variable.
 def candidates_now(now): return candidates(now)
