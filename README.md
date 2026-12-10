@@ -44,10 +44,17 @@ Model-card references: [Qwen3](https://github.com/QwenLM/Qwen3), [Granite 3.3 2B
 
 GitHub-hosted CPU runners may be slow and can hit time limits when loading the expanded pool. Expanded is opt-in, not downloaded on every daily run.
 
+## Creative briefs and official brand assets
+
+- `config/carousel_creative_brief.md` is loaded into the carousel editor prompt. It enforces 10 slides, source-grounded stories, varied editorial compositions, daily cover rotation, mobile legibility, exact output files and fail-closed rules.
+- `config/reel_creative_brief.md` is loaded into the Storyboard Director prompt. It asks for varied six-scene reel concepts, authentic evidence assets, no fabricated UI/logos and recent-package repetition checks.
+- The official logo lives at `assets/data-ai-news-logo.jpeg`. Both renderers use this asset; rendering stops if it is missing or invalid.
+- The carousel writes a dated package under `published/YYYY-MM-DD/` with ten JPEGs, `caption.md`, `sources.md` and `manifest.json`.
+
 ## Daily carousel + roundup video
 
 The same repository also contains a complementary eight-story edition pipeline:
-- 10-slide carousel at 1080×1350 (cover + eight story slides + CTA)
+- 10-slide carousel at 1080×1350 (cover + eight story slides + CTA), with varied visual treatments rather than a single repeated story layout
 - Companion vertical MP4 roundup assembled from the same validated stories
 - 48-hour publication window, duplicate-source history, exact quote/evidence checks and fail-closed minimum of eight stories
 - Local Ollama editorial selection; no Gemini SDK, API key or hosted inference
