@@ -37,7 +37,10 @@ def render_one(data,i,logo):
 </style></head><body><div class="page">{content}</div></body></html>'''
 def render_carousel(data_path,output_dir,logo_path=None):
  data=json.loads(Path(data_path).read_text()); root=Path(__file__).resolve().parents[1]; lp=Path(logo_path) if logo_path else root/'assets'/'data-ai-news-logo.jpeg'; logo=None
- if not lp.exists() or lp.stat().st_size < 1000:\n  raise RuntimeError(f'Official Data AI News logo is missing or invalid: {lp}')\n if lp.exists() and lp.stat().st_size > 0:\n  import base64
+ if not lp.exists() or lp.stat().st_size < 1000:
+  raise RuntimeError(f'Official Data AI News logo is missing or invalid: {lp')
+ if lp.exists() and lp.stat().st_size > 0:
+  import base64
   logo='data:image/jpeg;base64,'+base64.b64encode(lp.read_bytes()).decode()
  slides=[{'teasers':data['stories'][:3]},*data['stories'],{}]; out=Path(output_dir); out.mkdir(parents=True,exist_ok=True)
  with sync_playwright() as p:
