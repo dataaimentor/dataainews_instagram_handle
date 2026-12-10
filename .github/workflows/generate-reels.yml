@@ -38,7 +38,7 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
-      - name: Download open-weight model chain
+      - name: Download Apache-2.0 Qwen3 model chain
         run: |
           ollama pull qwen3:4b
           ollama pull qwen3:8b || echo "Optional text fallback unavailable"
@@ -48,6 +48,10 @@ jobs:
           echo "Vision fallback chain is limited to Apache-2.0 Qwen3-VL models"
       - name: Install Python dependencies
         run: pip install -r requirements.txt
+      - name: Validate newsroom Python and offline tests
+        run: |
+          python -m compileall -q src scripts tests
+          python -m unittest tests.test_agentic_newsroom -v
       - name: Run multi-agent newsroom, render and QA
         id: newsroom
         env:
