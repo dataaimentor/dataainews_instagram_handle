@@ -65,7 +65,7 @@ def _gdelt_search(query: str, limit: int = 15):
         })
     return results
 
-def discover_public_news():
+def discover_public_news(extra_queries=None):
     """Search public news indexes for fresh leads; never treats search snippets as proof."""
     queries = [
         "artificial intelligence OR generative AI OR AI agents",
@@ -73,6 +73,10 @@ def discover_public_news():
         "open source AI models OR LLM releases OR machine learning",
         "cloud computing OR GPU OR semiconductor technology",
     ]
+    for term in (extra_queries or [])[:3]:
+        clean = " ".join(str(term).split())[:90]
+        if clean:
+            queries.append(clean + " AI data technology")
     found = []
     for query in queries:
         try:
