@@ -7,7 +7,7 @@ on:
         required: true
         type: choice
         default: balanced
-        options: [balanced, expanded]
+        options: [balanced, expanded, research]
   schedule:
     - cron: "30 3 * * *" # 09:00 IST daily
 permissions:
@@ -56,6 +56,11 @@ jobs:
             ollama pull qwen3:8b
             ollama pull deepseek-r1:7b
             ollama pull qwen3-vl:4b || echo "Optional larger vision reviewer unavailable"
+          elif [[ "$MODEL_PROFILE" == "research" ]]; then
+            ollama pull smollm2:1.7b
+            ollama pull olmo2:7b
+            ollama pull qwen2.5:7b
+            ollama pull mistral:7b
           fi
           ollama pull qwen3-vl:2b || echo "Optional vision reviewer unavailable"
       - name: Install Python dependencies
@@ -69,7 +74,7 @@ jobs:
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
           MODEL_PROFILE: ${{ inputs.model_profile || 'balanced' }}
-          NEWSROOM_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,qwen3:8b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b' }}
+          NEWSROOM_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,qwen3:8b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b' || (inputs.model_profile == 'research' && 'smollm2:1.7b,olmo2:7b,qwen2.5:7b,mistral:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b') }}
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
           REVIEW_API_KEY: local-ollama
           REVIEW_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3-vl:2b,qwen3-vl:4b' || 'qwen3-vl:2b' }}
