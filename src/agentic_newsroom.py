@@ -2,6 +2,8 @@
 import json, os, re
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
+from html.parser import HTMLParser
+from urllib.parse import urlparse
 import requests
 
 class Ollama:
@@ -38,6 +40,53 @@ def _compact(item):
     # Keep the scout prompt inside small-model context limits.
     limits={"title":220,"summary":700,"link":220,"published":40,"source":90}
     return {k:str(item.get(k,""))[:limits[k]] for k in limits}
+
+class ArticleExtractor(HTMLParser):
+    """Small standard-library extractor; never executes page scripts."""
+    SKIP={"script","style","nav","footer","header","aside","form","noscript","svg"}
+    def __init__(self):
+        super().__init__()
+        self.skip_depth=0
+        self.parts=[]
+    def handle_starttag(self,tag,attrs):
+        if tag in self.SKIP: self.skip_depth+=1
+    def handle_endtag(self,tag):
+        if tag in self.SKIP and self.skip_depth: self.skip_depth-=1
+    def handle_data(self,data):
+        value=" ".join(data.split())
+        if value and not self.skip_depth and len(value)>25:
+            self.parts.append(value)
+
+def fetch_article_excerpt(url):
+    """Fetch a bounded text excerpt from a public article URL for evidence review."""
+    try:
+        parsed=urlparse(url)
+        if parsed.scheme not in ("http","https") or not parsed.netloc: return ""
+        response=requests.get(url,headers={"User-Agent":"DataAINewsResearchBot/1.0 (+https://github.com/dataaimentor/dataainews_instagram_handle)"},
+                              timeout=12,allow_redirects=True)
+        response.raise_for_status()
+        if "html" not in response.headers.get("content-type","").lower(): return ""
+        parser=ArticleExtractor()
+        parser.feed(response.text[:1_000_000])
+        return " ".join(parser.parts)[:3500]
+    except Exception as exc:
+        print(f"[RESEARCH] article fetch unavailable: {type(exc).__name__}: {exc}")
+        return ""
+
+def enrich_shortlist(shortlist):
+    # Bound network work to six pages per run; RSS remains the fallback evidence.
+    fetched=0
+    cache={}
+    for candidate in shortlist[:3]:
+        for source in candidate.get("sources",[])[:2]:
+            if fetched>=6: break
+            url=source.get("link","")
+            if url not in cache:
+                cache[url]=fetch_article_excerpt(url)
+                fetched+=1
+            source["article_excerpt"]=cache[url]
+            source["article_fetch_status"]="fetched" if cache[url] else "rss_only"
+    return shortlist
 
 def cluster_sources(items):
     """Group near-identical headlines from distinct RSS publishers."""
@@ -87,10 +136,11 @@ class DataAINewsroom:
                     shortlist.append({"scout":entry,"sources":[_compact(x) for x in clusters[idx]]})
             except Exception: pass
         if not shortlist: raise RuntimeError("News Scout returned no valid story shortlist")
+        shortlist=enrich_shortlist(shortlist)
 
         # Agent 2: verify evidence and explicitly label single-source stories.
         research=self.stage("source_verifier",
-          "You are a rigorous technology-news fact researcher. Evaluate only the supplied RSS titles, summaries, dates and URLs. Identify corroboration across independent publishers, separate confirmed details from claims, flag missing evidence and stale items. Never pretend you opened a URL. A single source is not corroboration. Recommend one story only if sufficiently specific and timely; do not fabricate a second source.",
+          "You are a rigorous technology-news fact researcher. Evaluate the supplied RSS titles, summaries, dates, URLs and fetched article excerpts. Identify corroboration across independent publishers, separate confirmed details from claims, flag missing evidence and stale items. An article excerpt is partial evidence, not proof of every claim. A single source is not corroboration. Recommend one story only if sufficiently specific and timely; do not fabricate a second source.",
           {"shortlist":shortlist},
           '{"recommended_group_id":0,"verified_facts":["..."],"unverified_claims":["..."],"source_count":1,"corroboration":"single_source|partial|multiple_sources","confidence":0.0,"caveats":["..."],"reject":false}')
         try: selected_group=int(research.get("recommended_group_id"))
