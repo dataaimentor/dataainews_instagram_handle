@@ -43,6 +43,24 @@ Model-card references: [Qwen3](https://github.com/QwenLM/Qwen3), [Granite 3.3 2B
 
 GitHub-hosted CPU runners may be slow and can hit time limits when loading the expanded pool. Expanded is opt-in, not downloaded on every daily run.
 
+## Daily carousel + roundup video
+
+The same repository also contains a complementary eight-story edition pipeline:
+- 10-slide carousel at 1080×1350 (cover + eight story slides + CTA)
+- Companion vertical MP4 roundup assembled from the same validated stories
+- 48-hour publication window, duplicate-source history, exact quote/evidence checks and fail-closed minimum of eight stories
+- Local Ollama editorial selection; no Gemini SDK, API key or hosted inference
+- Balanced, expanded and research model profiles, selected on manual dispatch
+- Separate GitHub Release gate; keep AUTO_PUBLISH disabled until a human reviews the first complete edition
+
+Run locally after installing Playwright Chromium:
+```bash
+python -m playwright install chromium
+python src/pipeline.py
+```
+
+The carousel workflow is independent from the single-story daily reel workflow. Both use the same local-only model policy but produce distinct formats and release assets.
+
 ## Daily operation
 
 `.github/workflows/generate-reels.yml` runs daily at 09:00 India time (03:30 UTC), and can also be started manually.
