@@ -69,34 +69,26 @@ jobs:
           TAG="dataainews-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
           gh release create "$TAG" "${{ steps.newsroom.outputs.archive_dir }}/reel.mp4#Data AI News Reel" \
             --title "Data AI News Reel — $(date -u +%Y-%m-%d)" \
-            --notes "Approved by the multi-agent Data AI News newsroom. See attached source and QA artifacts in the workflow run."
+            --notes "Approved by the multi-agent Data AI News newsroom. See the workflow artifact for source and QA reports."
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "video_url=https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
       - name: Publish approved reel to Instagram
-        if: success() && vars.AUTO_PUBLISH == 'true' && secrets.INSTAGRAM_ACCESS_TOKEN != '' && secrets.INSTAGRAM_USER_ID != ''
+        if: success() && vars.AUTO_PUBLISH == 'true'
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           REEL_PUBLIC_URL: ${{ steps.release.outputs.video_url }}
-          REEL_CAPTION: ${{ steps.newsroom.outputs.archive_dir }}
+          NEWSROOM_PACKAGE: ${{ steps.newsroom.outputs.archive_dir }}/newsroom.json
           META_GRAPH_VERSION: v23.0
         run: |
-          python - <<'PY'
-          import json,os
-          p=os.environ["REEL_CAPTION"]+"/newsroom.json"
-          data=json.load(open(p,encoding="utf-8"))
-          story=data["story"]
-          caption=(story.get("title","Data AI News") + "\\n\\n" +
-                   data["narration"] + "\\n\\nSources:\\n" +
-                   "\\n".join(x.get("link","") for x in data.get("all_sources",[])[:4]) +
-                   "\\n\\n#DataAI #AI #DataEngineering #TechNews")
-          with open(os.environ["GITHUB_ENV"],"a",encoding="utf-8") as f:
-              f.write("REEL_CAPTION="+caption.replace("\\n","%0A")+"\\n")
-          PY
+          if [[ -z "$INSTAGRAM_ACCESS_TOKEN" || -z "$INSTAGRAM_USER_ID" ]]; then
+            echo "AUTO_PUBLISH is enabled, but Instagram credentials are missing. Skipping posting."
+            exit 0
+          fi
           python -m src.instagram_publisher
-      - name: Explain skipped publishing
-        if: success() && (vars.AUTO_PUBLISH != 'true' || secrets.INSTAGRAM_ACCESS_TOKEN == '' || secrets.INSTAGRAM_USER_ID == '')
-        run: echo "Reel was generated, QA-approved and released. Instagram publishing is disabled or its Meta credentials are not configured."
+      - name: Explain skipped Instagram publishing
+        if: success() && vars.AUTO_PUBLISH != 'true'
+        run: echo "Reel generated, QA-approved and released. Set AUTO_PUBLISH=true and configure Meta secrets to enable posting."
       - name: Upload newsroom package
         if: always()
         uses: actions/upload-artifact@v4
