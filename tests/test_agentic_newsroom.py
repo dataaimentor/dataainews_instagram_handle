@@ -1,9 +1,15 @@
 import os
 import unittest
 from unittest.mock import patch
-from src.agentic_newsroom import DataAINewsroom, cluster_sources, _compact
+from src.agentic_newsroom import DataAINewsroom, Ollama, cluster_sources, _compact
 
 class AgenticNewsroomTests(unittest.TestCase):
+    def test_agent_model_routing_uses_only_loaded_models(self):
+        with patch.dict(os.environ,{"MODEL_PROFILE":"balanced","NEWSROOM_MODELS":"qwen3:4b,granite3.3:2b,phi4-mini:3.8b"}):
+            llm=Ollama()
+            self.assertEqual(llm.model_chain("news_scout"),["qwen3:4b","granite3.3:2b","phi4-mini:3.8b"])
+            self.assertEqual(llm.model_chain("fact_checker"),["qwen3:4b"])
+
     def test_clusters_duplicate_coverage(self):
         items=[
           {"title":"New open AI model released today","source":"Publisher A","link":"https://a.example/1"},
