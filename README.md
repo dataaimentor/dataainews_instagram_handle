@@ -20,16 +20,27 @@ A daily, source-grounded technology-news newsroom that discovers current Data/AI
 
 The system reuses the existing `src/reel_renderer.py`, `src/voice_generator.py` and `src/review_agent.py`; it adds an explicit newsroom orchestration layer rather than replacing working media production code.
 
-## Open-source model and license policy
+## Open-model ecosystem and routing
 
-All agent inference runs locally through Ollama on the GitHub Actions runner. The selected Qwen3 and Qwen3-VL checkpoints are published under Apache-2.0. No OpenAI, Gemini, Claude, Llama, Gemma, hosted inference or paid model API calls are used.
+The newsroom supports a local-only, configurable model pool through Ollama. Agent-specific routing lets source verification and fact-checking prefer reasoning models, while hooks and scripts use compact instruction models. Each agent falls back only to models loaded in the selected profile. The registry is config/model_catalog.yaml.
 
-- Text agent chain: `qwen3:4b` → `qwen3:8b`
-- Optional visual critique: `qwen3-vl:2b` → `qwen3-vl:4b`
-- Narration: Kokoro TTS locally
-- Rendering and deterministic QA: Pillow + FFmpeg
+| Family | Model | Upstream license | Intended role |
+|---|---|---|---|
+| Qwen3 | 4B / 8B | Apache-2.0 | General editorial work, multilingual content and fallback |
+| IBM Granite 3.3 | 2B Instruct | Apache-2.0 | Structured outputs and storyboard |
+| Microsoft Phi-4-mini | 3.8B Instruct | MIT | Hooks, concise writing and compact reasoning |
+| DeepSeek-R1 distilled | 7B | MIT release; verify base-model terms for derivative use | Adversarial reasoning and fact-check critique |
+| Qwen3-VL | 2B / 4B | Apache-2.0 | Optional visual critique of rendered frames |
+| Kokoro | 82M TTS | Apache-2.0 | Local narration |
 
-Model license references: [Qwen3-4B (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-4B), [Qwen3-VL-2B-Instruct (Apache-2.0)](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct), and [Kokoro-82M TTS (Apache-2.0)](https://huggingface.co/hexgrad/Kokoro-82M). GitHub-hosted CPU execution can be slow and has quota/runtime limits.
+Model-card references: [Qwen3](https://github.com/QwenLM/Qwen3), [Granite 3.3 2B](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct), [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct), [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1), [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct), and [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M).
+
+- Balanced (daily default): Qwen3 4B + Granite 2B + Phi-4-mini 3.8B; optional Qwen3-VL 2B review.
+- Expanded (manual dispatch): adds Qwen3 8B, DeepSeek-R1 7B and Qwen3-VL 4B.
+- Add new models only after confirming exact checkpoint, runtime tag, upstream license, hardware fit and task quality. Open weights are not automatically OSI open source; license metadata is recorded per checkpoint.
+- No OpenAI, Gemini, Claude, hosted inference or paid model APIs are used. Kokoro TTS and media rendering remain local.
+
+GitHub-hosted CPU runners may be slow and can hit time limits when loading the expanded pool. Expanded is opt-in, not downloaded on every daily run.
 
 ## Daily operation
 
