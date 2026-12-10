@@ -121,7 +121,7 @@ def validate(data,items,old,date_str):
    nums=re.findall(r'\d+(?:\.\d+)?',str(stat)); cited=re.findall(r'\d+(?:\.\d+)?',evidence)
    if any(n not in cited for n in nums): raise PipelineError(f'Story {i}: statistic number unsupported.')
   s['stat']=str(stat) if stat else None; s['stat_label']=s.get('stat_label') if stat else None
- return {'date':date_str,'cover_subtitle':data.get('cover_subtitle',''),'stories':stories}
+ return {'date':date_str,'cover_subtitle':data.get('cover_subtitle',''),'cover_concept':data.get('cover_concept',''),'stories':stories}
 def make_caption(data):
  label=datetime.fromisoformat(data['date']).strftime('%d %B %Y')
  lines=[f'Data AI News | {label}','']+[f'{i}. {s["headline"]}' for i,s in enumerate(data['stories'][:4],1)]+['','#TechNews #ArtificialIntelligence #DataEngineering #CloudComputing #TechUpdates']
@@ -141,7 +141,10 @@ def run():
  edition['editor_model']=selected.get('_model_used','unknown')
  out=ROOT/'published'/date_str; out.mkdir(parents=True,exist_ok=True)
  (out/'edition.json').write_text(json.dumps(edition,ensure_ascii=False,indent=2))
- caption=make_caption(edition)\n (out/'caption.md').write_text(caption+'\\n')\n (out/'caption.txt').write_text(caption+'\\n')\n (out/'video_caption.txt').write_text(f'Data AI News | {datetime.fromisoformat(date_str).strftime("%d %B %Y")}\n\nToday’s tech headlines in under 40 seconds.\n\n#TechNews #ArtificialIntelligence #DataEngineering #CloudComputing #TechUpdates\n')
+ caption=make_caption(edition)
+ (out/'caption.md').write_text(caption+'\n')
+ (out/'caption.txt').write_text(caption+'\n')
+ (out/'video_caption.txt').write_text(f'Data AI News | {datetime.fromisoformat(date_str).strftime("%d %B %Y")}\n\nToday’s tech headlines in under 40 seconds.\n\n#TechNews #ArtificialIntelligence #DataEngineering #CloudComputing #TechUpdates\n')
  links='\n'.join(f'{i}. **{s["source_name"]}** — [{s["headline"]}]({s["source_url"]})' for i,s in enumerate(edition['stories'],1))
  (out/'sources.md').write_text(f'# Sources · {date_str}\n\n{links}\n')
  slides=render_carousel(out/'edition.json',out)
