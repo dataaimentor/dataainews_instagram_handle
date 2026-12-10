@@ -1,0 +1,133 @@
+"""Multi-agent Data AI News newsroom. Every LLM call is local Ollama inference."""
+import json, os, re, time
+from collections import defaultdict
+import requests
+
+class Ollama:
+    def __init__(self):
+        self.base=os.getenv("OLLAMA_HOST","http://127.0.0.1:11434").rstrip("/")
+        self.models=[m.strip() for m in os.getenv("NEWSROOM_MODELS","qwen2.5:3b,llama3.2:3b,gemma3:4b").split(",") if m.strip()]
+        self.timeout=int(os.getenv("AGENT_TIMEOUT","180"))
+
+    def ask(self, agent, system, payload, schema_hint):
+        prompt=(f"{system}\n\nINPUT JSON:\n{json.dumps(payload,ensure_ascii=False)}"
+                f"\n\nReturn one valid JSON object only. Required shape: {schema_hint}")
+        failures=[]
+        for model in self.models:
+            try:
+                r=requests.post(self.base+"/api/chat",json={
+                    "model":model,"stream":False,"format":"json",
+                    "options":{"temperature":0.15,"num_ctx":8192,"num_predict":1200},
+                    "messages":[{"role":"user","content":prompt}]},timeout=self.timeout)
+                r.raise_for_status()
+                raw=r.json().get("message",{}).get("content","")
+                start,end=raw.find("{"),raw.rfind("}")
+                if start<0 or end<start: raise ValueError("No JSON object in model response")
+                data=json.loads(raw[start:end+1])
+                if not isinstance(data,dict): raise ValueError("Expected JSON object")
+                data["_agent"]=agent; data["_model"]=model
+                print(f"[AGENT] {agent} completed with {model}")
+                return data
+            except Exception as exc:
+                failures.append(f"{model}: {type(exc).__name__}: {exc}")
+                print(f"[AGENT] {agent}: fallback after {failures[-1]}")
+        raise RuntimeError(f"Agent {agent} failed on every configured open model: {' | '.join(failures)}")
+
+def _compact(item):
+    return {k:str(item.get(k,""))[:1800] for k in ("title","summary","link","published","source")}
+
+def cluster_sources(items):
+    """Group near-identical headlines from distinct RSS publishers."""
+    groups=defaultdict(list)
+    for item in items:
+        words=set(re.findall(r"[a-z0-9]+",item.get("title","").lower()))
+        key=" ".join(sorted(w for w in words if len(w)>3)[:9])
+        groups[key or item.get("link","")].append(item)
+    return [g for g in groups.values() if g]
+
+class DataAINewsroom:
+    def __init__(self):
+        self.llm=Ollama()
+        self.trace=[]
+
+    def stage(self,name,system,payload,schema):
+        result=self.llm.ask(name,system,payload,schema)
+        self.trace.append({"agent":name,"model":result.pop("_model",None),"status":"completed"})
+        result.pop("_agent",None)
+        return result
+
+    def produce(self,items):
+        if not items: raise RuntimeError("No RSS items supplied")
+        # Agent 1: cluster and scout emerging stories, retaining original source records.
+        clusters=cluster_sources(items)
+        scout=self.stage("news_scout",
+          "You are a technology-news desk researcher. Select up to 5 genuinely recent, specific developments in AI, data engineering, open-source models, cloud, chips, robotics or developer tools. Prefer primary-source announcements, concrete releases and material changes. Reject generic opinion, vague hype, old items and duplicate coverage. Do not invent facts. Return source_group indices and concise reason.",
+          {"source_groups":[{"group_id":i,"items":[_compact(x) for x in g[:5]]} for i,g in enumerate(clusters[:35])]},
+          '{"shortlist":[{"group_id":0,"topic":"...","why_now":"...","importance":1-10}]}')
+        shortlist=[]
+        for entry in scout.get("shortlist",[])[:5]:
+            try:
+                idx=int(entry["group_id"])
+                if 0<=idx<len(clusters):
+                    shortlist.append({"scout":entry,"sources":[_compact(x) for x in clusters[idx]]})
+            except Exception: pass
+        if not shortlist: raise RuntimeError("News Scout returned no valid story shortlist")
+
+        # Agent 2: verify evidence and explicitly label single-source stories.
+        research=self.stage("source_verifier",
+          "You are a rigorous technology-news fact researcher. Evaluate only the supplied RSS titles, summaries, dates and URLs. Identify corroboration across independent publishers, separate confirmed details from claims, flag missing evidence and stale items. Never pretend you opened a URL. A single source is not corroboration. Recommend one story only if sufficiently specific and timely; do not fabricate a second source.",
+          {"shortlist":shortlist},
+          '{"recommended_group_id":0,"verified_facts":["..."],"unverified_claims":["..."],"source_count":1,"corroboration":"single_source|partial|multiple_sources","confidence":0.0,"caveats":["..."],"reject":false}')
+        try: selected_group=int(research.get("recommended_group_id"))
+        except Exception: selected_group=int(shortlist[0]["scout"]["group_id"])
+        selected=next((x for x in shortlist if int(x["scout"]["group_id"])==selected_group),shortlist[0])
+        if research.get("reject") is True or float(research.get("confidence",0))<0.55:
+            # Do not manufacture a story to satisfy a schedule.
+            raise RuntimeError("Source Verifier rejected all candidates or confidence was below 0.55")
+
+        # Agent 3: independent fact-check pass against the evidence packet.
+        factcheck=self.stage("fact_checker",
+          "You are an adversarial fact-checker. Check every proposed fact against supplied source evidence. Remove unsupported numbers, dates, quotes, causal claims and superlatives. If the evidence is too thin, reject. Do not use outside knowledge as proof.",
+          {"story":selected,"research":research},
+          '{"approved":true,"safe_facts":["..."],"unsupported":["..."],"corrections":["..."],"confidence":0.0}')
+        if factcheck.get("approved") is not True or float(factcheck.get("confidence",0))<0.6:
+            raise RuntimeError("Fact Checker rejected the candidate")
+
+        # Agent 4: editorial strategy chooses the audience promise and format.
+        strategy=self.stage("editorial_strategist",
+          "You are the editor of Data AI News. Audience: builders, data engineers, AI engineers and technical decision-makers. Turn verified facts into a useful 35-45 second explainer. Prioritize practical impact over hype. Do not add facts.",
+          {"story":selected,"verified_facts":factcheck.get("safe_facts",[]),"caveats":research.get("caveats",[])},
+          '{"audience":"...","angle":"...","viewer_takeaway":"...","format":"explainer|release_breakdown|impact_analysis","must_include":["..."],"must_avoid":["..."]}')
+        # Agent 5: hook specialist generates a concrete non-clickbait opening.
+        hooks=self.stage("hook_specialist",
+          "Create five distinct, truthful opening hooks for a technology-news reel. No fake urgency, unsupported claims, generic 'this changes everything', or misleading questions. Score clarity, specificity and curiosity; select one.",
+          {"title":selected["sources"][0]["title"],"angle":strategy.get("angle"),"facts":factcheck.get("safe_facts",[])},
+          '{"options":[{"hook":"...","pattern":"...","score":1-10}],"selected_hook":"...","reason":"..."}')
+        # Agent 6: scriptwriter produces narration plus scene intent.
+        script=self.stage("scriptwriter",
+          "Write a 75-100 word, 35-45 second spoken Instagram news explainer. Begin with selected hook, explain what happened, what is technically new, why builders should care and one careful takeaway. Use only verified facts. Attribute uncertain claims. End with a natural CTA. Plain spoken language, no invented quote or numbers.",
+          {"story":selected,"verified_facts":factcheck.get("safe_facts",[]),"unsupported":factcheck.get("unsupported",[]),
+           "strategy":strategy,"hook":hooks.get("selected_hook")},
+          '{"title":"...","narration":"...","on_screen_keywords":["..."],"cta":"..."}')
+        narration=" ".join(str(script.get("narration","")).split())
+        if len(narration.split())<65 or len(narration.split())>115:
+            raise RuntimeError(f"Scriptwriter returned invalid narration length: {len(narration.split())} words")
+        # Agent 7: storyboard defines visual beats consumed by the package and QA.
+        storyboard=self.stage("storyboard_director",
+          "Design six clear vertical 9:16 motion-graphic scenes for a technical news reel. Each scene must communicate one beat and be visually distinct. No fake screenshots, fake product UI, fabricated charts or logos. Scene 1 hook, 2 event, 3 technical detail, 4 implications, 5 takeaway, 6 CTA.",
+          {"title":script.get("title"),"narration":narration,"keywords":script.get("on_screen_keywords",[]),"angle":strategy.get("angle")},
+          '{"scenes":[{"number":1,"purpose":"...","visual":"...","caption":"..."}]}')
+        # Agent 8: pre-production editorial QA.
+        editorial_qa=self.stage("editorial_qa",
+          "Independently audit this reel package. Fail if claims exceed evidence, hook overpromises, script is confusing, technical context is wrong, scenes repeat, or CTA is spammy. Return actionable fixes. You are not the source verifier; challenge the complete package.",
+          {"story":selected,"facts":factcheck,"strategy":strategy,"hooks":hooks,"script":script,"storyboard":storyboard},
+          '{"approved":true,"score":0-10,"defects":["..."],"required_fixes":["..."]}')
+        if editorial_qa.get("approved") is not True or float(editorial_qa.get("score",0))<7:
+            raise RuntimeError("Editorial QA rejected the story package: "+json.dumps(editorial_qa,ensure_ascii=False))
+        return {
+          "story":selected["sources"][0],"all_sources":selected["sources"],
+          "research":research,"factcheck":factcheck,"strategy":strategy,"hooks":hooks,
+          "script":script,"narration":narration,"storyboard":storyboard,
+          "editorial_qa":editorial_qa,"agent_trace":self.trace,
+          "pipeline":"dataainews-agentic-newsroom-v1"
+        }
