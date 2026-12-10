@@ -1,9 +1,12 @@
 """Publish an approved public-release video asset as an Instagram Reel."""
 import json,os,time,requests
+EXPECTED_USER_ID="17841425177826289"
 
 def main():
     token=os.environ["INSTAGRAM_ACCESS_TOKEN"]
     user=os.environ["INSTAGRAM_USER_ID"]
+    if user != EXPECTED_USER_ID:
+        raise RuntimeError(f"Refusing to publish to unexpected Instagram account {user!r}; @dataainews is {EXPECTED_USER_ID}.")
     video_url=os.environ["REEL_PUBLIC_URL"]
     package=json.load(open(os.environ["NEWSROOM_PACKAGE"],encoding="utf-8"))
     story=package["story"]
