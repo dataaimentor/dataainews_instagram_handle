@@ -31,6 +31,7 @@ The newsroom supports a local-only, configurable model pool through Ollama. Agen
 | Microsoft Phi-4-mini | 3.8B Instruct | MIT | Hooks, concise writing and compact reasoning |
 | DeepSeek-R1 distilled | 7B | MIT release; verify base-model terms for derivative use | Adversarial reasoning and fact-check critique |
 | Qwen3-VL | 2B / 4B | Apache-2.0 | Optional visual critique of rendered frames |
+| Moondream 2 | 1.8B | Apache-2.0 | Lightweight independent visual review fallback |
 | Kokoro | 82M TTS | Apache-2.0 | Local narration |
 
 Model-card references: [Qwen3](https://github.com/QwenLM/Qwen3), [Granite 3.3 2B](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct), [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct), [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1), [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct), and [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M).
