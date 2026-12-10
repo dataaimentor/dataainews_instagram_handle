@@ -68,6 +68,9 @@ def main():
             urls={story.get("link","")}
             urls.update(x.get("link","") for x in package.get("all_sources",[]))
             history["urls"]=sorted(set(history.get("urls",[])) | {u for u in urls if u})
+            titles={story.get("title","")}
+            titles.update(x.get("title","") for x in package.get("all_sources",[]))
+            history["titles"]=sorted(set(history.get("titles",[])) | {t for t in titles if t})
             history_path.write_text(json.dumps(history,indent=2))
             print("APPROVED:",folder); return
         time.sleep(2)
