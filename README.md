@@ -7,7 +7,7 @@ A daily, source-grounded technology-news newsroom that discovers current Data/AI
 | Agent | Responsibility |
 |---|---|
 | News Scout | Clusters RSS coverage, finds timely developments and shortlists candidates |
-| Source Verifier | Checks source diversity, evidence quality, recency and uncertainty |
+| Source Verifier | Fetches bounded public article excerpts and checks source diversity, evidence quality, recency and uncertainty |
 | Fact Checker | Challenges every factual claim against the supplied evidence |
 | Editorial Strategist | Selects the angle and audience takeaway for Data/AI builders |
 | Hook Specialist | Creates and scores distinct, non-clickbait openings |
@@ -35,7 +35,7 @@ Model license references: [Qwen3-4B (Apache-2.0)](https://huggingface.co/Qwen/Qw
 
 `.github/workflows/generate-reels.yml` runs daily at 09:00 India time (03:30 UTC), and can also be started manually.
 
-1. Read configured RSS feeds and rank recent candidates.
+1. Read configured RSS feeds, normalize publication dates, enforce a seven-day freshness window and rank candidates. Fetch up to six public article excerpts for research; RSS summaries remain the fallback.
 2. Run the specialist agents in sequence, retaining structured JSON outputs and model trace.
 3. Fail closed if source verification, fact-checking or editorial QA rejects the package.
 4. Generate Kokoro narration and render a 9:16 reel using the existing six-scene renderer.
