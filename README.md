@@ -20,7 +20,7 @@ A daily, source-grounded technology-news newsroom that discovers current Data/AI
 
 The system reuses the existing `src/reel_renderer.py`, `src/voice_generator.py` and `src/review_agent.py`; it adds an explicit newsroom orchestration layer rather than replacing working media production code.
 
-## Open-weight AI only
+## Open-source model and license policy
 
 All agent inference runs locally through Ollama on the GitHub Actions runner. There are no OpenAI, Gemini, Claude, hosted inference or paid model API calls.
 
@@ -69,9 +69,9 @@ The account must be eligible for Instagram Graph API publishing and the token mu
 pip install -r requirements.txt
 sudo apt-get install ffmpeg fonts-dejavu-core espeak-ng
 ollama serve
-ollama pull qwen2.5:3b
-ollama pull qwen2.5vl:3b
-ollama pull moondream:1.8b
+ollama pull qwen3:4b
+ollama pull qwen3-vl:2b
+ollama pull qwen3-vl:4b
 python scripts/run_agentic_pipeline.py
 ```
 
