@@ -62,7 +62,8 @@ jobs:
             ollama pull qwen2.5:7b
             ollama pull mistral:7b
           fi
-          ollama pull qwen3-vl:2b || echo "Optional vision reviewer unavailable"
+          ollama pull qwen3-vl:2b || echo "Optional Qwen vision reviewer unavailable"
+          ollama pull moondream:1.8b || echo "Optional Moondream vision reviewer unavailable"
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Validate newsroom Python and offline tests
@@ -77,7 +78,7 @@ jobs:
           NEWSROOM_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,qwen3:8b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b' || (inputs.model_profile == 'research' && 'smollm2:1.7b,olmo2:7b,qwen2.5:7b,mistral:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b') }}
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
           REVIEW_API_KEY: local-ollama
-          REVIEW_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3-vl:2b,qwen3-vl:4b' || 'qwen3-vl:2b' }}
+          REVIEW_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3-vl:2b,qwen3-vl:4b,moondream:1.8b' || 'qwen3-vl:2b,moondream:1.8b' }}
           KOKORO_VOICE: af_heart
           NEWSROOM_MAX_ITEMS: "35"
           MAX_RENDER_ATTEMPTS: "3"
