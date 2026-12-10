@@ -1,5 +1,6 @@
 """Multi-agent Data AI News newsroom. Every LLM call is local Ollama inference."""
-import json, os, re, time
+import json, os, re
+from datetime import datetime, timezone, timedelta
 from collections import defaultdict
 import requests
 
@@ -58,11 +59,23 @@ class DataAINewsroom:
 
     def produce(self,items):
         if not items: raise RuntimeError("No RSS items supplied")
+        # Hard freshness gate: never publish an old item merely to satisfy a schedule.
+        cutoff=datetime.now(timezone.utc)-timedelta(days=int(os.getenv("NEWS_MAX_AGE_DAYS","7")))
+        fresh=[]
+        for item in items:
+            try:
+                published=datetime.fromisoformat(str(item.get("published","")).replace("Z","+00:00"))
+                if published.tzinfo is None: published=published.replace(tzinfo=timezone.utc)
+                if published.astimezone(timezone.utc)>=cutoff: fresh.append(item)
+            except Exception:
+                continue
+        if not fresh:
+            raise RuntimeError("No RSS stories with valid publication dates inside the freshness window; fail closed.")
         # Agent 1: cluster and scout emerging stories, retaining original source records.
-        clusters=cluster_sources(items)
+        clusters=cluster_sources(fresh)
         scout=self.stage("news_scout",
           "You are a technology-news desk researcher. Select up to 5 genuinely recent, specific developments in AI, data engineering, open-source models, cloud, chips, robotics or developer tools. Prefer primary-source announcements, concrete releases and material changes. Reject generic opinion, vague hype, old items and duplicate coverage. Do not invent facts. Return source_group indices and concise reason.",
-          {"source_groups":[{"group_id":i,"items":[_compact(x) for x in g[:5]]} for i,g in enumerate(clusters[:35])]},
+          {"source_groups":[{"group_id":i,"items":[_compact(x) for x in g[:3]]} for i,g in enumerate(clusters[:18])]},
           '{"shortlist":[{"group_id":0,"topic":"...","why_now":"...","importance":1-10}]}')
         shortlist=[]
         for entry in scout.get("shortlist",[])[:5]:
