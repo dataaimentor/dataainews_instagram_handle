@@ -12,7 +12,7 @@ This feature branch adds a daily editorial format alongside the existing one-sto
 
 ## Local open-model inference
 
-The carousel editor now uses Ollama on the GitHub Actions runner; no Gemini or hosted inference key is needed. The balanced profile routes through Qwen3 4B, IBM Granite 3.3 2B and Phi-4-mini 3.8B. Manual dispatch can select the expanded pool, adding Qwen3 8B, DeepSeek-R1 7B and Mistral-Nemo 12B. These checkpoints are published under Apache-2.0 or MIT terms; confirm each upstream model card and derivative base-model terms before redistributing weights. All model inference remains local.
+The carousel editor now uses Ollama on the GitHub Actions runner; no Gemini or hosted inference key is needed. The balanced profile routes through Qwen3 4B, IBM Granite 3.3 2B and Phi-4-mini 3.8B. Manual dispatch can select expanded (Qwen3 8B, DeepSeek-R1 7B, Mistral-Nemo 12B) or research (SmolLM2 1.7B, OLMo 2 7B, Qwen2.5 7B, Mistral 7B) profiles. These checkpoints are published under Apache-2.0 or MIT terms; confirm each upstream model card and derivative base-model terms before redistributing weights. All model inference remains local.
 
 Set repository variable AUTO_PUBLISH to false initially. Never commit API keys.
 
