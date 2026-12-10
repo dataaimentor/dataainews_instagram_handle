@@ -54,7 +54,7 @@ def ollama_select(items,date_str):
  models=[x.strip() for x in os.getenv("CAROUSEL_MODELS","qwen3:4b,granite3.3:2b,phi4-mini:3.8b").split(",") if x.strip()]
  if not models: raise PipelineError("No local open models configured.")
  # Keep the prompt within realistic context limits on CPU runners.
- compact=[{k:c.get(k) for k in ("title","url","published","source_name")} | {"source_text":c.get("source_text","")[:2600]} for c in items[:24]]
+ compact=[{k:c.get(k) for k in ("title","url","published","source_name")} | {"source_text":c.get("source_text","")[:1800]} for c in items[:12]]
  prompt='''You are the editor of Data AI News. Select exactly 8 distinct, recent stories from the supplied VERIFIED article text. Do not invent facts, figures, quotes, dates or capabilities. Attribute company claims and allegations. Return JSON only with date, cover_subtitle, stories. Each story: category, headline <=40 chars, summary <=180 chars, summary_evidence exact contiguous quote, bullets array of exactly 3 points <=95 chars, bullet_evidence exact quotes array of 3, visual_type flow/cards/bullets, why_it_matters <=120 chars, source_name, source_url exactly from candidate, optional stat_value/stat_label/stat_evidence. A statistic is valid only with exact evidence containing its number. If fewer than eight good distinct stories, return stories: [].'''
  prompt += '\nDATE: '+date_str+'\nCANDIDATES:\n'+json.dumps(compact,ensure_ascii=False)
  failures=[]
