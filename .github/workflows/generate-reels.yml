@@ -74,6 +74,9 @@ jobs:
         id: newsroom
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_RESEARCH_USERNAMES: ${{ vars.INSTAGRAM_RESEARCH_USERNAMES }}
           MODEL_PROFILE: ${{ inputs.model_profile || 'balanced' }}
           NEWSROOM_MODELS: ${{ inputs.model_profile == 'expanded' && 'qwen3:4b,qwen3:8b,granite3.3:2b,phi4-mini:3.8b,deepseek-r1:7b' || (inputs.model_profile == 'research' && 'smollm2:1.7b,olmo2:7b,qwen2.5:7b,mistral:7b' || 'qwen3:4b,granite3.3:2b,phi4-mini:3.8b') }}
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
@@ -83,6 +86,13 @@ jobs:
           NEWSROOM_MAX_ITEMS: "35"
           MAX_RENDER_ATTEMPTS: "3"
         run: python scripts/run_agentic_pipeline.py
+      - name: Persist morning reel source history
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add history/reel_sources.json
+          if ! git diff --cached --quiet; then git commit -m "Record morning reel research sources $(date +%F)"; git push; fi
       - name: Create public release asset for Meta video ingestion
         id: release
         if: success()
