@@ -24,7 +24,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
-          key: dataainews-ollama-qwen25-v1
+          key: dataainews-ollama-qwen3-apache-v1
       - name: Install media dependencies
         run: |
           sudo apt-get update
@@ -40,22 +40,22 @@ jobs:
           curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
       - name: Download open-weight model chain
         run: |
-          ollama pull qwen2.5:3b
-          ollama pull llama3.2:3b || echo "Optional text fallback unavailable"
-          ollama pull gemma3:4b || echo "Optional text fallback unavailable"
-          ollama pull qwen2.5vl:3b || echo "Optional vision reviewer unavailable"
-          ollama pull qwen3-vl:2b || echo "Optional vision fallback unavailable"
-          ollama pull moondream:1.8b || echo "Optional vision fallback unavailable"
+          ollama pull qwen3:4b
+          ollama pull qwen3:8b || echo "Optional text fallback unavailable"
+          echo "Text fallback chain is limited to Apache-2.0 Qwen3 models"
+          ollama pull qwen3-vl:2b || echo "Optional vision reviewer unavailable"
+          ollama pull qwen3-vl:4b || echo "Optional vision fallback unavailable"
+          echo "Vision fallback chain is limited to Apache-2.0 Qwen3-VL models"
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Run multi-agent newsroom, render and QA
         id: newsroom
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
-          NEWSROOM_MODELS: qwen2.5:3b,llama3.2:3b,gemma3:4b
+          NEWSROOM_MODELS: qwen3:4b,qwen3:8b
           REVIEW_BASE_URL: http://127.0.0.1:11434/v1
           REVIEW_API_KEY: local-ollama
-          REVIEW_MODELS: qwen2.5vl:3b,qwen3-vl:2b,moondream:1.8b
+          REVIEW_MODELS: qwen3-vl:2b,qwen3-vl:4b
           KOKORO_VOICE: af_heart
           NEWSROOM_MAX_ITEMS: "35"
           MAX_RENDER_ATTEMPTS: "3"
