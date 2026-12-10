@@ -16,4 +16,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest feedparser requests beautifulsoup4 Pillow playwright PyYAML
       - run: python -m compileall -q src tests
-      - run: pytest -q
+      - name: Run tests with repository imports enabled
+        env:
+          PYTHONPATH: .
+        run: pytest -q
