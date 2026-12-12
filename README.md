@@ -8,7 +8,7 @@ This repository produces one source-grounded Data/AI/Cloud news reel per day. In
 2. Generate a short explainer script using an ordered Ollama model fallback chain: Qwen2.5-VL 3B, then Qwen2.5 3B.
 3. Generate narration locally with Kokoro TTS.
 4. Render six distinct 9:16 motion-graphic scenes with kinetic captions and branded diagrams.
-5. Run deterministic FFmpeg/Pillow media QA independently, then try an ordered optional vision-review chain: Qwen2.5-VL 3B, Qwen3-VL 2B, Gemma 3 4B, MiniCPM-V and Moondream 1.8B.
+5. Run deterministic FFmpeg/Pillow media QA independently, then try an ordered optional vision-review chain: Qwen2.5-VL 3B, then Qwen3-VL 2B.
 6. Retry failed renders up to three times. If all attempts fail, stop and do not mark the reel approved.
 7. Upload the approved reel package as a GitHub Actions artifact.
 8. Create a GitHub issue notification on critical workflow failure.
@@ -47,7 +47,7 @@ The local reviewer checks:
 - subtitle asset presence
 - VLM critique of hook, scene variety, pacing, readability, narrative, factual grounding and CTA
 
-The reviewer tries the configured vision models in order. If all fail, deterministic media checks still decide technical integrity, and the report clearly records that semantic vision review was unavailable. Technical approval must not be confused with matching the presenter-led reference.
+The reviewer tries only the configured Qwen vision models in order. Model-family allowlists reject non-Qwen model tags. If all fail, deterministic media checks still decide technical integrity, and the report clearly records that semantic vision review was unavailable. Technical approval must not be confused with matching the presenter-led reference.
 
 ## Reliability policy
 
