@@ -6,7 +6,7 @@ def generate_script(story):
     summary=" ".join(story.get("summary","").split())
     base=os.getenv("LLM_BASE_URL","").rstrip("/")
     key=os.getenv("LLM_API_KEY","")
-    models=[m.strip() for m in os.getenv("LLM_MODELS",os.getenv("LLM_MODEL","qwen2.5vl:3b")).split(",") if m.strip()]
+    models=[m.strip() for m in os.getenv("LLM_MODELS",os.getenv("LLM_MODEL","qwen2.5vl:3b")).split(",") if m.strip() and m.strip().lower().startswith(("qwen2.5", "qwen3"))]
     prompt=f"""Create a 35-second Instagram tech-news explainer. Use only supplied source details; do not invent facts. Output plain narration, 75-95 words, with hook, what happened, why it matters, cautious takeaway and CTA. Title: {title}. Source summary: {summary}. Source URL: {story['link']}"""
     if base and key:
         failures=[]
