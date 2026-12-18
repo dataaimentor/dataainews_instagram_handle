@@ -125,7 +125,9 @@ def _qwen_polish(story, card):
         "Rewrite for an Instagram news slide. Reply ONLY JSON with keys "
         "headline (max 7 words), subtitle (max 28 words), why (max 22 words, "
         "implication for data/AI engineers). Use ONLY facts and numbers from "
-        f"this source.\nTitle: {story.get('title','')}\n"
+        "this source. The ONLY organisation you may name as actor/publisher "
+        f"is {story.get('source','the source')}; never name any other company.\n"
+        f"Publisher: {story.get('source','')}\nTitle: {story.get('title','')}\n"
         f"Summary: {clean_text(story.get('summary',''), 800)}")
     try:
         req = urllib.request.Request(
@@ -146,6 +148,15 @@ def _qwen_polish(story, card):
     polished = " ".join(str(data.get(k, "")) for k in ("headline", "subtitle", "why"))
     if not _numbers_in(polished) <= source_numbers:
         print("Qwen polish rejected: introduced numbers not in source")
+        return card
+    # Entity guard: every proper noun in polish must exist verbatim in
+    # title+summary+publisher (blocks e.g. "Alibaba launches Gemini").
+    source_text = f"{story.get('title','')} {story.get('summary','')} {story.get('source','')}".lower()
+    _generic = {"the","a","an","ai","data","new","today","this","it","for","with","from","your","how","why","what"}
+    proper = {w.strip(".,:;()'") for w in re.findall(r"\b[A-Z][A-Za-z0-9]+\b", polished)}
+    invented = [w for w in proper if w.lower() not in _generic and w.lower() not in source_text]
+    if invented:
+        print(f"Qwen polish rejected: entities not in source {invented}")
         return card
     if data.get("headline"):
         card["headline"] = headline_html(str(data["headline"]))
@@ -181,6 +192,27 @@ def _enrich(story, summary):
         return summary
 
 
+def _title_cards(title, category):
+    """Meaningful non-numeric cards from title: product/feature/category."""
+    cards = []
+    # Capitalised product phrases (e.g. Gemini Live, Paddock PRO, AWS Quick)
+    for phrase in re.findall(r"\b(?:[A-Z][A-Za-z0-9]+|[A-Z]{2,})(?:\s+(?:[A-Z][A-Za-z0-9]+|[A-Z]{2,}|\d[\w.]*)){0,2}", title):
+        phrase = phrase.strip()
+        if len(phrase) > 3 and phrase.lower() not in {"how","the","from","with","your"} and not (title.startswith(phrase) and " " not in phrase):
+            cards.append((phrase[:22], "in focus"))
+    # Title segments around colon/dash as feature cards
+    for seg in re.split(r"[:\u2014-]", title):
+        words = [w for w in seg.split() if w.lower() not in
+                 {"how","the","a","an","to","for","of","with","your","on","in","and"}]
+        if len(words) >= 2:
+            cards.append((" ".join(words[:3])[:22], "the story"))
+    cards.append((category.title(), "story category"))
+    seen, out = set(), []
+    for big, label in cards:
+        if big.lower() not in seen:
+            seen.add(big.lower()); out.append((big, label))
+    return out
+
 def story_card(story):
     """Full slide content dict for one story (see render_carousel)."""
     title = clean_text(story.get("title", ""))
@@ -197,9 +229,7 @@ def story_card(story):
         subtitle = title + "."
     stats = extract_stats(title, summary)
     # Fill remaining stat slots with non-numeric facts (never invented numbers)
-    fillers = [(category.title(), "story category"),
-               (story.get("source", "Source")[:18], "reported by"),
-               ((story.get("published") or "")[:10] or "This week", "published")]
+    fillers = _title_cards(title, category)
     for filler in fillers:
         if len(stats) >= 3:
             break

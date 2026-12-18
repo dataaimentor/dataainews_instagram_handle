@@ -33,6 +33,15 @@ class ExtractionTests(unittest.TestCase):
             self.assertIn("example.com", card["source_footer"])
 
 
+    def test_stat_cards_meaningful_when_no_numbers(self):
+        c = story_card({"title": "Pushing natural conversations with Gemini Live and Gemini Live Duplex",
+                        "summary": "Google DeepMind shares progress on natural conversation models for voice assistants and realtime dialogue.",
+                        "source": "Google DeepMind Blog", "link": "", "published": "2026-12-16"})
+        bigs = [x[0] for x in c["stats"]]
+        self.assertFalse(any(b in {"Data", "Model", "2026-12-16"} or "Blog" in b for b in bigs), bigs)
+        self.assertTrue(any("Gemini" in b for b in bigs), bigs)
+
+
 class CaptionMetadataTests(unittest.TestCase):
     def test_caption_dec17_structure(self):
         caption = build_carousel_caption(STORIES, CARDS, "18 December 2026",
@@ -105,3 +114,4 @@ class PackageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
