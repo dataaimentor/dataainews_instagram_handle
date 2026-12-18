@@ -1,6 +1,17 @@
 # Data AI News — automated reel production
 
-This repository produces one source-grounded Data/AI/Cloud news reel per day. Instagram publishing is intentionally not connected yet.
+This repository produces source-grounded Data/AI/Cloud news content for
+@dataainews (daily updates; separate from @dataaimentor, which teaches):
+a daily carousel package (max 5 stories, Comment BRIEF caption) and
+news reels with caption + cover. Instagram publishing is implemented
+via Meta Graph API but gated OFF by default (`AUTO_PUBLISH` variable +
+manual dry-run switch; see docs/GITHUB_CAROUSEL_ASSET_PUBLISHING.md).
+
+## Daily carousel
+- `generate-carousel.yml` (06:30 IST): RSS -> rank (72h freshness,
+  history dedupe) -> render cover + story slides + watch + CTA ->
+  commit `published/YYYY-MM-DD/` (idempotent).
+- Docs: `docs/daily-carousel-README.md`. Tests: `python -m unittest discover -s tests`.
 
 ## Daily pipeline
 
@@ -54,7 +65,7 @@ The reviewer tries only the configured Qwen vision models in order. Model-family
 - One reel per daily run at 09:00 India Standard Time.
 - Up to three render/review attempts; if still rejected, the run fails and no reel is approved.
 - Critical workflow failures create a GitHub issue notification.
-- No Instagram publishing or Meta credentials are used.
+- Publishing is gated off by default; when enabled it uses IG_USER_ID/IG_ACCESS_TOKEN secrets (see publish.yml).
 - Approved packages are stored as GitHub Actions artifacts for 30 days; failure diagnostics are retained for 14 days. Artifacts are not permanent archival storage.
 - Model download, CPU inference, dependency installation and rendering must complete within the 90-minute job timeout.
 - Free hosted compute, cache availability, upstream RSS feeds, Meta policies (when publishing is later enabled), and dependency/model changes remain external risks. No free-hosted system can guarantee three years of uninterrupted operation without any maintenance.
