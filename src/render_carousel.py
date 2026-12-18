@@ -59,12 +59,27 @@ def _page(body):
             f"<style>{_css()}</style></head><body>{body}</body></html>")
 
 
+LOGO_URL = ("https://raw.githubusercontent.com/dataaimentor/"
+            "dataainews-carousels/main/brand/logo.png")
+
+
 def _logo_uri():
-    for name in ("logo.png", "data-ai-news-logo.jpeg", "data-ai-news-logo.png"):
-        candidate = ASSETS / name
-        if candidate.exists():
-            return candidate.as_uri()
-    return (ASSETS / "logo.png").as_uri()
+    # Binary logo cannot be pushed via the connector, and the repo copy is
+    # an empty stub; fetch the canonical brand logo at render time.
+    candidate = ASSETS / "logo.png"
+    if not (candidate.exists() and candidate.stat().st_size > 10000):
+        try:
+            import urllib.request
+            ASSETS.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(
+                LOGO_URL, headers={"User-Agent": "dataainews-carousel/1.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = resp.read()
+            if len(data) > 10000:
+                candidate.write_bytes(data)
+        except Exception as exc:
+            print(f"logo fetch failed: {exc}")
+    return candidate.as_uri()
 
 
 def _header(category, date_label):
@@ -80,6 +95,13 @@ def _footer(page_no, source=None, cta="Swipe &nbsp;→"):
     return (f"<footer>{left}<div class='footright'>"
             f"<div class='pageno'>{page_no}/10</div>"
             f"<div class='swipe'>{cta}</div></div></footer>")
+
+
+def _cover_font(title_html):
+    import re
+    words = re.sub(r"<[^>]+>", " ", title_html).split()
+    longest = max((len(w) for w in words), default=5)
+    return max(180, min(292, int(860 / (0.50 * longest))))
 
 
 def cover_html(cards, cover_title_html, cover_subtitle, date_label):
@@ -99,7 +121,7 @@ def cover_html(cards, cover_title_html, cover_subtitle, date_label):
 <div style="position:absolute;top:300px;left:110px;width:980px;height:980px;border:10px solid #1B2340;border-radius:50%;overflow:hidden;box-shadow:14px 18px 0 rgba(27,35,64,.12)">
 <img src="{_logo_uri()}" style="width:100%;height:100%;object-fit:cover"></div>
 <div style="position:absolute;top:330px;left:1180px;width:860px">
-<h1 style="font-size:292px;color:#6C3FD4">{cover_title_html}</h1>
+<h1 style="font-size:{_cover_font(cover_title_html)}px;color:#6C3FD4">{cover_title_html}</h1>
 <div style="font-size:60px;line-height:1.35;margin-top:56px">{_esc(cover_subtitle)}</div></div>
 <div style="position:absolute;top:1520px;left:110px;right:110px;display:grid;grid-template-columns:1fr 1fr;gap:38px">{''.join(teasers)}</div>
 <div style="position:absolute;top:2140px;left:0;right:0;text-align:center;font-family:Caveat;font-weight:700;font-size:96px;color:#6C3FD4">
