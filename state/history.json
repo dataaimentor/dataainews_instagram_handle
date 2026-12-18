@@ -31,7 +31,15 @@
     "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
     "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
     "https://arxiv.org/abs/2612.27408",
-    "https://arxiv.org/abs/2612.27575"
+    "https://arxiv.org/abs/2612.27575",
+    "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+    "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate",
+    "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+    "https://arxiv.org/abs/2612.27947",
+    "https://arxiv.org/abs/2612.28069",
+    "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+    "https://openai.com/business/customer-stories/perfectted",
+    "https://huggingface.co/blog/mapping-evaluation-ecosystem"
   ],
   "packages": [
     {
@@ -85,6 +93,20 @@
         "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
         "https://arxiv.org/abs/2612.27408",
         "https://arxiv.org/abs/2612.27575"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+        "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate",
+        "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+        "https://arxiv.org/abs/2612.27947",
+        "https://arxiv.org/abs/2612.28069",
+        "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+        "https://openai.com/business/customer-stories/perfectted",
+        "https://huggingface.co/blog/mapping-evaluation-ecosystem"
       ]
     }
   ]
