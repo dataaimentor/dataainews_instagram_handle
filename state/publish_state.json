@@ -1,3 +1,11 @@
 {
-  "published": {}
+  "published": {
+    "2026-12-18:carousel": {
+      "media_id": "",
+      "permalink": "https://www.instagram.com/p/DhGDhX1CTsB/",
+      "kind": "carousel",
+      "date": "2026-12-18",
+      "note": "Published 2026-12-18 via Instagram connector (Agents, models, SUITS.); seeded so Meta API auto-post never duplicates it."
+    }
+  }
 }
