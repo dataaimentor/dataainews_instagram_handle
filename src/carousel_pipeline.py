@@ -1,27 +1,35 @@
-"""Daily Data AI News carousel package generation.
+"""Daily @dataainews carousel package — existing-post format.
 
-Builds published/YYYY-MM-DD/ (IST date) containing:
-  slide-01.jpg cover, slide-02.. story slides (max 5 stories),
-  "what to watch" slide, CTA slide (all 1080x1350 JPEG),
-  caption.md (BRIEF CTA first line), sources.md (full URLs + dates),
-  manifest.json.
+Builds published/YYYY-MM-DD/ (IST) with 01-cover.jpg, 02-<slug>.jpg ..
+09-<slug>.jpg, 10-cta.jpg (2160x2700 JPEG), caption.txt and
+metadata.json, exactly like the established posts (2026-12-17 reference).
 
-Story text is derived only from the source title + summary. No numbers
-are invented: the "why/do" lines are generic implications, and any
-figure shown comes verbatim from the source text.
+Automation contract: fetch/rank 8 stories from the last 72h, dedupe vs
+state/history.json, extract slide content from source title+summary
+(Qwen polish if configured, deterministic fallback, no invented stats),
+render, validate, write caption/metadata. Fewer than 8 fresh stories ->
+refuse (never pad with stale/fabricated stories).
 """
 import json
 import os
 import re
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 from .caption_generator import build_carousel_caption, clean_text, normalize_link
-from .design_system import load_brand
 from .render_carousel import render_carousel
+from .story_cards import story_card
 
 IST = timezone(timedelta(hours=5, minutes=30))
-MAX_STORIES = 5
+STORIES_PER_POST = 8
+MAX_STORIES = STORIES_PER_POST  # compat name used by scripts/tests
 HISTORY_PATH = os.path.join("state", "history.json")
+
+_COVER_WORDS = {
+    "POLICY": "suits", "SECURITY": "gates", "SCIENCE": "labs",
+    "DATA": "billions", "OPEN MODEL": "weights", "AGENT": "agents",
+    "CLOUD": "clouds", "MODEL": "models", "AI NEWS": "signals",
+}
 
 
 def ist_today(now=None):
@@ -30,13 +38,14 @@ def ist_today(now=None):
 
 
 def date_label(date_str):
-    try:
-        return datetime.strptime(date_str, "%Y-%m-%d").strftime("%d %B %Y")
-    except ValueError:
-        return date_str
+    return datetime.strptime(date_str, "%Y-%m-%d").strftime("%d %B %Y")
 
 
-# --- history / dedupe ----------------------------------------------------
+def short_date_label(date_str):
+    return datetime.strptime(date_str, "%Y-%m-%d").strftime("%d %b %Y")
+
+
+# --- history / dedupe -------------------------------------------------------
 
 def load_history(path=HISTORY_PATH):
     if os.path.exists(path):
@@ -77,149 +86,135 @@ def filter_unused(stories, history):
     return [s for s in stories if normalize_link(s.get("link")) not in used]
 
 
-# --- story sections --------------------------------------------------------
-
-_WHY = ("If you build data or AI systems, this can affect your tools, "
-        "costs or architecture choices — worth checking before your next "
-        "design or sprint decision.")
-_DO = ("Open the source link (comment BRIEF), verify the details for "
-       "your stack, and decide: adopt, trial, or watch.")
-
-
 def story_sections(story):
-    """What/why/do from source title+summary only; no invented facts."""
-    summary = clean_text(story.get("summary", ""), 340)
-    summary = re.sub(r"^arXiv:[\d.]+v\d+ Announce Type: \w+ Abstract:\s*", "", summary)
-    summary = summary.rstrip(".… ").strip()
-    if summary and not summary.endswith((".", "!", "?")):
-        summary += "."
-    what = summary or clean_text(story.get("title", ""), 240)
-    return {"what": what, "why": _WHY, "do": _DO}
+    """Compat shim: what/why from source only."""
+    card = story_card(story)
+    return {"what": card["subtitle"],
+            "why": re.sub(r"<[^>]+>", "", card["why"]), "do": ""}
 
 
-# --- package ----------------------------------------------------------------
+# --- cover / caption / metadata ----------------------------------------------
 
-def build_sources_md(stories, date_str):
-    lines = [f"# Sources — Data AI News, {date_label(date_str)}", ""]
-    for i, story in enumerate(stories, 1):
-        published = (story.get("published") or "")[:10] or "date not in feed"
-        lines.append(f"{i}. **{clean_text(story.get('title', ''), 200)}**")
-        lines.append(f"   - Publisher: {story.get('source', 'Source')}")
-        lines.append(f"   - Published: {published}")
-        lines.append(f"   - URL: {story.get('link', '')}")
-    lines.append("")
-    lines.append("Stories are selected from primary-source RSS feeds; "
-                 "verify details at the source before acting.")
-    return "\n".join(lines) + "\n"
+def cover_title(cards):
+    """Three-word cover title from the day's dominant categories."""
+    top = [name for name, _ in Counter(c["category"] for c in cards).most_common(3)]
+    words = []
+    for name in top:
+        word = _COVER_WORDS.get(name, "signals")
+        if word not in words:
+            words.append(word)
+    for fallback in ("models", "agents", "money"):
+        if len(words) >= 3:
+            break
+        if fallback not in words:
+            words.append(fallback)
+    plain = f"{words[0].capitalize()}, {words[1]}, {words[2].upper()}."
+    html = (f"{words[0].capitalize()},<br>{words[1]},<br>"
+            f"<span class='coral'>{words[2].upper()}.</span>")
+    return plain, html
 
 
-def build_manifest(stories, slide_names, date_str):
+def build_metadata(stories, cards, date_str, title_plain, subtitle):
+    day = datetime.strptime(date_str, "%Y-%m-%d")
+    start = (day - timedelta(days=2)).strftime("%Y-%m-%d")
     return {
-        "account": "@dataainews",
         "date_ist": date_str,
-        "kind": "carousel",
-        "slide_count": len(slide_names),
-        "slides": slide_names,
-        "caption_file": "caption.md",
-        "sources_file": "sources.md",
-        "keyword_cta": "BRIEF",
+        "weekday": day.strftime("%A"),
+        "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+        "visual_style": "Hand-drawn (default)",
+        "palette": "Brand purple + coral on off-white, pastel outlined cards",
+        "window_ist": f"{start} to {date_str} (inclusive)",
+        "cta_line": "Which story changes your STACK?",
+        "cover_title": title_plain,
+        "cover_subtitle": subtitle,
         "stories": [
             {
-                "title": clean_text(s.get("title", ""), 300),
-                "source": s.get("source", ""),
-                "url": s.get("link", ""),
-                "published": s.get("published", ""),
+                "slide": i + 2,
+                "category": card["category"],
+                "subject": clean_text(
+                    f"{story.get('title','')} — {card['subtitle']}", 400),
+                "publisher": story.get("source", "Source"),
+                "publication_date": (story.get("published") or "")[:10],
+                "sources": [story.get("link", "")],
             }
-            for s in stories
+            for i, (story, card) in enumerate(zip(stories, cards))
         ],
     }
 
 
 def validate_package(package_dir):
-    """Return list of error strings; empty means the package is valid."""
     from PIL import Image
-
     errors = []
-    manifest_path = os.path.join(package_dir, "manifest.json")
-    if not os.path.exists(manifest_path):
-        return ["manifest.json missing"]
+    meta_path = os.path.join(package_dir, "metadata.json")
+    if not os.path.exists(meta_path):
+        return ["metadata.json missing"]
     try:
-        manifest = json.load(open(manifest_path, encoding="utf-8"))
+        meta = json.load(open(meta_path, encoding="utf-8"))
     except Exception as exc:
-        return [f"manifest.json does not parse: {exc}"]
-    slides = manifest.get("slides") or []
-    if not (4 <= len(slides) <= MAX_STORIES + 3):
-        errors.append(f"slide count {len(slides)} outside 4..{MAX_STORIES + 3}")
-    if manifest.get("slide_count") != len(slides):
-        errors.append("manifest slide_count does not match slides list")
-    for name in slides:
+        return [f"metadata.json does not parse: {exc}"]
+    if len(meta.get("stories", [])) != STORIES_PER_POST:
+        errors.append(f"metadata stories != {STORIES_PER_POST}")
+    jpgs = sorted(f for f in os.listdir(package_dir) if f.endswith(".jpg"))
+    if len(jpgs) != 10:
+        errors.append(f"expected 10 slides, found {len(jpgs)}: {jpgs}")
+    for name in jpgs:
         path = os.path.join(package_dir, name)
-        if not os.path.exists(path):
-            errors.append(f"{name} missing")
-            continue
         if os.path.getsize(path) > 8 * 1024 * 1024:
             errors.append(f"{name} exceeds 8MB")
         try:
             with Image.open(path) as im:
-                if im.size != (1080, 1350) or im.format != "JPEG":
-                    errors.append(f"{name} must be 1080x1350 JPEG, "
-                                  f"got {im.size} {im.format}")
+                if im.size != (2160, 2700) or im.format != "JPEG":
+                    errors.append(f"{name} must be 2160x2700 JPEG, got {im.size} {im.format}")
         except Exception as exc:
             errors.append(f"{name} unreadable: {exc}")
-    caption_path = os.path.join(package_dir, "caption.md")
+    caption_path = os.path.join(package_dir, "caption.txt")
     if not os.path.exists(caption_path):
-        errors.append("caption.md missing")
+        errors.append("caption.txt missing")
     else:
         caption = open(caption_path, encoding="utf-8").read()
-        first = caption.splitlines()[0] if caption.splitlines() else ""
-        if "Comment BRIEF" not in first:
-            errors.append("caption first line is not the Comment BRIEF CTA")
-        if "@dataaimentor" in caption:
-            errors.append("caption must not funnel to @dataaimentor")
-        if "Follow @dataainews" not in caption:
-            errors.append("caption missing Follow @dataainews CTA")
         if len(caption) > 2200:
             errors.append(f"caption {len(caption)} chars exceeds 2200")
-    sources_path = os.path.join(package_dir, "sources.md")
-    if not os.path.exists(sources_path):
-        errors.append("sources.md missing")
-    else:
-        sources = open(sources_path, encoding="utf-8").read()
-        for story in manifest.get("stories", []):
-            if story.get("url") and story["url"] not in sources:
-                errors.append(f"sources.md missing URL {story['url']}")
-    if not manifest.get("stories"):
-        errors.append("manifest has no stories")
+        for required in ("Which story changes your STACK? Comment the slide number",
+                         "Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.",
+                         "8 Data + AI updates from the last 72 hours"):
+            if required not in caption:
+                errors.append(f"caption missing: {required}")
+    for story in meta.get("stories", []):
+        if not story.get("sources") or not story["sources"][0].startswith("http"):
+            errors.append(f"slide {story.get('slide')} missing source URL")
     return errors
 
 
 def generate_package(stories, out_root="published", date_str=None, brand=None):
-    """Render + write one daily package. Returns (package_dir, manifest).
-
-    Raises ValueError when there are no stories — never pad with stale
-    or fabricated stories.
-    """
-    stories = [s for s in stories if s.get("title") and s.get("link")][:MAX_STORIES]
-    if not stories:
-        raise ValueError("No fresh stories available; refusing to build an "
-                         "empty or padded carousel package.")
+    stories = [s for s in stories if s.get("title") and s.get("link")]
+    if len(stories) < STORIES_PER_POST:
+        raise ValueError(
+            f"existing format needs {STORIES_PER_POST} fresh stories, got "
+            f"{len(stories)}; refusing to pad with stale/fabricated stories")
+    stories = stories[:STORIES_PER_POST]
     date_str = date_str or ist_today()
     package_dir = os.path.join(out_root, date_str)
     os.makedirs(package_dir, exist_ok=True)
-    brand = brand or load_brand()
-    sections = [story_sections(s) for s in stories]
-    slide_names = render_carousel(stories, sections, date_label(date_str),
-                                  package_dir, brand=brand)
-    with open(os.path.join(package_dir, "caption.md"), "w", encoding="utf-8") as fh:
-        fh.write(build_carousel_caption(stories, date_label(date_str)) + "\n")
-    with open(os.path.join(package_dir, "sources.md"), "w", encoding="utf-8") as fh:
-        fh.write(build_sources_md(stories, date_str))
-    manifest = build_manifest(stories, slide_names, date_str)
-    with open(os.path.join(package_dir, "manifest.json"), "w", encoding="utf-8") as fh:
-        json.dump(manifest, fh, ensure_ascii=False, indent=2)
+    cards = [story_card(s) for s in stories]
+    title_plain, title_html = cover_title(cards)
+    subtitle = ("8 Data + AI moves from the last 72 hrs — "
+                + ", ".join(" ".join(clean_text(s["title"]).split()[:4])
+                            for s in stories[:2]) + " & more.")
+    slide_names = render_carousel(cards, title_html, subtitle,
+                                  short_date_label(date_str), package_dir)
+    hook = (f"{title_plain} 8 Data + AI updates from the last 72 hrs — "
+            + "; ".join(clean_text(s["title"], 70) for s in stories[:3]) + ".")
+    caption = build_carousel_caption(stories, cards, date_label(date_str), hook)
+    with open(os.path.join(package_dir, "caption.txt"), "w", encoding="utf-8") as fh:
+        fh.write(caption + "\n")
+    metadata = build_metadata(stories, cards, date_str, title_plain, subtitle)
+    with open(os.path.join(package_dir, "metadata.json"), "w", encoding="utf-8") as fh:
+        json.dump(metadata, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
     errors = validate_package(package_dir)
     if errors:
-        raise RuntimeError("Generated package failed validation: "
-                           + "; ".join(errors))
+        raise RuntimeError("Generated package failed validation: " + "; ".join(errors))
+    manifest = {"date_ist": date_str, "slide_count": len(slide_names),
+                "slides": slide_names, "stories": metadata["stories"],
+                "cover_title": title_plain}
     return package_dir, manifest

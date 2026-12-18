@@ -1,46 +1,27 @@
-import re, textwrap
+"""Captions for @dataainews.
 
-def make_ass(script, duration, output_path):
-    """Create readable phrase-level animated subtitle events, spread over narration duration."""
-    phrases=[x.strip() for x in re.split(r'(?<=[.!?])\s+',script) if x.strip()]
-    if not phrases: phrases=[script.strip()]
-    weights=[max(1,len(p.split())) for p in phrases]
-    total=sum(weights) or 1
-    def stamp(t):
-        cs=int(round(t*100)); h=cs//360000; m=(cs%360000)//6000; s=(cs%6000)//100
-        return f'{h}:{m:02d}:{s:02d}.{cs%100:02d}'
-    header='''[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Default,DejaVu Sans,58,&H00FFFFFF,&H0000FFFF,&H00102030,&H99071426,1,0,0,0,100,100,0,0,1,3,1,2,90,90,300,1\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n'''
-    cursor=0.0; events=[]
-    for phrase,w in zip(phrases,weights):
-        span=duration*w/total
-        safe='\\N'.join(textwrap.wrap(phrase, width=28, break_long_words=False, break_on_hyphens=False)[:2])
-        safe=safe.replace('{','(').replace('}',')')
-        events.append(f'Dialogue: 0,{stamp(cursor)},{stamp(min(duration,cursor+span))},Default,,0,0,0,,{safe}')
-        cursor+=span
-    open(output_path,'w',encoding='utf-8').write(header+'\n'.join(events)+'\n')
-
-
-# --- Instagram captions -------------------------------------------------
-# Rules (see docs/daily-carousel-README.md):
-# * FIRST line is always the Comment BRIEF keyword CTA (visible unexpanded).
-# * Follow CTA is @dataainews itself, never @dataaimentor.
-# * Full source URLs, never bare domains. Caption <= 2200 chars.
-
+Carousel caption matches the existing posts exactly (reference
+2026-12-17): hook, 8 emoji one-liners, slide-number CTA, save/share,
+"Follow @dataaimentor ..." line, Sources list, ~25 hashtags, <=2200 chars.
+Reel caption keeps its Comment BRIEF first line.
+"""
 import html as _html
+import re
+import textwrap
+
+BRIEF_CTA = "📘 Comment BRIEF and I'll DM you today's source links + 1-line takeaways"
+HANDLE = "@dataainews"
+MAX_CAPTION = 2200
+BASE_HASHTAGS = ["#DataAINews", "#AgenticAI", "#AIAgents",
+                 "#ArtificialIntelligence", "#DataEngineering",
+                 "#CloudComputing", "#TechNews", "#MachineLearning", "#LLM"]
+
 
 def normalize_link(link):
     return re.sub(r"[?#].*$", "", str(link or "")).rstrip("/").lower()
 
 
-BRIEF_CTA = "📘 Comment BRIEF and I'll DM you today's source links + 1-line takeaways"
-HANDLE = "@dataainews"
-HASHTAGS = ("#DataAINews #DataEngineering #ArtificialIntelligence #AgenticAI "
-            "#MachineLearning #LLM #CloudComputing #TechNews")
-MAX_CAPTION = 2200
-
-
 def clean_text(text, limit=None):
-    """Strip HTML/entities/whitespace from RSS text; never invent content."""
     text = _html.unescape(str(text or ""))
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -50,60 +31,100 @@ def clean_text(text, limit=None):
     return text
 
 
-def _fit(lines, limit=MAX_CAPTION):
-    caption = "\n".join(lines).strip()
-    if len(caption) <= limit:
-        return caption
-    # Drop hashtag/optional tail lines first, then hard-trim body lines
-    # (never the BRIEF first line).
-    while len(caption) > limit and len(lines) > 3:
-        lines = lines[:-1]
-        caption = "\n".join(lines).strip()
-    if len(caption) > limit:
-        head, rest = lines[0], "\n".join(lines[1:])
-        rest = rest[: max(0, limit - len(head) - 2)].rsplit("\n", 1)[0]
-        caption = (head + "\n" + rest).strip()
-    return caption[:limit]
+def _hashtags(stories, cards):
+    tags = list(BASE_HASHTAGS)
+    for story, card in zip(stories, cards):
+        for word in re.findall(r"[A-Z][a-zA-Z0-9]{2,}", story.get("title", ""))[:2]:
+            tag = "#" + word
+            if tag not in tags:
+                tags.append(tag)
+        cat_tag = "#" + card["category"].title().replace(" ", "")
+        if cat_tag not in tags:
+            tags.append(cat_tag)
+    return " ".join(tags[:25])
 
 
-def build_carousel_caption(stories, date_label):
-    lines = [BRIEF_CTA, "",
-             f"🚀 Data AI News | {date_label}",
-             f"{len(stories)} Data + AI update{'s' if len(stories) != 1 else ''} "
-             "that change your stack:", ""]
-    for i, story in enumerate(stories, 1):
-        lines.append(f"{i}. {clean_text(story.get('title', ''), 160)} "
-                     f"({story.get('source', 'source')})")
+def build_carousel_caption(stories, cards, date_label, hook):
+    """Dec-17 structure. date_label like '18 December 2026'."""
+    lines = [f"🚀 Data AI News | {date_label}", "", hook, "",
+             "8 Data + AI updates from the last 72 hours you can't skip:", ""]
+    for story, card in zip(stories, cards):
+        stat = card["stats"][0][0] if card["stats"] else ""
+        title = clean_text(story.get("title", ""), 118)
+        suffix = f" — {stat}" if stat and stat not in title and any(c.isdigit() for c in stat) else ""
+        lines.append(f"{card['emoji']} {title}{suffix}")
     lines += ["",
-              "Which one changes YOUR stack — yes or no in the comments? 👇",
-              "Save this for your next standup or interview, and share it with "
-              "a teammate who missed the news.",
-              f"Follow {HANDLE} for daily Data + AI updates, every morning IST.",
+              "Which story changes your STACK? Comment the slide number 👇",
+              "",
+              "Save this post for your next standup or interview, and share "
+              "it with a teammate who missed the news.",
+              "Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.",
               "", "📚 Sources"]
     for story in stories:
-        published = (story.get("published") or "")[:10]
-        suffix = f" ({published})" if published else ""
-        lines.append(f"• {story.get('source', 'Source')}{suffix}: {story.get('link', '')}")
-    lines += ["", HASHTAGS]
-    return _fit(lines)
+        lines.append(f"• {clean_text(story.get('title',''), 64)} — "
+                     f"{story.get('source', 'Source')}")
+    lines += ["", _hashtags(stories, cards)]
+    caption = "\n".join(lines)
+    # Fit 2200: trim hashtag block first, then source title length
+    while len(caption) > MAX_CAPTION and " #" in lines[-1]:
+        lines[-1] = lines[-1].rsplit(" #", 1)[0]
+        caption = "\n".join(lines)
+    if len(caption) > MAX_CAPTION:
+        caption = caption[:MAX_CAPTION].rsplit("\n", 1)[0]
+    return caption
 
 
 def build_reel_caption(story, date_label):
     title = clean_text(story.get("title", ""), 200)
     summary = clean_text(story.get("summary", ""), 420)
     published = (story.get("published") or "")[:10]
-    lines = [BRIEF_CTA, "",
-             f"🚀 {title}",
-             f"Data AI News | {date_label}"]
+    lines = [BRIEF_CTA, "", f"🚀 {title}", f"Data AI News | {date_label}"]
     if summary:
         lines += ["", summary]
-    lines += ["",
-              "Will this change your stack — yes or no? 👇",
+    lines += ["", "Will this change your stack — yes or no? 👇",
               "Save this and share it with a teammate who missed the news.",
               f"Follow {HANDLE} for daily Data + AI updates, every morning IST.",
               "",
               f"📚 Source: {story.get('source', 'Source')}"
               + (f" ({published})" if published else "")
               + f": {story.get('link', '')}",
-              "", HASHTAGS]
-    return _fit(lines)
+              "", " ".join(BASE_HASHTAGS)]
+    return "\n".join(lines)[:MAX_CAPTION]
+
+
+def make_ass(script, duration, output_path):
+    """Phrase-level animated subtitles (reel pipeline compat)."""
+    phrases = [x.strip() for x in re.split(r"(?<=[.!?])\s+", script) if x.strip()]
+    if not phrases:
+        phrases = [script.strip()]
+    weights = [max(1, len(p.split())) for p in phrases]
+    total = sum(weights) or 1
+
+    def stamp(t):
+        cs = int(round(t * 100))
+        h, cs = divmod(cs, 360000)
+        m, cs = divmod(cs, 6000)
+        s, cs = divmod(cs, 100)
+        return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+    header = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\n"
+              "PlayResY: 1920\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\n"
+              "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,"
+              "OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,"
+              "ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,"
+              "Alignment,MarginL,MarginR,MarginV,Encoding\n"
+              "Style: Default,DejaVu Sans,58,&H00FFFFFF,&H0000FFFF,"
+              "&H00102030,&H99071426,1,0,0,0,100,100,0,0,1,3,1,2,90,90,300,1\n"
+              "\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,"
+              "MarginR,MarginV,Effect,Text\n")
+    cursor, events = 0.0, []
+    for phrase, w in zip(phrases, weights):
+        span = duration * w / total
+        safe = "\\N".join(textwrap.wrap(phrase, width=28,
+                                         break_long_words=False,
+                                         break_on_hyphens=False)[:2])
+        safe = safe.replace("{", "(").replace("}", ")")
+        events.append(f"Dialogue: 0,{stamp(cursor)},{stamp(min(duration, cursor + span))},"
+                      f"Default,,0,0,0,,{safe}")
+        cursor += span
+    open(output_path, "w", encoding="utf-8").write(header + "\n".join(events) + "\n")

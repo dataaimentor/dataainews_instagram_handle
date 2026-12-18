@@ -1,0 +1,200 @@
+"""Extract slide content for one story from its source title + summary.
+
+No invented facts: every number shown on a slide is copied verbatim from
+the source text (regex extraction), detail cards quote/paraphrase source
+sentences, and "why it matters" is a generic category implication, not a
+factual claim. If a local Qwen model is configured (LLM_BASE_URL, as in
+the reel workflow), it may polish headline/why text; its output is only
+accepted if every number in it already exists in the source text,
+otherwise the deterministic extraction is used.
+"""
+import json
+import os
+import re
+import urllib.request
+
+from .caption_generator import clean_text
+
+CATEGORIES = [
+    ("POLICY", "⚖️", ["court", "sue", "lawsuit", "regulat", "ftc", "eu ", "ban",
+                      "policy", "settlement", "privacy", "coppa", "antitrust"]),
+    ("SECURITY", "🔐", ["security", "zero-day", "vulnerab", "cyber", "breach",
+                         "exploit", "malware", "phishing"]),
+    ("SCIENCE", "🧬", ["biology", "drug", "protein", "genome", "clinical",
+                       "medical", "researchers", "scientists", "physics"]),
+    ("DATA", "🧱", ["databricks", "snowflake", "lakehouse", "warehouse",
+                     "pipeline", "etl", "spark", "kafka", "database",
+                     "postgres", "data platform", "analytics"]),
+    ("OPEN MODEL", "🤖", ["open-weight", "open weight", "open-source model",
+                           "weights", "hugging face", "mit license"]),
+    ("AGENT", "🕹️", ["agent", "copilot", "coding assistant", "autonomous",
+                      "tool use", "computer use"]),
+    ("CLOUD", "☁️", ["aws", "azure", "google cloud", "gpu cluster",
+                      "data center", "datacenter", "cloud"]),
+    ("MODEL", "🧠", ["model", "llm", "gemini", "claude", "gpt", "llama",
+                      "mistral", "embedding", "multimodal", "voice"]),
+]
+DEFAULT_CATEGORY = ("AI NEWS", "🚀")
+
+_WHY = {
+    "POLICY": "Regulation is becoming a <span class='coral'>product constraint</span> — what ships, where, and for whom can change by court order.",
+    "SECURITY": "Attack and defence are both <span class='coral'>automating</span> — your threat model needs updating either way.",
+    "SCIENCE": "Hypotheses are getting <span class='coral'>cheap and plentiful</span> — the bottleneck moves to proving them.",
+    "DATA": "The data platform war is now a <span class='coral'>context war</span> — whoever owns your definitions owns your agents.",
+    "OPEN MODEL": "Open weights keep getting <span class='coral'>frontier-sized and cheap</span> — self-hosting belongs back on the architecture table.",
+    "AGENT": "The harness is the product now — <span class='coral'>workflow design</span> beats raw model choice.",
+    "CLOUD": "Compute placement is a <span class='coral'>cost and latency</span> decision your architecture feels every day.",
+    "MODEL": "Model choice is now a <span class='coral'>line item</span> — price, context and licence matter as much as benchmarks.",
+    "AI NEWS": "Small shifts compound — this is one to <span class='coral'>check against your stack</span> before your next design decision.",
+}
+
+_NUM_RE = re.compile(
+    r"(\$\s?[\d][\d,]*(?:\.\d+)?\s?(?:billion|million|trillion|B|M|K)?"
+    r"|[\d][\d,]*(?:\.\d+)?\s?%"
+    r"|[\d][\d,]*(?:\.\d+)?\s?(?:billion|million)\s+(?:parameters|tokens|users)?"
+    r"|[\d][\d,]*(?:\.\d+)?[BM]\b"
+    r"|\b\d{1,3}(?:,\d{3})+\b"
+    r"|\b\d+(?:\.\d+)?x\b)",
+    re.IGNORECASE)
+
+
+def classify(title, summary=""):
+    text = f"{title} {summary}".lower()
+    for name, emoji, keys in CATEGORIES:
+        if any(k in text for k in keys):
+            return name, emoji
+    return DEFAULT_CATEGORY
+
+
+def extract_stats(title, summary, limit=3):
+    """(big, label) cards; numbers verbatim from source, label = nearby words."""
+    text = clean_text(f"{title}. {summary}")
+    cards, seen = [], set()
+    for match in _NUM_RE.finditer(text):
+        big = re.sub(r"\s+", "", match.group(0)).replace("billion", "B").replace("million", "M")
+        if big.lower() in seen or len(big) > 14:
+            continue
+        seen.add(big.lower())
+        tail = text[match.end():match.end() + 90]
+        label = re.split(r"[.,;:—\-–()]", tail)[0].strip()
+        label = " ".join(label.split()[:6])
+        if len(label) < 4:
+            head = text[max(0, match.start() - 60):match.start()]
+            label = " ".join(re.split(r"[.,;:]", head)[-1].split()[-5:])
+        cards.append((big, label or "as reported"))
+        if len(cards) >= limit:
+            break
+    return cards
+
+
+def _sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean_text(text))
+            if len(s.strip()) > 25]
+
+
+def headline_html(title):
+    """Short two-line Caveat headline; last strong word coral CAPS."""
+    words = clean_text(title).rstrip(".").split()
+    words = words[:7]
+    if not words:
+        return "Today in <span class='coral'>AI</span>."
+    # coral word: first number/keyword, else last word
+    idx = next((i for i, w in enumerate(words)
+                if any(c.isdigit() for c in w) or w.isupper() and len(w) > 2),
+               len(words) - 1)
+    words[idx] = f"<span class='coral'>{words[idx].upper()}</span>"
+    mid = max(1, len(words) // 2)
+    return " ".join(words[:mid]) + "<br>" + " ".join(words[mid:]) + "."
+
+
+def _numbers_in(text):
+    return {re.sub(r"[\s,]", "", m.group(0)).lower()
+            for m in _NUM_RE.finditer(text or "")}
+
+
+def _qwen_polish(story, card):
+    """Optional local-Qwen polish; rejected unless numbers are source-only."""
+    base = os.getenv("LLM_BASE_URL", "").rstrip("/")
+    if not base:
+        return card
+    prompt = (
+        "Rewrite for an Instagram news slide. Reply ONLY JSON with keys "
+        "headline (max 7 words), subtitle (max 28 words), why (max 22 words, "
+        "implication for data/AI engineers). Use ONLY facts and numbers from "
+        f"this source.\nTitle: {story.get('title','')}\n"
+        f"Summary: {clean_text(story.get('summary',''), 800)}")
+    try:
+        req = urllib.request.Request(
+            base + "/chat/completions",
+            data=json.dumps({
+                "model": os.getenv("LLM_MODEL", "qwen2.5:3b"),
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.2}).encode(),
+            headers={"Content-Type": "application/json",
+                     "Authorization": "Bearer " + os.getenv("LLM_API_KEY", "ollama-local")})
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            content = json.load(resp)["choices"][0]["message"]["content"]
+        data = json.loads(re.search(r"\{.*\}", content, re.S).group(0))
+    except Exception as exc:  # model optional; deterministic fallback
+        print(f"Qwen polish skipped ({type(exc).__name__}: {exc})")
+        return card
+    source_numbers = _numbers_in(f"{story.get('title','')} {story.get('summary','')}")
+    polished = " ".join(str(data.get(k, "")) for k in ("headline", "subtitle", "why"))
+    if not _numbers_in(polished) <= source_numbers:
+        print("Qwen polish rejected: introduced numbers not in source")
+        return card
+    if data.get("headline"):
+        card["headline"] = headline_html(str(data["headline"]))
+    if data.get("subtitle"):
+        card["subtitle"] = clean_text(str(data["subtitle"]), 220)
+    if data.get("why"):
+        card["why"] = clean_text(str(data["why"]), 200)
+    card["polished_by"] = os.getenv("LLM_MODEL", "qwen2.5:3b")
+    return card
+
+
+def story_card(story):
+    """Full slide content dict for one story (see render_carousel)."""
+    title = clean_text(story.get("title", ""))
+    summary = clean_text(story.get("summary", ""), 900)
+    summary = re.sub(r"^arXiv:[\d.]+v\d+ Announce Type: \w+ Abstract:\s*", "", summary)
+    category, emoji = classify(title, summary)
+    sentences = _sentences(summary)
+    subtitle = sentences[0] if sentences else ""
+    if len(subtitle) < 90 and len(sentences) > 1:
+        subtitle = subtitle + " " + sentences[1]
+    if len(subtitle) > 260:
+        subtitle = subtitle[:260].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    if not subtitle.strip(". "):
+        subtitle = title + "."
+    stats = extract_stats(title, summary)
+    # Fill remaining stat slots with non-numeric facts (never invented numbers)
+    fillers = [(category.title(), "story category"),
+               (story.get("source", "Source")[:18], "reported by"),
+               ((story.get("published") or "")[:10] or "This week", "published")]
+    for filler in fillers:
+        if len(stats) >= 3:
+            break
+        if filler[0] and filler[0] not in [s[0] for s in stats]:
+            stats.append(filler)
+    detail_titles = ["The story", "The detail", "The context"]
+    details = []
+    for i in range(3):
+        text = sentences[i] if i < len(sentences) else (
+            subtitle if i == 0 else f"Reported by {story.get('source','the source')}.")
+        details.append((emoji, detail_titles[i], clean_text(text, 170)))
+    chips = [f"{emoji} {category.title()}",
+             f"📰 {story.get('source', 'Source')[:26]}",
+             f"📅 {(story.get('published') or '')[:10] or 'Last 72 hrs'}"]
+    domain = re.sub(r"^https?://(www\.)?", "", story.get("link", "")).split("/")[0]
+    card = {
+        "category": category, "emoji": emoji,
+        "headline": headline_html(title),
+        "subtitle": subtitle,
+        "stats": stats[:3], "chips": chips, "details": details,
+        "why": _WHY.get(category, _WHY["AI NEWS"]),
+        "source_footer": f"{domain} · {story.get('source', 'Source')}",
+        "title": title,
+        "slug": re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:42] or "story",
+    }
+    return _qwen_polish(story, card)

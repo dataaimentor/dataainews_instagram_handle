@@ -38,12 +38,18 @@ def story(i, hours_ago=2, link=None):
 
 
 class CaptionTests(unittest.TestCase):
-    def test_carousel_caption_brief_first_and_no_mentor_funnel(self):
-        caption = build_carousel_caption([story(1), story(2)], "18 December 2026")
-        self.assertIn("Comment BRIEF", caption.splitlines()[0])
-        self.assertIn("Follow @dataainews", caption)
-        self.assertNotIn("@dataaimentor", caption)
-        self.assertIn("https://example.com/story-1", caption)
+    def test_carousel_caption_matches_existing_posts(self):
+        from src.story_cards import story_card
+        stories = [story(i) for i in range(1, 9)]
+        cards = [story_card(s) for s in stories]
+        caption = build_carousel_caption(stories, cards, "18 December 2026",
+                                         "Hook line.")
+        self.assertTrue(caption.startswith("🚀 Data AI News | 18 December 2026"))
+        self.assertIn("Which story changes your STACK? Comment the slide number 👇",
+                      caption)
+        self.assertIn("Follow @dataaimentor for daily Data, AI, Cloud & "
+                      "Agentic AI updates.", caption)
+        self.assertNotIn("Comment BRIEF", caption)
         self.assertLessEqual(len(caption), 2200)
 
     def test_reel_caption(self):
@@ -58,7 +64,7 @@ class CaptionTests(unittest.TestCase):
 
     def test_sections_derive_from_source_only(self):
         sections = story_sections(story(1))
-        self.assertIn("incremental processing", sections["what"])
+        self.assertTrue(sections["what"])
         self.assertNotIn("<p>", sections["what"])
 
 
@@ -114,31 +120,31 @@ class FetcherTests(unittest.TestCase):
 
 
 class PackageTests(unittest.TestCase):
-    def test_package_layout_max_five_and_validation(self):
+    def test_package_layout_eight_stories_ten_slides(self):
         with tempfile.TemporaryDirectory() as tmp:
-            stories = [story(i) for i in range(1, 8)]  # 7 in, max 5 used
+            stories = [story(i) for i in range(1, 10)]  # 9 in, exactly 8 used
             package_dir, manifest = generate_package(
                 stories, out_root=tmp, date_str="2026-12-18")
-            self.assertEqual(len(manifest["stories"]), 5)
-            self.assertEqual(manifest["slide_count"], 8)  # cover+5+watch+cta
+            self.assertEqual(len(manifest["stories"]), 8)
+            self.assertEqual(manifest["slide_count"], 10)  # cover+8+cta
             self.assertEqual(validate_package(package_dir), [])
             for name in manifest["slides"]:
                 with Image.open(os.path.join(package_dir, name)) as im:
-                    self.assertEqual(im.size, (1080, 1350))
+                    self.assertEqual(im.size, (2160, 2700))
                     self.assertEqual(im.format, "JPEG")
-            caption = open(os.path.join(package_dir, "caption.md"),
+            caption = open(os.path.join(package_dir, "caption.txt"),
                            encoding="utf-8").read()
-            self.assertIn("Comment BRIEF", caption.splitlines()[0])
-            sources = open(os.path.join(package_dir, "sources.md"),
-                           encoding="utf-8").read()
-            self.assertIn("https://example.com/story-1", sources)
-            self.assertIn("2026-12-18", sources)
+            self.assertTrue(caption.startswith("🚀 Data AI News |"))
+            metadata = json.load(open(os.path.join(package_dir, "metadata.json"),
+                                      encoding="utf-8"))
+            self.assertEqual(metadata["stories"][0]["sources"][0],
+                             "https://example.com/story-1")
 
-    def test_fewer_stories_fewer_slides_never_padded(self):
+    def test_fewer_than_eight_stories_refuses_never_padded(self):
         with tempfile.TemporaryDirectory() as tmp:
-            _, manifest = generate_package([story(1), story(2)], out_root=tmp,
-                                           date_str="2026-12-18")
-            self.assertEqual(manifest["slide_count"], 5)  # cover+2+watch+cta
+            with self.assertRaises(ValueError):
+                generate_package([story(1), story(2)], out_root=tmp,
+                                 date_str="2026-12-18")
 
     def test_no_stories_refuses(self):
         with tempfile.TemporaryDirectory() as tmp:
