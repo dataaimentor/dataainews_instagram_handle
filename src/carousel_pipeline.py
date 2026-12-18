@@ -195,6 +195,12 @@ def generate_package(stories, out_root="published", date_str=None, brand=None):
     date_str = date_str or ist_today()
     package_dir = os.path.join(out_root, date_str)
     os.makedirs(package_dir, exist_ok=True)
+    # Force-regeneration: remove stale slides from a previous package for
+    # this date, otherwise differently-slugged old JPGs remain and
+    # validation sees >10 slides.
+    for stale in os.listdir(package_dir):
+        if stale.endswith(".jpg"):
+            os.remove(os.path.join(package_dir, stale))
     cards = [story_card(s) for s in stories]
     title_plain, title_html = cover_title(cards)
     subtitle = ("8 Data + AI moves from the last 72 hrs — "
