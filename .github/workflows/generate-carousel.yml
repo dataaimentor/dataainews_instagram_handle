@@ -1,0 +1,76 @@
+name: Generate Data AI News carousel package
+
+# Existing-post format: 10 slides, 2160x2700, hand-drawn Caveat+Kalam,
+# cover + 8 stories (last 72h) + CTA. Commits published/<date>/ +
+# dedupe history. Publishing stays in publish.yml (gated, 18:30 IST).
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerate even if today's package exists"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 1 * * *" # 06:30 Asia/Kolkata
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataai-news-carousel-generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Chromium + emoji font (slide rendering)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser fonts-noto-color-emoji || \
+            sudo apt-get install -y chromium fonts-noto-color-emoji
+          which chromium-browser chromium google-chrome || true
+      - name: Install dependencies
+        run: pip install feedparser==6.0.11 requests==2.32.3 PyYAML==6.0.2 Pillow==11.0.0
+      - name: Fetch Caveat + Kalam fonts (OFL, hand-drawn format)
+        run: |
+          mkdir -p assets/fonts
+          curl -fsSL -o assets/fonts/Caveat.ttf "https://github.com/google/fonts/raw/main/ofl/caveat/Caveat%5Bwght%5D.ttf"
+          curl -fsSL -o assets/fonts/Kalam-Regular.ttf "https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Regular.ttf"
+          curl -fsSL -o assets/fonts/Kalam-Bold.ttf "https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Bold.ttf"
+      - name: Start local Qwen (optional polish; deterministic fallback)
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve >/tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 2; done
+          ollama pull qwen2.5:3b
+      - name: Generate today's carousel package (idempotent)
+        env:
+          LLM_BASE_URL: http://127.0.0.1:11434/v1
+          LLM_API_KEY: ollama-local
+          LLM_MODEL: qwen2.5:3b
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python scripts/generate_carousel.py --force
+          else
+            python scripts/generate_carousel.py
+          fi
+      - name: Commit package + history (only if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add published/ state/history.json
+          if git diff --cached --quiet; then
+            echo "No new package to commit (already exists or <8 fresh stories)."
+          else
+            DATE="$(TZ=Asia/Kolkata date +%F)"
+            git commit -m "Data AI News carousel package $DATE"
+            git push
+          fi

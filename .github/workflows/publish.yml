@@ -1,0 +1,89 @@
+name: Publish Data AI News to Instagram (gated)
+
+# Publishing is OFF by default. A real post requires BOTH:
+#   1. Repository variable AUTO_PUBLISH = true
+#   2. Manual dispatch with dry_run = false (scheduled runs stay dry
+#      unless AUTO_PUBLISH=true, and even then only carousel kind)
+# plus secrets IG_USER_ID and IG_ACCESS_TOKEN.
+# Idempotency state in state/publish_state.json prevents double-posts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "What to publish"
+        type: choice
+        options: [carousel, reel]
+        default: carousel
+      date:
+        description: "Package date YYYY-MM-DD (IST); blank = today IST"
+        type: string
+        default: ""
+      video_url:
+        description: "Public HTTPS MP4 URL (reel only)"
+        type: string
+        default: ""
+      cover_url:
+        description: "Public HTTPS cover JPG URL (reel only, optional)"
+        type: string
+        default: ""
+      caption_file:
+        description: "Caption file path (reel only; carousel uses package caption.md)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run (build payloads, post nothing)"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 13 * * *" # 18:30 Asia/Kolkata carousel slot
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataai-news-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install requests==2.32.3 PyYAML==6.0.2 Pillow==11.0.0 feedparser==6.0.11
+      - name: Publish (or dry-run) carousel/reel
+        run: |
+          ARGS="--kind ${{ inputs.kind || 'carousel' }}"
+          if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
+          if [ -n "${{ inputs.video_url }}" ]; then ARGS="$ARGS --video-url ${{ inputs.video_url }}"; fi
+          if [ -n "${{ inputs.cover_url }}" ]; then ARGS="$ARGS --cover-url ${{ inputs.cover_url }}"; fi
+          if [ -n "${{ inputs.caption_file }}" ]; then ARGS="$ARGS --caption-file ${{ inputs.caption_file }}"; fi
+          # Scheduled runs may publish only when AUTO_PUBLISH=true;
+          # manual runs additionally need dry_run=false.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$AUTO_PUBLISH" = "true" ]; then ARGS="$ARGS --no-dry-run"; fi
+          elif [ "${{ inputs.dry_run }}" = "false" ]; then
+            ARGS="$ARGS --no-dry-run"
+          fi
+          echo "Running: python scripts/publish_instagram.py $ARGS (AUTO_PUBLISH=$AUTO_PUBLISH)"
+          python scripts/publish_instagram.py $ARGS
+      - name: Commit publish state (only if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/publish_state.json
+          if git diff --cached --quiet; then
+            echo "Publish state unchanged."
+          else
+            git commit -m "Record Data AI News publish state"
+            git push
+          fi
