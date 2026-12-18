@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-19",
+  "weekday": "Saturday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-17 to 2026-12-19 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Agents, billions, SIGNALS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — The Databricks Decisions API, Set numeric targets in & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "DATA",
+      "subject": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs — Intelligence is eating software. Every day, we see developers migrate hard-coded...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "Set numeric targets in Amazon SageMaker AI inference recommendations — Amazon SageMaker AI inference recommendations now support numeric performance targets. Instead of optimizing toward a direction such as lowest cost or lowest latency, you set the exact latency, throughput, or cost number your application needs, and get…",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "AGENT",
+      "subject": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore — AI agents choose their execution paths at runtime, which makes their costs hard to predict.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "SECURITY",
+      "subject": "Adding custom CodeQL queries to Code Scanning — Learn Advanced Setup on GitHub Blog",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "MODEL",
+      "subject": "From better models to faster inference with Etched — OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://openai.com/index/faster-inference-with-etched"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "SCIENCE",
+      "subject": "Staying in the loop: Measuring human oversight of agent-mediated AI research — OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://openai.com/index/human-oversight-of-ai-research"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AGENT",
+      "subject": "SmolSwarm: learning to collaborate through self-distillation — To investigate this question, we developed SmolSwarm , a simple, open recipe for training agents to collaborate via a message board.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://huggingface.co/blog/smolswarm"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "POLICY",
+      "subject": "Hugging Face Memo Series — We will be kicking off the series with a memo on open versus closed security in the wake of cyberattacks following the Hugging Face-OpenAI incident.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-16",
+      "sources": [
+        "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+      ]
+    }
+  ]
+}

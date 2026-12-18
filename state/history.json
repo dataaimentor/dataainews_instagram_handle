@@ -39,7 +39,15 @@
     "https://arxiv.org/abs/2612.28069",
     "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
     "https://openai.com/business/customer-stories/perfectted",
-    "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+    "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+    "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
+    "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+    "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+    "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+    "https://openai.com/index/faster-inference-with-etched",
+    "https://openai.com/index/human-oversight-of-ai-research",
+    "https://huggingface.co/blog/smolswarm",
+    "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
   ],
   "packages": [
     {
@@ -107,6 +115,20 @@
         "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
         "https://openai.com/business/customer-stories/perfectted",
         "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
+        "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+        "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+        "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+        "https://openai.com/index/faster-inference-with-etched",
+        "https://openai.com/index/human-oversight-of-ai-research",
+        "https://huggingface.co/blog/smolswarm",
+        "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
       ]
     }
   ]
