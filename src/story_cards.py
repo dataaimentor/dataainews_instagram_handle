@@ -54,6 +54,7 @@ _NUM_RE = re.compile(
     r"|[\d][\d,]*(?:\.\d+)?\s?(?:billion|million)\s+(?:parameters|tokens|users)?"
     r"|[\d][\d,]*(?:\.\d+)?[BM]\b"
     r"|\b\d{1,3}(?:,\d{3})+\b"
+    r"|\b\d+(?:\.\d+)?\s?(?:hours?|hrs?|minutes?|seconds?|ms|GB|TB|tokens?|parameters?|GPUs?|nodes?|benchmarks?|languages?|countries|users?|developers?|models?|agents?)\b"
     r"|\b\d+(?:\.\d+)?x\b)",
     re.IGNORECASE)
 
@@ -153,10 +154,34 @@ def _qwen_polish(story, card):
     return card
 
 
+def _enrich(story, summary):
+    """Fetch article text when RSS summary is too thin for stat cards."""
+    if len(summary) >= 500 or not story.get("link"):
+        return summary
+    try:
+        req = urllib.request.Request(
+            story["link"], headers={"User-Agent": "Mozilla/5.0 dataainews"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = resp.read(600000).decode("utf-8", "ignore")
+        raw = re.sub(r"(?is)<(script|style|nav|footer|header).*?</\1>", " ", raw)
+        paras = re.findall(r"(?is)<p[^>]*>(.*?)</p>", raw)
+        text = clean_text(" ".join(
+            re.sub(r"<[^>]+>", " ", p) for p in paras), 4000)
+        # keep sentences mentioning title keywords first
+        keys = {w.lower() for w in re.findall(r"[A-Za-z]{5,}", story.get("title", ""))}
+        sents = [s for s in _sentences(text) if len(s) < 320]
+        sents.sort(key=lambda s: -sum(k in s.lower() for k in keys))
+        extra = " ".join(sents[:8])
+        return (summary + " " + extra).strip() if extra else summary
+    except Exception as exc:
+        print(f"enrich skipped ({type(exc).__name__})")
+        return summary
+
+
 def story_card(story):
     """Full slide content dict for one story (see render_carousel)."""
     title = clean_text(story.get("title", ""))
-    summary = clean_text(story.get("summary", ""), 900)
+    summary = _enrich(story, clean_text(story.get("summary", ""), 900))
     summary = re.sub(r"^arXiv:[\d.]+v\d+ Announce Type: \w+ Abstract:\s*", "", summary)
     category, emoji = classify(title, summary)
     sentences = _sentences(summary)
@@ -178,10 +203,15 @@ def story_card(story):
         if filler[0] and filler[0] not in [s[0] for s in stats]:
             stats.append(filler)
     detail_titles = ["The story", "The detail", "The context"]
+    pool = [s for s in sentences if s not in subtitle] or sentences
     details = []
     for i in range(3):
-        text = sentences[i] if i < len(sentences) else (
-            subtitle if i == 0 else f"Reported by {story.get('source','the source')}.")
+        if i < len(pool):
+            text = pool[i]
+        elif i == 0:
+            text = subtitle
+        else:
+            text = f"{title} — via {story.get('source','the source')}."
         details.append((emoji, detail_titles[i], clean_text(text, 170)))
     chips = [f"{emoji} {category.title()}",
              f"📰 {story.get('source', 'Source')[:26]}",
