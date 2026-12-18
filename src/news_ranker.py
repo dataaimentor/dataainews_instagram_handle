@@ -63,6 +63,9 @@ def rank_items(items, limit=5, now=None, exclude_links=None,
             continue
         hay = (item["title"] + " " + item.get("summary", "")).lower()
         score = sum(2 for k in keywords if k in hay) + len(item.get("topics", []))
+        if item.get("source", "").lower().startswith("arxiv"):
+            score -= 6  # research preprints: useful, but vendor/product
+            # news leads a daily brief for engineers
         published = parse_published(item.get("published"))
         if published is None:
             score -= 3  # unknown date: deprioritise, never exclude
@@ -71,4 +74,14 @@ def rank_items(items, limit=5, now=None, exclude_links=None,
             score += max(0.0, 6.0 - age_hours / 12.0)  # fresher = higher
         ranked.append((score, item.get("published", ""), item))
     ranked.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [x[2] for x in ranked[:limit]]
+    # Source diversity: at most 2 stories per publisher in one brief.
+    selected, per_source = [], {}
+    for _, _, item in ranked:
+        source = item.get("source", "")
+        if per_source.get(source, 0) >= 2:
+            continue
+        per_source[source] = per_source.get(source, 0) + 1
+        selected.append(item)
+        if len(selected) >= limit:
+            break
+    return selected

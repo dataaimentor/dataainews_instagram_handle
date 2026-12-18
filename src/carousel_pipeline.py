@@ -89,6 +89,10 @@ _DO = ("Open the source link (comment BRIEF), verify the details for "
 def story_sections(story):
     """What/why/do from source title+summary only; no invented facts."""
     summary = clean_text(story.get("summary", ""), 340)
+    summary = re.sub(r"^arXiv:[\d.]+v\d+ Announce Type: \w+ Abstract:\s*", "", summary)
+    summary = summary.rstrip(".… ").strip()
+    if summary and not summary.endswith((".", "!", "?")):
+        summary += "."
     what = summary or clean_text(story.get("title", ""), 240)
     return {"what": what, "why": _WHY, "do": _DO}
 
