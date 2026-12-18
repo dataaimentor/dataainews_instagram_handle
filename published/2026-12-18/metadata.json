@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-18",
+  "weekday": "Friday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-16 to 2026-12-18 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Billions, agents, MODELS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Beyond retrieval: Improving document, Context is an enterprise-wide & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "DATA",
+      "subject": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA — Much of an enterprise’s knowledge lives in unstructured documents, from financial...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "DATA",
+      "subject": "Context is an enterprise-wide project, not a departmental one — Databricks at Data and AI Live showcases new Genie capabilities",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/context-enterprise-wide-project-not-departmental-one"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "DATA",
+      "subject": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2 — GS Caltex reduces model onboarding to 4.3 hours",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "MODEL",
+      "subject": "Where to split large models across GPU nodes, Part 1: Training — When a multi-node training job splits a model across GPUs the wrong way, it can lose nearly half its throughput to the network.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AGENT",
+      "subject": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day — How GitHub Copilot decides which model to use for code suggestions",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "AI NEWS",
+      "subject": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters — Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "POLICY",
+      "subject": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression — Smartphones, laptops, and embedded GPUs run LLM inference alongside other applications, including games, cameras, and computer vision pipelines, all of which compete for compute, memory, and thermal headroom.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://arxiv.org/abs/2612.27983"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "AGENT",
+      "subject": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level — Efficient AGI Coding at Every Reasoning Level",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://huggingface.co/blog/qwen4-harness-adapters"
+      ]
+    }
+  ]
+}

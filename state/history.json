@@ -7,7 +7,15 @@
     "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
     "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
     "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
-    "https://huggingface.co/blog/allenai/molmo3-vllm"
+    "https://huggingface.co/blog/allenai/molmo3-vllm",
+    "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
+    "https://www.databricks.com/blog/context-enterprise-wide-project-not-departmental-one",
+    "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+    "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+    "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+    "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+    "https://arxiv.org/abs/2612.27983",
+    "https://huggingface.co/blog/qwen4-harness-adapters"
   ],
   "packages": [
     {
@@ -19,6 +27,20 @@
         "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
         "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
         "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
+        "https://www.databricks.com/blog/context-enterprise-wide-project-not-departmental-one",
+        "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+        "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+        "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+        "https://arxiv.org/abs/2612.27983",
+        "https://huggingface.co/blog/qwen4-harness-adapters"
       ]
     }
   ]
