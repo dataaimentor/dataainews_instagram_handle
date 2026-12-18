@@ -118,10 +118,21 @@ def review_reel(video, story, script, outdir):
     media={"duration":round(duration,2),"width":width,"height":height,"has_audio":audio_stream is not None}
     ai=vision_review(story,script,frames,media,metrics)
     vision_available=bool(ai and ai.get("available") is not False)
-    vision_pass=(not vision_available) or (ai.get("approved") is True and float(ai.get("score",0))>=7)
-    approved=all(checks.values()) and vision_pass
+    # Publish-by-default: only catastrophic defects block (broken render,
+    # no audio, unusable duration). Vision unavailable/low score, low frame
+    # diversity and other quality signals are warnings, never blockers.
+    catastrophic=[]
+    if not (width and height): catastrophic.append("broken_render_no_video_stream")
+    if audio_stream is None: catastrophic.append("no_audio")
+    if not (5<=duration<=120): catastrophic.append("unusable_duration")
+    if len(frames)<3: catastrophic.append("broken_render_no_frames")
+    warnings=[k for k,v in checks.items() if not v]
+    if vision_available and not (ai.get("approved") is True and float(ai.get("score",0))>=7):
+        warnings.append("vision_review_low_score")
+    if not vision_available: warnings.append("vision_review_unavailable")
+    approved=not catastrophic
     report={
-      "approved":approved,"checks":checks,"media":media,**metrics,
+      "approved":approved,"checks":checks,"catastrophic":catastrophic,"warnings":warnings,"media":media,**metrics,
       "vision_review":ai,
       "reviewer_mode":"open_weight_vision_plus_local_qa" if vision_available else "deterministic_local_qa_only",
       "reference_style_approved": False,

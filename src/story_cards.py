@@ -54,7 +54,9 @@ _NUM_RE = re.compile(
     r"|[\d][\d,]*(?:\.\d+)?\s?(?:billion|million)\s+(?:parameters|tokens|users)?"
     r"|[\d][\d,]*(?:\.\d+)?[BM]\b"
     r"|\b\d{1,3}(?:,\d{3})+\b"
-    r"|\b\d+(?:\.\d+)?\s?(?:hours?|hrs?|minutes?|seconds?|ms|GB|TB|tokens?|parameters?|GPUs?|nodes?|benchmarks?|languages?|countries|users?|developers?|models?|agents?)\b"
+    r"|\b\d[\d,]*(?:\.\d+)?\+"
+    r"|\b\d+(?:\.\d+)?\s?(?:hours?|hrs?|minutes?|seconds?|ms|GB|TB|tokens?|parameters?|GPUs?|nodes?|benchmarks?|languages?|countries|users?|developers?|models?|agents?|factories|databases|clusters|servers|customers|companies|teams|engineers|requests|queries|rows|tables|files|images|videos|papers|datasets)\b"
+    r"|\b(?:thousands|millions|billions|hundreds)\b"
     r"|\b\d+(?:\.\d+)?x\b)",
     re.IGNORECASE)
 
@@ -97,6 +99,7 @@ def headline_html(title):
     """Short two-line Caveat headline; last strong word coral CAPS."""
     words = clean_text(title).rstrip(".").split()
     words = words[:7]
+    while len(words)>3 and words[-1].lower().strip('.,:') in {'on','with','to','for','of','in','at','by','and','the','a','an','from'}: words.pop()
     if not words:
         return "Today in <span class='coral'>AI</span>."
     # coral word: first number/keyword, else last word
