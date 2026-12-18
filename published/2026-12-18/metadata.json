@@ -6,87 +6,87 @@
   "palette": "Brand purple + coral on off-white, pastel outlined cards",
   "window_ist": "2026-12-16 to 2026-12-18 (inclusive)",
   "cta_line": "Which story changes your STACK?",
-  "cover_title": "Billions, agents, SUITS.",
-  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — How we upgraded thousands, How Databricks runs 700+ & more.",
+  "cover_title": "Signals, agents, BILLIONS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Just-in-time audiences with Iterable, AI for investment research, & more.",
   "stories": [
     {
       "slide": 2,
       "category": "DATA",
-      "subject": "How we upgraded thousands of databases to MySQL 8.4 at Databricks — Databricks operates thousands of database instances supporting business-critical OLTP services across 70+ regions on AWS...",
+      "subject": "Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh — The cost of a stale audienceIn many teams, engagement data reaches the lakehouse...",
       "publisher": "Databricks Blog",
-      "publication_date": "2026-12-17",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks"
+        "https://www.databricks.com/blog/just-in-time-audiences-iterable-databricks-customerlake"
       ]
     },
     {
       "slide": 3,
-      "category": "DATA",
-      "subject": "How Databricks runs 700+ software factories on Omnigent — A prompt gets a task done once. An automation gets that task done every time an event...",
+      "category": "AI NEWS",
+      "subject": "AI for investment research, built on your own data — The head of research wants to know which holdings moved furthest...",
       "publisher": "Databricks Blog",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent"
+        "https://www.databricks.com/blog/ai-investment-research-built-your-own-data"
       ]
     },
     {
       "slide": 4,
       "category": "AGENT",
-      "subject": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer — Amazon SageMaker AI optimizer is a new agentic experience in Amazon SageMaker AI. You describe your task and quality bar, and an AI agent proposes a plan, tests off-the-shelf models, and runs experiments from prompt optimization to fine-tuning.",
+      "subject": "How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock — Optimized for Derby Scale with AWS",
       "publisher": "AWS Machine Learning Blog",
-      "publication_date": "2026-12-17",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/"
+        "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/"
       ]
     },
     {
       "slide": 5,
-      "category": "SCIENCE",
-      "subject": "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale — Microsoft & NVIDIA: Building for the future",
-      "publisher": "Microsoft Azure Blog",
+      "category": "CLOUD",
+      "subject": "How operations teams use AWS Quick to achieve operational excellence — Operations teams manage data across disconnected systems, so simple questions from leadership take days to answer.",
+      "publisher": "AWS Machine Learning Blog",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/"
+        "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/"
       ]
     },
     {
       "slide": 6,
-      "category": "CLOUD",
-      "subject": "Build and refine dashboards through conversation in AWS Quick — AWS Quick now lets authors build and refine a complete multi-sheet analysis through conversation, then publish it as a dashboard.",
-      "publisher": "AWS Machine Learning Blog",
-      "publication_date": "2026-12-17",
+      "category": "MODEL",
+      "subject": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 — Alibaba Cloud launches Gemini Live 1 and Gemini Live Duplex 1",
+      "publisher": "Google DeepMind Blog",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/"
+        "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
       ]
     },
     {
       "slide": 7,
       "category": "AGENT",
-      "subject": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch — Our Granite Switch 4.1.2 release focuses on our improved Decision adapter's performance and how a small Switch model and closed frontier models can work together.",
-      "publisher": "Hugging Face Blog",
-      "publication_date": "2026-12-17",
+      "subject": "How to use evals to make GitHub Copilot more effective — This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog .",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+        "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/"
       ]
     },
     {
       "slide": 8,
-      "category": "POLICY",
-      "subject": "Global post-election report — OpenAI study on AI's role in voter info",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-17",
+      "category": "SCIENCE",
+      "subject": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents — A framework to ensure AI learns from experience, not just stores it",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-18",
       "sources": [
-        "https://openai.com/index/global-post-election-report"
+        "https://arxiv.org/abs/2612.27408"
       ]
     },
     {
       "slide": 9,
-      "category": "POLICY",
-      "subject": "Sovereignty you can verify: How Microsoft and Intel® build trust into every layer — AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft Sovereign Cloud and Intel help organizations apply the right control to every workload and verify that control is working, from silicon to cloud.",
-      "publisher": "Microsoft Azure Blog",
-      "publication_date": "2026-12-16",
+      "category": "AI NEWS",
+      "subject": "From Claims to Context: Holistic Information Verification Requires Contextual Signals — New AI makes content hard to spot, demands more context for verification",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-18",
       "sources": [
-        "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/"
+        "https://arxiv.org/abs/2612.27575"
       ]
     }
   ]

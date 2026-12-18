@@ -1,17 +1,17 @@
 🚀 Data AI News | 18 December 2026
 
-Billions, agents, SUITS. 8 Data + AI updates from the last 72 hrs — How we upgraded thousands of databases to MySQL 8.4 at Databricks; How Databricks runs 700+ software factories on Omnigent; From baseline to best model: Customizing and hosting models with….
+Signals, agents, BILLIONS. 8 Data + AI updates from the last 72 hrs — Just-in-time audiences with Iterable and CustomerLake: Reach…; AI for investment research, built on your own data; How Churchill Downs prepared Paddock PRO for Derby scale on Amazon….
 
 8 Data + AI updates from the last 72 hours you can't skip:
 
-🧱 How we upgraded thousands of databases to MySQL 8.4 at Databricks
-🧱 How Databricks runs 700+ software factories on Omnigent
-🕹️ From baseline to best model: Customizing and hosting models with SageMaker AI optimizer
-🧬 Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale — 4,600
-☁️ Build and refine dashboards through conversation in AWS Quick
-🕹️ Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch — 8B
-⚖️ Global post-election report
-⚖️ Sovereignty you can verify: How Microsoft and Intel® build trust into every layer
+🧱 Just-in-time audiences with Iterable and CustomerLake: Reach customers while their intent is fresh
+🚀 AI for investment research, built on your own data
+🕹️ How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock
+☁️ How operations teams use AWS Quick to achieve operational excellence
+🧠 Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
+🕹️ How to use evals to make GitHub Copilot more effective
+🧬 Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents
+🚀 From Claims to Context: Holistic Information Verification Requires Contextual Signals
 
 Which story changes your STACK? Comment the slide number 👇
 
@@ -19,13 +19,13 @@ Save this post for your next standup or interview, and share it with a teammate 
 Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
 
 📚 Sources
-• How we upgraded thousands of databases to MySQL 8.4 at… — Databricks Blog
-• How Databricks runs 700+ software factories on Omnigent — Databricks Blog
-• From baseline to best model: Customizing and hosting models… — AWS Machine Learning Blog
-• Inside the AI datacenter: How Microsoft and NVIDIA engineer for… — Microsoft Azure Blog
-• Build and refine dashboards through conversation in AWS Quick — AWS Machine Learning Blog
-• Granite Switch 4.1.2: Augmenting Frontier Models with Granite… — Hugging Face Blog
-• Global post-election report — OpenAI News
-• Sovereignty you can verify: How Microsoft and Intel® build… — Microsoft Azure Blog
+• Just-in-time audiences with Iterable and CustomerLake: Reach… — Databricks Blog
+• AI for investment research, built on your own data — Databricks Blog
+• How Churchill Downs prepared Paddock PRO for Derby scale on… — AWS Machine Learning Blog
+• How operations teams use AWS Quick to achieve operational… — AWS Machine Learning Blog
+• Pushing the frontier of natural conversations with Gemini Live… — Google DeepMind Blog
+• How to use evals to make GitHub Copilot more effective — GitHub Blog
+• Experience Is Not Evidence: Toward Evidence-Governed Memory for… — arXiv cs.AI
+• From Claims to Context: Holistic Information Verification… — arXiv cs.AI
 
-#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #How #MySQL #Data #Databricks #From #Customizing #Agent #Inside #Science #Build #AWS #Cloud #Granite #Switch #Global #Policy
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Just #Iterable #Data #AiNews #How #Churchill #Agent #AWS #Cloud #Pushing #Gemini #Model #GitHub #Experience #Not #Science

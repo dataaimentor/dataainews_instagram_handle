@@ -23,7 +23,15 @@
     "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
     "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
     "https://openai.com/index/global-post-election-report",
-    "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/"
+    "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/",
+    "https://www.databricks.com/blog/just-in-time-audiences-iterable-databricks-customerlake",
+    "https://www.databricks.com/blog/ai-investment-research-built-your-own-data",
+    "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
+    "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+    "https://arxiv.org/abs/2612.27408",
+    "https://arxiv.org/abs/2612.27575"
   ],
   "packages": [
     {
@@ -63,6 +71,20 @@
         "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
         "https://openai.com/index/global-post-election-report",
         "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/just-in-time-audiences-iterable-databricks-customerlake",
+        "https://www.databricks.com/blog/ai-investment-research-built-your-own-data",
+        "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
+        "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+        "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+        "https://arxiv.org/abs/2612.27408",
+        "https://arxiv.org/abs/2612.27575"
       ]
     }
   ]
