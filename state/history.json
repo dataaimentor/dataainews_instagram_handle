@@ -2,7 +2,24 @@
   "used_links": [
     "http://blog.research.google/2024/03/heal-framework-for-health-equity.html",
     "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/",
-    "https://azure.microsoft.com/en-us/blog/microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterprise-work/"
+    "https://azure.microsoft.com/en-us/blog/microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterprise-work/",
+    "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+    "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+    "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
+    "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+    "https://huggingface.co/blog/allenai/molmo3-vllm"
   ],
-  "packages": []
+  "packages": [
+    {
+      "date": "2026-12-18",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+        "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+        "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ]
+    }
+  ]
 }
