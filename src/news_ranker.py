@@ -1,13 +1,74 @@
+"""Rank RSS stories for Data AI News.
+
+Rules:
+* Dedupe by normalized link (query/fragment stripped).
+* Freshness: stories with a known publish date older than 72h are
+  excluded; unknown dates are kept but deprioritised. Future-dated
+  items (feed clock skew) are treated as fresh.
+* Exclude links already used (history dedupe) when provided.
+* Keyword/topic relevance breaks ties; recency boosts score.
+"""
+import os
+from datetime import datetime, timedelta, timezone
+
 import yaml
 
-def rank_items(items, limit=5):
-    keywords=[x.lower() for x in yaml.safe_load(open('config/topics.yaml',encoding='utf-8')).get('keywords',[])]
-    seen=set(); ranked=[]
+from .caption_generator import normalize_link
+
+FRESHNESS_WINDOW = timedelta(hours=72)
+
+
+def parse_published(value):
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def is_fresh(item, now=None, window=FRESHNESS_WINDOW):
+    """True if within window or date unknown; False if known-stale."""
+    published = parse_published(item.get("published"))
+    if published is None:
+        return True
+    now = now or datetime.now(timezone.utc)
+    return published >= now - window
+
+
+def _keywords(path="config/topics.yaml"):
+    if not os.path.exists(path):
+        return []
+    cfg = yaml.safe_load(open(path, encoding="utf-8")) or {}
+    return [str(k).lower() for k in cfg.get("keywords", [])]
+
+
+def rank_items(items, limit=5, now=None, exclude_links=None,
+               keywords=None, freshness_window=FRESHNESS_WINDOW):
+    now = now or datetime.now(timezone.utc)
+    keywords = _keywords() if keywords is None else [k.lower() for k in keywords]
+    excluded = {normalize_link(u) for u in (exclude_links or [])}
+    seen, ranked = set(), []
     for item in items:
-        key=item['link'].split('?')[0].rstrip('/')
-        if key in seen: continue
+        if not item.get("title") or not item.get("link"):
+            continue
+        key = normalize_link(item["link"])
+        if key in seen or key in excluded:
+            continue
         seen.add(key)
-        hay=(item['title']+' '+item['summary']).lower()
-        score=sum(2 for k in keywords if k in hay)+len(item.get('topics',[]))
-        if item['title']: ranked.append((score,item))
-    return [x[1] for x in sorted(ranked,key=lambda x:(x[0],x[1].get('published','')),reverse=True)[:limit]]
+        if not is_fresh(item, now=now, window=freshness_window):
+            continue
+        hay = (item["title"] + " " + item.get("summary", "")).lower()
+        score = sum(2 for k in keywords if k in hay) + len(item.get("topics", []))
+        published = parse_published(item.get("published"))
+        if published is None:
+            score -= 3  # unknown date: deprioritise, never exclude
+        else:
+            age_hours = max(0.0, (now - published).total_seconds() / 3600)
+            score += max(0.0, 6.0 - age_hours / 12.0)  # fresher = higher
+        ranked.append((score, item.get("published", ""), item))
+    ranked.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [x[2] for x in ranked[:limit]]

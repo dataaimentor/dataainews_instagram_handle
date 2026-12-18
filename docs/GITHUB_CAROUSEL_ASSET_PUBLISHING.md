@@ -1,51 +1,84 @@
 # Data AI News — Carousel Publishing Assets
 
-This public repository is the canonical asset store for the daily Data AI News Instagram carousel.
+This public repository is the production + asset store for the daily
+Data AI News Instagram carousel and reel. @dataainews is a separate
+brand from @dataaimentor (which teaches); this account gives daily
+Data + AI updates.
 
 ## Publishing target
 - Instagram account: **@dataainews**
-- Connected Instagram account ID: `17841425177826289`
-- Never publish this feed to `@dataaimentor`.
-- Schedule: daily at 10:00 Asia/Kolkata.
+- Never publish this feed to `@dataaimentor`, and never put a
+  "Follow @dataaimentor" CTA in @dataainews captions.
+- Carousel generation: daily 06:30 Asia/Kolkata (`generate-carousel.yml`)
+- Carousel publish slot: daily 18:30 Asia/Kolkata (`publish.yml`, gated)
+- Reel generation: 09:00 + 21:00 Asia/Kolkata (`generate-reels.yml`)
 
-## Daily package layout
+## Daily package layout (variable slide count)
 
-Commit each day's completed package under:
+Generated automatically from ranked primary-source RSS stories
+(max 5 stories; fewer fresh stories = fewer slides, never padded):
 
 ```text
-published/YYYY-MM-DD/
-  slide-01.jpg
-  slide-02.jpg
-  ...
-  slide-10.jpg
-  caption.md
-  sources.md
-  manifest.json
+published/YYYY-MM-DD/          # IST date
+  slide-01.jpg                 # cover
+  slide-02.jpg .. slide-06.jpg # one slide per story (max 5)
+  slide-07.jpg                 # "what to watch tomorrow"
+  slide-08.jpg                 # CTA (Comment BRIEF / Follow @dataainews)
+  caption.md                   # FIRST line: Comment BRIEF CTA
+  sources.md                   # full source URLs + publish dates
+  manifest.json                # slide list + story metadata
 ```
 
-Slides must be 1080x1350 (4:5), JPEG, each under 8 MB. Keep the established Data AI News visual identity and use the approved brand logo/mascot assets; do not redraw or replace them.
+With N stories there are N+3 slides (4–8 total). Slides are
+1080x1350 (4:5) JPEG, each under 8 MB, brand colors from
+`config/brand.yaml`. Story slides follow
+WHAT HAPPENED / WHY IT MATTERS / WHAT TO DO, derived only from the
+source title + summary — no invented numbers.
+
+Manual ZIP ingest (`daily-carousel.yml`, workflow_dispatch) still
+works for externally prepared packages with 4–8 sequential slides.
+
+## Dedupe + freshness
+- `state/history.json` records every story link used (carousel +
+  reel); a link never repeats.
+- Stories with a known publish date older than 72h are excluded;
+  unknown dates are deprioritised.
+- Generation is idempotent: if today's package exists, it is skipped.
 
 ## Public media URLs
 
-After committing slides to the public `main` branch, construct raw URLs in slide order:
+After the package is committed to `main`, raw URLs in slide order:
 
 ```text
 https://raw.githubusercontent.com/dataaimentor/dataainews_instagram_handle/main/published/YYYY-MM-DD/slide-01.jpg
 ```
 
-Repeat for all ten slides. Before publishing, verify each URL returns the actual JPEG bytes and is publicly fetchable without authentication. If GitHub raw URLs are blocked or unsuitable for Instagram's media fetcher, stop and report the blocker; do not claim the post was published.
+The publisher verifies every URL returns public image bytes before
+creating any Instagram container. If verification fails, nothing posts.
 
-## Publishing sequence
+## Publishing gate (OFF by default)
 
-1. Research current, source-grounded AI, data engineering, and cloud developments.
-2. Generate and QA all ten slides, caption, and source list.
-3. Commit the complete daily package to this repository.
-4. Verify all ten public raw URLs, image dimensions, JPEG format, and file sizes.
-5. Publish one Instagram carousel using the connected `@dataainews` account ID above.
-6. Verify the publish response and capture the resulting Instagram permalink.
-7. Report the commit URL, post URL, and any failures.
+`publish.yml` + `scripts/publish_instagram.py` implement Meta Graph
+API carousel/reel publishing, but a real post requires BOTH:
 
-Do not publish incomplete, stale, duplicate, or unverified content. If generation, GitHub upload, URL validation, or Instagram publishing fails, leave the post unpublished and report the exact failed step.
+1. Repository variable `AUTO_PUBLISH=true`, AND
+2. Manual dispatch with `dry_run=false`
+   (the 18:30 scheduled run publishes only when `AUTO_PUBLISH=true`)
+
+plus repository secrets `IG_USER_ID` and `IG_ACCESS_TOKEN`
+(referenced by name only; never commit values).
+
+Idempotency: `state/publish_state.json` records `<date>:<kind>` with
+media id + permalink after a successful post; that date/kind never
+posts twice. Dry-run (the default) builds and prints the exact
+payloads and posts nothing.
+
+Reels additionally need a public HTTPS MP4 URL (the generated reel is
+an Actions artifact with `caption.txt` + `cover.jpg`; host the MP4
+publicly, then dispatch publish with kind=reel and the URLs).
 
 ## Important
-A GitHub commit alone is not an Instagram post. Publishing is complete only after Instagram confirms carousel creation and a post permalink is available.
+A GitHub commit alone is not an Instagram post. Publishing is complete
+only after Instagram confirms creation and a permalink is recorded in
+`state/publish_state.json`. Do not publish incomplete, stale,
+duplicate, or unverified content.

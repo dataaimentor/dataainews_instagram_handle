@@ -1,3 +1,6 @@
+# Primary-source RSS feeds for @dataainews (daily Data + AI updates).
+# Fetcher skips any feed that fails; adding a feed here can never break
+# the run. Prefer vendor/research primary sources over aggregators.
 sources:
   - name: OpenAI News
     url: https://openai.com/news/rss.xml
@@ -5,12 +8,33 @@ sources:
   - name: Google AI Blog
     url: https://blog.research.google/feeds/posts/default?alt=rss
     topics: [AI, research]
+  - name: Google DeepMind Blog
+    url: https://deepmind.google/blog/rss.xml
+    topics: [AI, research, models]
   - name: Hugging Face Blog
     url: https://huggingface.co/blog/feed.xml
     topics: [open source, models]
+  - name: Databricks Blog
+    url: https://www.databricks.com/feed
+    topics: [data engineering, lakehouse, AI]
+  - name: Snowflake Blog
+    url: https://www.snowflake.com/blog/feed/
+    topics: [data warehouse, data engineering, AI]
+  - name: NVIDIA Blog
+    url: https://blogs.nvidia.com/feed/
+    topics: [GPU, AI infrastructure, chips]
+  - name: GitHub Blog
+    url: https://github.blog/feed/
+    topics: [developer tools, AI agents, open source]
   - name: AWS Machine Learning Blog
     url: https://aws.amazon.com/blogs/machine-learning/feed/
     topics: [cloud, AI]
   - name: Microsoft Azure Blog
     url: https://azure.microsoft.com/en-us/blog/feed/
     topics: [cloud, data, AI]
+  - name: arXiv cs.DB
+    url: https://export.arxiv.org/rss/cs.DB
+    topics: [databases, research, data systems]
+  - name: arXiv cs.AI
+    url: https://export.arxiv.org/rss/cs.AI
+    topics: [AI, research]

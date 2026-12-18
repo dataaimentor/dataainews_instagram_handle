@@ -2,8 +2,12 @@ import os, sys, json, re, shutil, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from datetime import datetime, timezone
+from src.caption_generator import build_reel_caption
+from src.carousel_pipeline import (date_label, filter_unused, ist_today,
+                                   load_history, record_used, save_history)
 from src.news_fetcher import fetch_items
 from src.news_ranker import rank_items
+from src.render_carousel import render_reel_cover
 from src.script_generator import generate_script
 from src.voice_generator import generate_voice
 from src.reel_renderer import render
@@ -15,10 +19,12 @@ def slug(s):
 def main():
     max_stories=int(os.getenv("MAX_STORIES","1"))
     max_attempts=max(1,min(3,int(os.getenv("MAX_RENDER_ATTEMPTS","3"))))
-    items=rank_items(fetch_items(),max_stories)
+    history=load_history()
+    items=filter_unused(rank_items(fetch_items(),max(max_stories*10,10),
+                        exclude_links=history.get("used_links",[])),history)[:max_stories]
     if not items:
-        raise SystemExit("No RSS stories found; fail closed and do not publish.")
-    day=datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        raise SystemExit("No fresh, unused RSS stories found; fail closed and do not publish.")
+    day=ist_today()
     story=items[0]
     script=generate_script(story)
     if not script or len(script.split())<55:
@@ -51,6 +57,11 @@ def main():
             shutil.copy2(video,os.path.join(folder,"reel.mp4"))
             shutil.copy2(os.path.join(attempt_dir,"captions.ass"),os.path.join(folder,"captions.ass"))
             shutil.copy2(os.path.join(attempt_dir,"review.json"),os.path.join(folder,"review.json"))
+            with open(os.path.join(folder,"caption.txt"),"w",encoding="utf-8") as f:
+                f.write(build_reel_caption(story,date_label(day))+"\n")
+            render_reel_cover(story,os.path.join(folder,"cover.jpg"))
+            record_used(history,[story],day,kind="reel")
+            save_history(history)
             print("APPROVED:",folder)
             output_path=os.getenv("GITHUB_OUTPUT")
             if output_path:
