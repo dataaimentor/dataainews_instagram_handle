@@ -15,7 +15,15 @@
     "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
     "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
     "https://arxiv.org/abs/2612.27983",
-    "https://huggingface.co/blog/qwen4-harness-adapters"
+    "https://huggingface.co/blog/qwen4-harness-adapters",
+    "https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks",
+    "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+    "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+    "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/",
+    "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+    "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "https://openai.com/index/global-post-election-report",
+    "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/"
   ],
   "packages": [
     {
@@ -41,6 +49,20 @@
         "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
         "https://arxiv.org/abs/2612.27983",
         "https://huggingface.co/blog/qwen4-harness-adapters"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks",
+        "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+        "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/",
+        "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+        "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+        "https://openai.com/index/global-post-election-report",
+        "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/"
       ]
     }
   ]

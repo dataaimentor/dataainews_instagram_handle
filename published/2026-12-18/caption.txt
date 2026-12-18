@@ -1,17 +1,17 @@
 🚀 Data AI News | 18 December 2026
 
-Billions, agents, MODELS. 8 Data + AI updates from the last 72 hrs — Beyond retrieval: Improving document reasoning with Databricks and…; Context is an enterprise-wide project, not a departmental one; Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2.
+Billions, agents, SUITS. 8 Data + AI updates from the last 72 hrs — How we upgraded thousands of databases to MySQL 8.4 at Databricks; How Databricks runs 700+ software factories on Omnigent; From baseline to best model: Customizing and hosting models with….
 
 8 Data + AI updates from the last 72 hours you can't skip:
 
-🧱 Beyond retrieval: Improving document reasoning with Databricks and NVIDIA
-🧱 Context is an enterprise-wide project, not a departmental one
-🧱 Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2
-🧠 Where to split large models across GPU nodes, Part 1: Training
-🕹️ How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
-🚀 Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
-⚖️ Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression — 1.5B
-🕹️ The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level
+🧱 How we upgraded thousands of databases to MySQL 8.4 at Databricks
+🧱 How Databricks runs 700+ software factories on Omnigent
+🕹️ From baseline to best model: Customizing and hosting models with SageMaker AI optimizer
+🧬 Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale — 4,600
+☁️ Build and refine dashboards through conversation in AWS Quick
+🕹️ Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch — 8B
+⚖️ Global post-election report
+⚖️ Sovereignty you can verify: How Microsoft and Intel® build trust into every layer
 
 Which story changes your STACK? Comment the slide number 👇
 
@@ -19,13 +19,13 @@ Save this post for your next standup or interview, and share it with a teammate 
 Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
 
 📚 Sources
-• Beyond retrieval: Improving document reasoning with Databricks… — Databricks Blog
-• Context is an enterprise-wide project, not a departmental one — Databricks Blog
-• Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2 — AWS Machine Learning Blog
-• Where to split large models across GPU nodes, Part 1: Training — AWS Machine Learning Blog
-• How GitHub Copilot Fusion picks a model, and other questions… — GitHub Blog
-• Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt… — Hugging Face Blog
-• Contention-Aware On-Device LLM Inference with Quality-Predicted… — arXiv cs.AI
-• The finest Qwen4 harness adapters: a single LoRA adapter for… — Hugging Face Blog
+• How we upgraded thousands of databases to MySQL 8.4 at… — Databricks Blog
+• How Databricks runs 700+ software factories on Omnigent — Databricks Blog
+• From baseline to best model: Customizing and hosting models… — AWS Machine Learning Blog
+• Inside the AI datacenter: How Microsoft and NVIDIA engineer for… — Microsoft Azure Blog
+• Build and refine dashboards through conversation in AWS Quick — AWS Machine Learning Blog
+• Granite Switch 4.1.2: Augmenting Frontier Models with Granite… — Hugging Face Blog
+• Global post-election report — OpenAI News
+• Sovereignty you can verify: How Microsoft and Intel® build… — Microsoft Azure Blog
 
-#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Beyond #Improving #Data #Context #Agent #MLOps #Where #GPU #Model #How #GitHub #Arabic #ASR #AiNews #Contention #Aware
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #How #MySQL #Data #Databricks #From #Customizing #Agent #Inside #Science #Build #AWS #Cloud #Granite #Switch #Global #Policy
