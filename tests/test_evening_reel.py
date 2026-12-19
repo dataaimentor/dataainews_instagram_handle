@@ -33,7 +33,7 @@ class TestEveningReel(unittest.TestCase):
         script = build_script(stories, [story_card(s) for s in stories],
                               "2026-12-19")
         self.assertIn("Comment SOURCES", script)
-        self.assertIn("Evening brief", script)
+        self.assertIn("evening data and AI news", script)
 
     def test_long_text_fits_box(self):
         im = Image.new("RGB", (1080, 1920), "black")
@@ -44,3 +44,50 @@ class TestEveningReel(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestDec9ExactFormat(unittest.TestCase):
+    def test_scene_html_matches_dec9(self):
+        from src.evening_reel import _scene_htmls
+        stories = [story(i) for i in range(8)]
+        cards = [story_card(s) for s in stories]
+        scenes = _scene_htmls(stories, cards, "2026-12-19")
+        self.assertEqual(len(scenes), 10)
+        cover, story1, cta = scenes[0][1], scenes[1][1], scenes[-1][1]
+        for needle in ("EVENING BRIEF - 19 DECEMBER 2026", "Today's",
+                       "AI Brief", "8 stories · 60 seconds",
+                       "PRESS PLAY", "#FAF7F0", "Caveat", "Kalam"):
+            self.assertIn(needle, cover)
+        for needle in ("WHY IT MATTERS", "source ·", "1/8",
+                       "Data · AI · Cloud · Industry · @dataainews"):
+            self.assertIn(needle, story1)
+        for needle in ("THAT'S A WRAP", "Follow for", "daily drops",
+                       "@dataainews", "Comment SOURCES",
+                       "Your daily Data, AI &amp; Cloud brief"):
+            self.assertIn(needle, cta)
+        for _, html_text in scenes:
+            self.assertNotIn("#071426", html_text)  # PR15 dark navy
+            self.assertNotIn("#39D5FF", html_text)
+            self.assertIn('class="fit"', html_text) if "scene_01" not in _ else None
+
+    def test_qa_loop_shrinks_until_clean(self):
+        import src.evening_reel as er
+        stories = [story(i) for i in range(8)]
+        cards = [story_card(s) for s in stories]
+        calls = {"n": 0}
+        orig_count, orig_shot = er._overflow_count, er._shot
+        def fake_count(html_text, chromium):
+            calls["n"] += 1
+            return 2 if calls["n"] <= 10 else 0  # first attempt bad
+        er._overflow_count = fake_count
+        er._shot = lambda h, p, c: open(p, "wb").write(b"x")
+        try:
+            import tempfile
+            with tempfile.TemporaryDirectory() as tmp:
+                paths, qa = er.render_scenes_qa(
+                    stories, cards, "2026-12-19", tmp)
+        finally:
+            er._overflow_count, er._shot = orig_count, orig_shot
+        self.assertEqual(len(paths), 10)
+        self.assertEqual(qa["attempts"], 2)
+        self.assertTrue(qa["overflow_fixed"])
+        self.assertLess(qa["scale"], 1.0)
