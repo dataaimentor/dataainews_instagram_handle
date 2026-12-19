@@ -98,7 +98,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/upload_run_summary.py --kind reel --job-status "${{ job.status }}"
+        run: python scripts/upload_run_summary.py --kind reel --job-status "${{ job.status }}" || true
 
       - name: Publish reel to Instagram
         if: github.event_name == 'schedule' || inputs.publish
