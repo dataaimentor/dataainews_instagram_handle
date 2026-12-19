@@ -189,6 +189,11 @@ _SAFE_SCRIPT = """
     var r=el.getBoundingClientRect();
     if(r.top<240||r.bottom>1440||r.right>940||r.left<24)bad++;
   });
+  var fill=0;
+  document.querySelectorAll('.safe').forEach(function(el){
+    fill=Math.max(fill,el.getBoundingClientRect().bottom);});
+  document.body.dataset.fillBottom=Math.round(fill);
+  if(fill&&fill<1240)bad++;  // compacted layout: content must fill safe area
   document.body.dataset.safeViolations=bad;
 })();
 </script>"""
@@ -275,13 +280,13 @@ def _scene_htmls(stories, cards, date_str, scale=1.0):
     scenes = []
     cover = _page(
         _header(f"EVENING BRIEF - {short} {date_str[:4]}")
-        + f"""<div style="position:absolute;top:368px;left:44%;
-transform:translateX(-50%);width:420px;height:420px;border:6px solid
+        + f"""<div style="position:absolute;top:352px;left:44%;
+transform:translateX(-50%);width:470px;height:470px;border:6px solid
 #1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
 style="width:100%;height:100%;object-fit:cover"></div>
-<div class="safe" style="position:absolute;top:812px;left:54px;right:150px;
+<div class="safe" style="position:absolute;top:852px;left:54px;right:150px;
 text-align:center">
-<h1 class="fit" data-min="60" style="font-size:{px(132)}px;max-height:380px">
+<h1 class="fit" data-min="60" style="font-size:{px(152)}px;max-height:430px">
 <span class="purple">Today's</span><br><span class="coral">AI Brief</span></h1>
 <div style="display:inline-block;border:3px solid #1B2340;
 border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:18px">
@@ -293,35 +298,33 @@ border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:18px">
         stat, stat_label = _stat_for(story, card)
         why = truncate_words(re.sub(r"<[^>]+>", " ", card["why"]), 190)
         body = _header(f"{card['category']} - {short}") + f"""
-<div class="safe" style="position:absolute;top:360px;left:60px;right:150px">
+<div class="safe" style="position:absolute;top:352px;left:54px;right:150px;height:1018px;display:flex;flex-direction:column;justify-content:space-between">
 <h1 class="fit" data-truncate="1" data-min="52"
-style="font-size:{px(102)}px;max-height:300px">{_headline(story.get('title',''), scale)}</h1>
+style="font-size:{px(122)}px;max-height:360px">{_headline(story.get('title',''), scale)}</h1>
 <div class="card" style="background:{PASTELS[i % len(PASTELS)]};
-margin-top:28px;padding:26px 36px 22px;text-align:center">
+padding:40px 36px 34px;text-align:center">
 <div class="fit" data-truncate="1" data-min="54"
-style="font-family:Caveat;font-weight:700;font-size:{px(148)}px;
-line-height:1.3;color:#44403C;max-height:200px">{_esc(stat)}</div>
+style="font-family:Caveat;font-weight:700;font-size:{px(196)}px;
+line-height:1.3;color:#44403C;max-height:262px">{_esc(stat)}</div>
 <div class="fit" data-truncate="1" data-min="22"
-style="font-size:{px(30)}px;max-height:84px">{_esc(stat_label)}</div></div>
-<div style="text-align:center;font-size:{px(27)}px;color:#6B7280;
-margin-top:16px">source - {_esc(_short_source(story.get('source','Source')))}</div>
-<div class="card" style="background:#E9E7F5;margin-top:18px;
-padding:22px 32px">
-<div style="font-weight:700;font-size:{px(27)}px;letter-spacing:1px">
+style="font-size:{px(36)}px;max-height:96px">{_esc(stat_label)}</div></div>
+<div style="text-align:center;font-size:{px(31)}px;color:#6B7280">source - {_esc(_short_source(story.get('source','Source')))}</div>
+<div class="card" style="background:#E9E7F5;padding:30px 36px">
+<div style="font-weight:700;font-size:{px(31)}px;letter-spacing:1px">
 WHY IT MATTERS</div>
 <div class="fit" data-truncate="1" data-min="24"
-style="font-size:{px(32)}px;line-height:1.35;margin-top:10px;
-max-height:140px">{_esc(why)}</div></div></div>""" + _footer(f"{i+1}/8")
+style="font-size:{px(38)}px;line-height:1.4;margin-top:12px;
+max-height:214px">{_esc(why)}</div></div></div>""" + _footer(f"{i+1}/8")
         scenes.append((f"scene_{i+2:02d}_story.png", _page(body, scale)))
     cta = _page(
         _header("THAT'S A WRAP")
-        + f"""<div style="position:absolute;top:380px;left:44%;
-transform:translateX(-50%);width:330px;height:330px;border:6px solid
+        + f"""<div style="position:absolute;top:356px;left:44%;
+transform:translateX(-50%);width:400px;height:400px;border:6px solid
 #1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
 style="width:100%;height:100%;object-fit:cover"></div>
-<div class="safe" style="position:absolute;top:742px;left:54px;right:150px;
+<div class="safe" style="position:absolute;top:792px;left:54px;right:150px;
 text-align:center">
-<h1 class="fit" data-min="60" style="font-size:{px(128)}px;max-height:370px">
+<h1 class="fit" data-min="60" style="font-size:{px(148)}px;max-height:420px">
 <span class="purple">Follow for</span><br>
 <span class="coral">daily drops</span></h1>
 <div style="display:inline-block;background:#6C3FD4;color:#fff;
