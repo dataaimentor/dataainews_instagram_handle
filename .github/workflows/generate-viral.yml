@@ -48,6 +48,7 @@ jobs:
         env:
           KOKORO_VOICE: am_michael
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python scripts/generate_viral_reel.py --slot "${{ steps.slot.outputs.slot }}" --force
       - name: Commit package + history
         run: |
