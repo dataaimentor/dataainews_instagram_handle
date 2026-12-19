@@ -20,7 +20,7 @@ import subprocess
 import wave
 
 SAMPLE_RATE = 22050
-BED_STYLES = ("drums", "funny", "tense")
+BED_STYLES = ("drums", "funny", "tense", "suspense")
 
 _FUNNY = ("cat", "dog", "animal", "pet", "funny", "hilarious",
           "talking", "translate", "language", "dance", "singing",
@@ -31,6 +31,9 @@ _CREEPY = ("creepy", "haunted", "ghost", "dream", "brain", "mind",
            "mystery", "strange", "weird", "bizarre")
 _VISUAL = _FUNNY + _CREEPY + ("video", "demo", "watch", "voice",
                               "robot", "face", "camera", "live")
+_SUSPENSE = ("copying", "copied", "deja vu", "déjà vu", "coincidence",
+             "secretly", "exposed", "caught", "versus", " vs ", "rival",
+             "identical", "same feature", "twice makes")
 _COMPLEX = ("benchmark", "architecture", "infrastructure", "quantum",
             "algorithm", "researchers", "study", "model", "policy",
             "regulation", "chip", "semiconductor", "enterprise",
@@ -50,7 +53,12 @@ def choose_audio_mode(story, slot="viral-13", date_str=None):
     complexity = (_hits(text, _COMPLEX)
                   + (2 if len(story.get("summary") or "") > 420 else 0)
                   + (1 if len(title.split()) > 14 else 0))
-    if _hits(text, _FUNNY) > _hits(text, _CREEPY):
+    if _hits(text, _SUSPENSE) > 0:
+        # Reference pattern: music-only suspense under a static
+        # comparison graphic; original sparse plucks, never the
+        # licensed track itself.
+        bed = "suspense"
+    elif _hits(text, _FUNNY) > _hits(text, _CREEPY):
         bed = "funny"
     elif _hits(text, _CREEPY) > 0:
         bed = "tense"
@@ -67,7 +75,9 @@ def choose_audio_mode(story, slot="viral-13", date_str=None):
             parity = 0
     if slot == "viral-21":
         parity ^= 1
-    if visual >= 4 and complexity <= 4:
+    if bed == "suspense" and complexity <= 6:
+        mode, reason = "music", "suspense comparison, music-only"
+    elif visual >= 4 and complexity <= 4:
         mode, reason = "music", "funny/creepy visual story"
     elif complexity >= 6 or visual <= 1:
         mode, reason = "voiceover", "complex story needs explanation"
@@ -93,7 +103,7 @@ def synth_bed(bed, out_path, duration=21.0, seed=0):
     rng = random.Random(seed)
     n = int(SAMPLE_RATE * duration)
     buf = [0.0] * n
-    bpm = {"drums": 128, "funny": 132, "tense": 92}[bed] + rng.choice(
+    bpm = {"drums": 128, "funny": 132, "tense": 92, "suspense": 76}[bed] + rng.choice(
         (-4, 0, 4))
     beat = 60.0 / bpm
     root = rng.choice((110.0, 123.47, 130.81, 146.83))  # A2..D3
@@ -126,7 +136,7 @@ def synth_bed(bed, out_path, duration=21.0, seed=0):
         return fn
 
     steps = int(duration / (beat / 2))  # eighth notes
-    scale = [0, 3, 5, 7, 10, 12] if bed == "tense" else [0, 2, 4, 7, 9, 12]
+    scale = [0, 3, 5, 7, 10, 12] if bed in ("tense", "suspense") else [0, 2, 4, 7, 9, 12]
     for s in range(steps):
         t = s * beat / 2
         bar_pos = s % 8
@@ -136,6 +146,10 @@ def synth_bed(bed, out_path, duration=21.0, seed=0):
             if bar_pos in (2, 6):
                 add(t, 0.22, snare, 0.55)
             add(t, 0.06, hat, 0.20 if bar_pos % 2 else 0.10)
+        elif bed == "suspense":  # sparse tick + low pulse, lots of air
+            if bar_pos in (0, 4):
+                add(t, 0.45, kick, 0.55)
+            add(t, 0.03, hat, 0.07)  # quiet clock tick
         else:  # tense: heartbeat pulse, sparse hats
             if bar_pos in (0, 1, 4):
                 add(t, 0.4, kick, 0.8)
@@ -151,6 +165,12 @@ def synth_bed(bed, out_path, duration=21.0, seed=0):
                         lambda tt: math.sin(2 * math.pi *
                                             (300 + 700 * tt) * tt)
                         * math.exp(-tt * 6), 0.25)
+            elif bed == "suspense":
+                # Original sparse plucked minor notes (two per bar),
+                # long decay, no borrowed melody.
+                if bar_pos in (0, 4):
+                    add(t, beat * 2.2, tone(freq * 4), 0.34)
+                    add(t, beat * 2.2, tone(freq * 8), 0.08)
             elif bed == "tense":
                 add(t, beat * 1.8, tone(freq), 0.42)
                 add(t, beat * 1.8, tone(freq * 1.189), 0.16)  # minor 3rd

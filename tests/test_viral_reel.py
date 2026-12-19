@@ -118,7 +118,7 @@ class TestViralAudio(unittest.TestCase):
         import wave
         from src.viral_audio import synth_bed
         with tempfile.TemporaryDirectory() as tmp:
-            for bed in ("drums", "funny", "tense"):
+            for bed in ("drums", "funny", "tense", "suspense"):
                 path = synth_bed(bed, os.path.join(tmp, bed + ".wav"),
                                  duration=3.0, seed=7)
                 with wave.open(path) as wf:
@@ -137,3 +137,12 @@ class TestViralAudio(unittest.TestCase):
         self.assertIn("font-size:56px", "".join(h for _, h in scenes))
         self.assertIn("Original synth audio",
                       build_caption(CAT, "2026-12-19", "BREAKING"))
+
+
+class TestSuspenseReference(unittest.TestCase):
+    def test_copying_comparison_is_music_only_suspense(self):
+        from src.viral_audio import choose_audio_mode
+        got = choose_audio_mode(
+            {"title": "Is OpenAI copying this open-source repo?",
+             "summary": "Deja vu, twice makes you wonder."})
+        self.assertEqual((got["mode"], got["bed"]), ("music", "suspense"))

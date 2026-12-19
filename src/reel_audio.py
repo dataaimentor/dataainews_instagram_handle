@@ -36,6 +36,17 @@ def soft_bed(seconds: float, seed: int = 0) -> np.ndarray:
         seg = (t // 4.0).astype(int) % 4 == i
         for mult in (1, 1.5, 2, 2.5):
             out += seg * np.sin(2 * np.pi * f * mult * t) / 4
+    # Sparse soft plucks over the pad (suspense-reference pattern,
+    # original notes): one quiet minor pluck every 2s, long decay.
+    pluck_root = float(rng.choice([220.0, 246.94, 261.63]))
+    for k, semi in enumerate((0, 3, 7, 3, 10, 7, 3, 0) * 8):
+        start = k * 2.0
+        if start >= seconds:
+            break
+        tt = t - start
+        seg = tt >= 0
+        f = pluck_root * (2 ** (semi / 12))
+        out = out + seg * np.sin(2 * np.pi * f * np.maximum(tt, 0)) * np.exp(-np.maximum(tt, 0) * 1.8) * 0.35
     env = np.minimum(1, np.minimum(t / 1.0, (seconds - t) / 1.0))
     return (out * env * BED_GAIN).astype(np.float32)
 
