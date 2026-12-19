@@ -214,11 +214,52 @@ def _footer(progress=None):
             + right + "</footer>")
 
 
+def _short_headline(title):
+    """Reference headlines are short complete clauses (<=8 words),
+    e.g. 'Mecka raises $126M for robot training data'."""
+    t = clean_text(title).rstrip(".")
+    t = re.split(r"\s+[—–-]\s+|:\s+", t)[0]
+    t = re.sub(r"^(How|Why)\s+", "", t)
+    words = t.split()
+    if len(words) > 8:
+        words = words[:8]
+        while words and words[-1].lower().strip(",") in {
+                "a", "an", "the", "to", "for", "with", "of", "in",
+                "on", "and", "or", "its", "their"}:
+            words.pop()
+    return " ".join(words)
+
+
+def _short_source(source):
+    s = clean_text(source)
+    for suf in (" Blog", " AI", " News"):
+        if s.endswith(suf) and len(s) > len(suf) + 3:
+            s = s[: -len(suf)]
+    return s
+
+
 def _headline(title, scale):
-    words = clean_text(title).rstrip(".").split()[:9]
+    words = _short_headline(title).split()
     mid = max(1, (len(words) + 1) // 2)
     return (f"<span class='purple'>{_esc(' '.join(words[:mid]))}</span><br>"
             f"<span class='coral'>{_esc(' '.join(words[mid:]))}</span>")
+
+
+def _stat_for(story, card):
+    """Reference stat is a real number/short token ($126M, 41, 45s,
+    1st, Beta) + context label. Never filler like 'in focus'."""
+    for big, label in card.get("stats", []):
+        big = clean_text(big)
+        if big and len(big) <= 14 and any(c.isdigit() for c in big):
+            return big, clean_text(label, 60)
+    for big, label in card.get("stats", []):
+        big = clean_text(big)
+        if big and len(big) <= 12 and label != "in focus":
+            return big, clean_text(label, 60)
+    words = [w.strip(",:") for w in _short_headline(
+        story.get("title", "")).split() if w[:1].isupper()]
+    return (words[0] if words else card["category"].title(),
+            card["category"].lower())
 
 
 def _scene_htmls(stories, cards, date_str, scale=1.0):
@@ -229,7 +270,7 @@ def _scene_htmls(stories, cards, date_str, scale=1.0):
     full = date_label(date_str).upper()
     scenes = []
     cover = _page(
-        _header(f"EVENING BRIEF - {full}")
+        _header(f"EVENING BRIEF - {short} {date_str[:4]}")
         + f"""<div style="position:absolute;top:368px;left:44%;
 transform:translateX(-50%);width:420px;height:420px;border:6px solid
 #1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
@@ -245,8 +286,7 @@ border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:18px">
 — PRESS PLAY —</div></div>""" + _footer(), scale)
     scenes.append(("scene_01_cover.png", cover))
     for i, (story, card) in enumerate(zip(stories, cards)):
-        stat, stat_label = (card["stats"][0] if card["stats"]
-                            else (card["category"], "in focus"))
+        stat, stat_label = _stat_for(story, card)
         why = truncate_words(re.sub(r"<[^>]+>", " ", card["why"]), 190)
         body = _header(f"{card['category']} - {short}") + f"""
 <div class="safe" style="position:absolute;top:360px;left:60px;right:150px">
@@ -260,7 +300,7 @@ line-height:1.3;color:#44403C;max-height:200px">{_esc(stat)}</div>
 <div class="fit" data-truncate="1" data-min="22"
 style="font-size:{px(30)}px;max-height:84px">{_esc(stat_label)}</div></div>
 <div style="text-align:center;font-size:{px(27)}px;color:#6B7280;
-margin-top:16px">source · {_esc(story.get('source','Source'))}</div>
+margin-top:16px">source - {_esc(_short_source(story.get('source','Source')))}</div>
 <div class="card" style="background:#E9E7F5;margin-top:18px;
 padding:22px 32px">
 <div style="font-weight:700;font-size:{px(27)}px;letter-spacing:1px">
@@ -367,19 +407,25 @@ def render_scenes_qa(stories, cards, date_str, outdir):
 
 
 def build_script(stories, cards, date_str):
-    lines = [f"Here's your evening data and AI news for today, "
-             f"{date_label(date_str)}."]
+    """Reference narration: opening line, ONE complete sentence per
+    story (subject + fact + stat), no publisher prefix, no truncated
+    fragments, closing follow CTA + SOURCES."""
+    from datetime import date as _date
+    y, m, d = (int(x) for x in date_str.split("-"))
+    when = _date(y, m, d).strftime("%A, %B %-d")
+    lines = [f"Here's your evening data and AI news for today, {when}."]
     for story, card in zip(stories, cards):
-        subtitle = clean_text(card["subtitle"], 115)
-        subtitle = re.split(r"(?<=[.!?])\s+", subtitle)[0]
-        sentence = subtitle if subtitle.endswith((".", "!", "?")) \
-            else subtitle + "."
-        lines.append(f"{story.get('source', 'Source')}: {sentence}")
-    lines.append("That's a wrap. Comment SOURCES and I'll DM you the "
-                 "original source links. Follow Data AI News for the "
-                 "daily data, AI and cloud brief.")
+        head = _short_headline(story.get("title", ""))
+        stat, label = _stat_for(story, card)
+        sentence = head
+        if stat.lower() not in head.lower() and any(
+                c.isdigit() for c in stat):
+            sentence += f", {stat} {label}" if label else f", {stat}"
+        lines.append(sentence.rstrip(".") + ".")
+    lines.append("That's your brief. Comment SOURCES and I'll DM you "
+                 "the original source links. Follow Data AI News for "
+                 "the daily data, AI and cloud drop.")
     return " ".join(lines)
-
 
 def _probe_duration(path):
     out = subprocess.run(
