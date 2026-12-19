@@ -79,13 +79,4 @@ jobs:
           python scripts/publish_instagram.py $ARGS
       - name: Commit publish state (idempotency)
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/publish_state.json
-          if git diff --cached --quiet; then
-            echo "Publish state unchanged."
-          else
-            git commit -m "chore: record Instagram publish state [skip ci]"
-            git push origin HEAD:main
-          fi
+      run: bash scripts/commit_and_push.sh "chore: record Instagram publish state [skip ci]" state/publish_state.json
