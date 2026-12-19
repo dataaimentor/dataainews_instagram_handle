@@ -112,7 +112,8 @@
     "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/",
     "https://huggingface.co/blog/ibm-research/rad-tfm",
     "https://openai.com/business/customer-stories/meesho-code-review-codex",
-    "https://openai.com/index/enterprise-ai-in-2027"
+    "https://openai.com/index/enterprise-ai-in-2027",
+    "https://interestingengineering.com/science/the-first-living-animal-on-earth"
   ],
   "packages": [
     {
@@ -314,6 +315,13 @@
         "https://openai.com/business/customer-stories/meesho-code-review-codex",
         "https://openai.com/index/enterprise-ai-in-2027"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "viral-21",
+      "links": [
+        "https://interestingengineering.com/science/the-first-living-animal-on-earth"
+      ]
     }
   ],
   "used_titles": [
@@ -381,6 +389,7 @@
     "The path from AI spend to AI value runs through your infrastructure",
     "Building Robust and Domain-Adapted Tabular Foundation Models",
     "How Meesho lets AI clear low-risk pull requests",
-    "AI use is accelerating. So is the gap between companies."
+    "AI use is accelerating. So is the gap between companies.",
+    "What was the first animal on Earth? The 800-million-year-old mystery dividing scientists"
   ]
 }

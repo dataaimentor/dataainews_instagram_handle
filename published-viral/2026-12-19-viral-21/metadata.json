@@ -1,0 +1,100 @@
+{
+  "date_ist": "2026-12-19",
+  "slot": "viral-21",
+  "label": "BREAKING",
+  "format": "Viral Breaking: 1 story, 4 scenes, 1080x1920, original CSS visuals, captions, music audio (tense synth bed)",
+  "keyword": "SOURCES",
+  "duration_seconds": 23.0,
+  "selection": {
+    "window_hours": 48,
+    "reused": false,
+    "score": 27.2
+  },
+  "qa": {
+    "attempts": 1,
+    "scale": 1.0,
+    "overflow": 0,
+    "overflow_fixed": true,
+    "visual_qa": "strict-pass"
+  },
+  "interpretation": false,
+  "audio": {
+    "mode": "music",
+    "bed": "tense",
+    "reason": "funny/creepy visual story",
+    "visual": 6,
+    "complexity": 1,
+    "audio_credit": "Original synth audio bed (no copyrighted or trending audio)",
+    "sfx": [
+      {
+        "scene": 0,
+        "at_seconds": 0.15,
+        "asset_id": "synth-suspense-riser",
+        "file": "assets/audio/suspense/riser.wav",
+        "category": "suspense",
+        "emotion": "suspense",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 1,
+        "at_seconds": 6.15,
+        "asset_id": "synth-funny-reactions-slide-whistle",
+        "file": "assets/audio/funny-reactions/slide-whistle.wav",
+        "category": "funny-reactions",
+        "emotion": "funny",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 2,
+        "at_seconds": 12.15,
+        "asset_id": "synth-suspense-void",
+        "file": "assets/audio/suspense/void.wav",
+        "category": "suspense",
+        "emotion": "suspense",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 3,
+        "at_seconds": 18.15,
+        "asset_id": "synth-technology-blip",
+        "file": "assets/audio/technology/blip.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      }
+    ],
+    "sfx_attributions": []
+  },
+  "stories": [
+    {
+      "n": 1,
+      "category": "BREAKING",
+      "subject": "What was the first animal on Earth? The 800-million-year-old mystery dividing scientists",
+      "publisher": "Interesting Engineering",
+      "publication_date": "2026-12-19",
+      "sources": [
+        "https://interestingengineering.com/science/the-first-living-animal-on-earth"
+      ]
+    }
+  ]
+}
