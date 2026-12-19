@@ -33,6 +33,10 @@ jobs:
         with:
           path: ~/.ollama/models
           key: ollama-model-fallbacks-v3
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/kokoro, key: kokoro-v1.0 }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/piper, key: piper-en_US-lessac-medium }
       - name: Install system packages
         run: |
           sudo apt-get update
@@ -64,7 +68,7 @@ jobs:
           REVIEW_API_KEY: ollama-local
           REVIEW_MODEL: qwen2.5vl:3b
           REVIEW_MODELS: qwen2.5vl:3b,qwen3-vl:2b
-          KOKORO_VOICE: af_heart
+          KOKORO_VOICE: am_michael
           MAX_STORIES: "1"
           MAX_RENDER_ATTEMPTS: "3"
         run: python scripts/generate_evening_reel.py --force
