@@ -32,6 +32,10 @@ WHITE, MUTED = "#1B2340", "#6B7280"
 PASTELS = ["#FFF3B8", "#DEE9FF", "#FFE3DE", "#EADFFF",
            "#E3F2D8", "#FFF3B8", "#FFF3B8", "#DEE9FF"]
 MARGIN = 90
+# Instagram Reels safe zones (1080x1920): IG UI covers top ~12%
+# (status/Reels header), bottom ~25% (caption/profile/CTA) and the
+# right action rail (~140px). Nothing important may enter them.
+SAFE_TOP, SAFE_BOTTOM, SAFE_RIGHT = 240, 1440, 940
 STORIES = 8
 KEYWORD = "SOURCES"
 
@@ -158,7 +162,7 @@ def _css(scale):
 body{{width:1080px;height:1920px;background:#FAF7F0;color:#1B2340;
 font-family:Kalam;overflow:hidden;position:relative}}
 .purple{{color:#6C3FD4}}.coral{{color:#D84A35}}
-header{{position:absolute;top:36px;left:54px;right:54px;display:flex;
+header{{position:absolute;top:252px;left:54px;right:150px;display:flex;
 justify-content:space-between;align-items:flex-start}}
 .brand{{display:flex;align-items:center;gap:16px}}
 .brand img{{width:72px;height:72px;border-radius:50%;object-fit:cover;
@@ -166,21 +170,35 @@ border:3px solid #1B2340}}
 .brand .name{{font-weight:700;font-size:{px(44)}px;line-height:1.05}}
 .pill{{border:3px solid #1B2340;border-radius:999px;padding:10px 28px;
 font-size:{px(28)}px;letter-spacing:1px;background:#FAF7F0;white-space:nowrap}}
-footer{{position:absolute;left:54px;right:54px;bottom:54px;
+footer{{position:absolute;left:54px;right:150px;bottom:500px;
 border-top:2px solid #C9C4B8;padding-top:22px;display:flex;
 justify-content:space-between;font-size:{px(25)}px;color:#4B5563}}
-.fit{{overflow:hidden}}
-h1{{font-family:Caveat;font-weight:700;line-height:1.02;text-align:center}}
+.fit{{overflow:hidden;padding-bottom:.22em}}
+h1{{font-family:Caveat;font-weight:700;line-height:1.3;text-align:center;padding:.06em 0 .22em}}
 .card{{border:4px solid #1B2340;border-radius:36px;
 box-shadow:6px 8px 0 rgba(27,35,64,.10)}}
 """
+
+
+_SAFE_SCRIPT = """
+<script>
+(function(){
+  var bad=0;
+  document.querySelectorAll('header,footer,h1,.card,.pill,.safe')
+  .forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<240||r.bottom>1440||r.right>940||r.left<24)bad++;
+  });
+  document.body.dataset.safeViolations=bad;
+})();
+</script>"""
 
 
 def _page(body, scale=1.0):
     from .render_carousel import _FIT_SCRIPT
     return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
             + _css(scale) + "</style></head><body>" + body
-            + _FIT_SCRIPT + "</body></html>")
+            + _FIT_SCRIPT + _SAFE_SCRIPT + "</body></html>")
 
 
 def _header(label):
@@ -212,18 +230,18 @@ def _scene_htmls(stories, cards, date_str, scale=1.0):
     scenes = []
     cover = _page(
         _header(f"EVENING BRIEF - {full}")
-        + f"""<div style="position:absolute;top:250px;left:50%;
-transform:translateX(-50%);width:560px;height:560px;border:6px solid
+        + f"""<div style="position:absolute;top:368px;left:44%;
+transform:translateX(-50%);width:420px;height:420px;border:6px solid
 #1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
 style="width:100%;height:100%;object-fit:cover"></div>
-<div style="position:absolute;top:880px;left:54px;right:54px;
+<div class="safe" style="position:absolute;top:812px;left:54px;right:150px;
 text-align:center">
-<h1 class="fit" data-min="60" style="font-size:{px(164)}px;max-height:300px">
+<h1 class="fit" data-min="60" style="font-size:{px(132)}px;max-height:380px">
 <span class="purple">Today's</span><br><span class="coral">AI Brief</span></h1>
 <div style="display:inline-block;border:3px solid #1B2340;
-border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:36px">
+border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:18px">
 8 stories · 60 seconds</div>
-<div style="font-size:{px(30)}px;letter-spacing:3px;margin-top:64px">
+<div style="font-size:{px(30)}px;letter-spacing:3px;margin-top:34px">
 — PRESS PLAY —</div></div>""" + _footer(), scale)
     scenes.append(("scene_01_cover.png", cover))
     for i, (story, card) in enumerate(zip(stories, cards)):
@@ -231,44 +249,44 @@ border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:36px">
                             else (card["category"], "in focus"))
         why = truncate_words(re.sub(r"<[^>]+>", " ", card["why"]), 190)
         body = _header(f"{card['category']} - {short}") + f"""
-<div style="position:absolute;top:190px;left:70px;right:70px">
+<div class="safe" style="position:absolute;top:360px;left:60px;right:150px">
 <h1 class="fit" data-truncate="1" data-min="52"
-style="font-size:{px(118)}px;max-height:330px">{_headline(story.get('title',''), scale)}</h1>
+style="font-size:{px(102)}px;max-height:300px">{_headline(story.get('title',''), scale)}</h1>
 <div class="card" style="background:{PASTELS[i % len(PASTELS)]};
-margin-top:44px;padding:34px 40px 28px;text-align:center">
+margin-top:28px;padding:26px 36px 22px;text-align:center">
 <div class="fit" data-truncate="1" data-min="54"
-style="font-family:Caveat;font-weight:700;font-size:{px(196)}px;
-line-height:1.02;color:#44403C;max-height:240px">{_esc(stat)}</div>
+style="font-family:Caveat;font-weight:700;font-size:{px(148)}px;
+line-height:1.3;color:#44403C;max-height:200px">{_esc(stat)}</div>
 <div class="fit" data-truncate="1" data-min="22"
 style="font-size:{px(30)}px;max-height:84px">{_esc(stat_label)}</div></div>
 <div style="text-align:center;font-size:{px(27)}px;color:#6B7280;
-margin-top:22px">source · {_esc(story.get('source','Source'))}</div>
-<div class="card" style="background:#E9E7F5;margin-top:26px;
-padding:28px 36px">
+margin-top:16px">source · {_esc(story.get('source','Source'))}</div>
+<div class="card" style="background:#E9E7F5;margin-top:18px;
+padding:22px 32px">
 <div style="font-weight:700;font-size:{px(27)}px;letter-spacing:1px">
 WHY IT MATTERS</div>
 <div class="fit" data-truncate="1" data-min="24"
 style="font-size:{px(32)}px;line-height:1.35;margin-top:10px;
-max-height:180px">{_esc(why)}</div></div></div>""" + _footer(f"{i+1}/8")
+max-height:140px">{_esc(why)}</div></div></div>""" + _footer(f"{i+1}/8")
         scenes.append((f"scene_{i+2:02d}_story.png", _page(body, scale)))
     cta = _page(
         _header("THAT'S A WRAP")
-        + f"""<div style="position:absolute;top:560px;left:50%;
-transform:translateX(-50%);width:380px;height:380px;border:6px solid
+        + f"""<div style="position:absolute;top:380px;left:44%;
+transform:translateX(-50%);width:330px;height:330px;border:6px solid
 #1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
 style="width:100%;height:100%;object-fit:cover"></div>
-<div style="position:absolute;top:1030px;left:54px;right:54px;
+<div class="safe" style="position:absolute;top:742px;left:54px;right:150px;
 text-align:center">
-<h1 class="fit" data-min="60" style="font-size:{px(156)}px;max-height:300px">
+<h1 class="fit" data-min="60" style="font-size:{px(128)}px;max-height:370px">
 <span class="purple">Follow for</span><br>
 <span class="coral">daily drops</span></h1>
 <div style="display:inline-block;background:#6C3FD4;color:#fff;
-border-radius:999px;padding:18px 54px;font-size:{px(40)}px;margin-top:44px">
+border-radius:999px;padding:18px 54px;font-size:{px(40)}px;margin-top:24px">
 @dataainews</div>
 <div class="fit" data-truncate="1" data-min="24"
-style="font-size:{px(34)}px;margin-top:40px;max-height:100px">
+style="font-size:{px(34)}px;margin-top:28px;max-height:100px">
 Comment SOURCES for the original links</div>
-<div style="font-size:{px(30)}px;color:#4B5563;margin-top:26px">
+<div style="font-size:{px(30)}px;color:#4B5563;margin-top:16px">
 Your daily Data, AI &amp; Cloud brief</div></div>""" + _footer(), scale)
     scenes.append(("scene_10_cta.png", cta))
     return scenes
@@ -301,7 +319,11 @@ def _overflow_count(html_text, chromium):
                  "--window-size=1080,1920", "--dump-dom", page.as_uri()],
                 check=True, capture_output=True, text=True, timeout=90)
         m = re.search(r'data-overflow="(\d+)"', out.stdout)
-        return int(m.group(1)) if m else None
+        v = re.search(r'data-safe-violations="(\d+)"', out.stdout)
+        if m is None and v is None:
+            return None
+        return (int(m.group(1)) if m else 0) + \
+            (int(v.group(1)) if v else 0)
     except Exception as exc:
         print(f"reel overflow check skipped ({exc})")
         return None

@@ -91,3 +91,21 @@ class TestDec9ExactFormat(unittest.TestCase):
         self.assertEqual(qa["attempts"], 2)
         self.assertTrue(qa["overflow_fixed"])
         self.assertLess(qa["scale"], 1.0)
+
+class TestSafeZones(unittest.TestCase):
+    def test_safe_zone_geometry(self):
+        from src.evening_reel import (SAFE_BOTTOM, SAFE_RIGHT, SAFE_TOP,
+                                      _scene_htmls)
+        self.assertEqual((SAFE_TOP, SAFE_BOTTOM, SAFE_RIGHT),
+                         (240, 1440, 940))
+        stories = [story(i) for i in range(8)]
+        cards = [story_card(s) for s in stories]
+        for _, html_text in _scene_htmls(stories, cards, "2026-12-19"):
+            self.assertIn("top:252px", html_text)      # header below IG UI
+            self.assertIn("bottom:500px", html_text)   # footer above caption
+            self.assertIn("right:150px", html_text)    # clear of action rail
+            self.assertIn("line-height:1.3", html_text)  # descenders
+            self.assertIn("safeViolations", html_text)  # QA loop check
+            self.assertNotIn("top:36px", html_text)
+            self.assertNotIn("bottom:54px", html_text)
+            self.assertNotIn("line-height:1.02", html_text)
