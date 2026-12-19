@@ -34,4 +34,4 @@ jobs:
         run: python scripts/sources_dm_poller.py
       - name: Commit SOURCES DM state
         if: always()
-        run: bash scripts/commit_and_push.sh "chore: record SOURCES DM state [skip ci]" state/sources_dm_state.json
+        run: 'bash scripts/commit_and_push.sh "chore: record SOURCES DM state [skip ci]" state/sources_dm_state.json'
