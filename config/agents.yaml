@@ -1,0 +1,17 @@
+# @dataainews agent organisation: departments, managers, scaling caps.
+# Replicas scale up with backlog/overhead and back down when idle.
+# Caps are hard limits — scaling is never infinite.
+global_cap: 16
+departments:
+  news_scout:    {manager: "Scout Manager",      min_workers: 1, max_workers: 4, tasks_per_worker: 4}
+  editorial_qa:  {manager: "Editorial Manager",  min_workers: 1, max_workers: 4, tasks_per_worker: 4}
+  visual:        {manager: "Visual Manager",     min_workers: 1, max_workers: 3, tasks_per_worker: 2}
+  audio_voice:   {manager: "Audio Manager",      min_workers: 1, max_workers: 3, tasks_per_worker: 3}
+  publishing:    {manager: "Publishing Manager", min_workers: 1, max_workers: 2, tasks_per_worker: 2}
+  dm_engagement: {manager: "Engagement Manager", min_workers: 1, max_workers: 3, tasks_per_worker: 10}
+  monitoring:    {manager: "Monitoring Manager", min_workers: 1, max_workers: 2, tasks_per_worker: 8}
+huggingface:
+  token_env: HF_TOKEN          # GitHub secret; never logged or committed
+  cache_dir: .cache/hf-router
+  allowed_licences: [apache-2.0, mit, bsd-3-clause, cc0-1.0, cc-by-4.0]
+  fallback: local-qwen         # pipelines never fail when HF is unavailable
