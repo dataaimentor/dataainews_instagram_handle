@@ -3,7 +3,7 @@
   "slot": "evening-18:00-IST",
   "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
   "keyword": "SOURCES",
-  "duration_seconds": 40.5,
+  "duration_seconds": 42.2,
   "selection": {
     "window_hours": 96.0,
     "reused": [],
@@ -12,8 +12,10 @@
   "qa": {
     "attempts": 1,
     "scale": 1.0,
+    "density": 0,
     "overflow": 0,
-    "overflow_fixed": true
+    "overflow_fixed": true,
+    "visual_qa": "strict-pass"
   },
   "audio": {
     "bed": "soft-synth-pad-ducked",
@@ -21,10 +23,10 @@
       {
         "scene": 0,
         "at_seconds": 0.15,
-        "asset_id": "synth-technology-scan",
-        "file": "assets/audio/technology/scan.wav",
-        "category": "technology",
-        "emotion": "technology",
+        "asset_id": "synth-suspense-drone",
+        "file": "assets/audio/suspense/drone.wav",
+        "category": "suspense",
+        "emotion": "suspense",
         "intensity": 1,
         "volume": 0.13,
         "licence": "CC0",
@@ -35,8 +37,8 @@
       {
         "scene": 1,
         "at_seconds": 6.15,
-        "asset_id": "synth-breaking-news-flash",
-        "file": "assets/audio/breaking-news/flash.wav",
+        "asset_id": "synth-breaking-news-alert",
+        "file": "assets/audio/breaking-news/alert.wav",
         "category": "breaking-news",
         "emotion": "serious",
         "intensity": 3,
@@ -49,8 +51,8 @@
       {
         "scene": 2,
         "at_seconds": 12.15,
-        "asset_id": "synth-technology-blip",
-        "file": "assets/audio/technology/blip.wav",
+        "asset_id": "synth-technology-data",
+        "file": "assets/audio/technology/data.wav",
         "category": "technology",
         "emotion": "technology",
         "intensity": 1,
@@ -63,50 +65,8 @@
       {
         "scene": 3,
         "at_seconds": 18.15,
-        "asset_id": "synth-technology-boot",
-        "file": "assets/audio/technology/boot.wav",
-        "category": "technology",
-        "emotion": "technology",
-        "intensity": 1,
-        "volume": 0.13,
-        "licence": "CC0",
-        "attribution_required": false,
-        "creator": "Data AI News (synth)",
-        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
-      },
-      {
-        "scene": 4,
-        "at_seconds": 24.15,
-        "asset_id": "synth-technology-beep",
-        "file": "assets/audio/technology/beep.wav",
-        "category": "technology",
-        "emotion": "technology",
-        "intensity": 1,
-        "volume": 0.13,
-        "licence": "CC0",
-        "attribution_required": false,
-        "creator": "Data AI News (synth)",
-        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
-      },
-      {
-        "scene": 5,
-        "at_seconds": 30.15,
-        "asset_id": "synth-technology-ping",
-        "file": "assets/audio/technology/ping.wav",
-        "category": "technology",
-        "emotion": "technology",
-        "intensity": 1,
-        "volume": 0.13,
-        "licence": "CC0",
-        "attribution_required": false,
-        "creator": "Data AI News (synth)",
-        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
-      },
-      {
-        "scene": 6,
-        "at_seconds": 36.15,
-        "asset_id": "synth-breaking-news-chime",
-        "file": "assets/audio/breaking-news/chime.wav",
+        "asset_id": "synth-breaking-news-ticker",
+        "file": "assets/audio/breaking-news/ticker.wav",
         "category": "breaking-news",
         "emotion": "serious",
         "intensity": 3,
@@ -117,11 +77,53 @@
         "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
       },
       {
+        "scene": 4,
+        "at_seconds": 24.15,
+        "asset_id": "synth-breaking-news-siren-soft",
+        "file": "assets/audio/breaking-news/siren-soft.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 5,
+        "at_seconds": 30.15,
+        "asset_id": "synth-funny-reactions-boing",
+        "file": "assets/audio/funny-reactions/boing.wav",
+        "category": "funny-reactions",
+        "emotion": "funny",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 6,
+        "at_seconds": 36.15,
+        "asset_id": "synth-technology-robot",
+        "file": "assets/audio/technology/robot.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
         "scene": 7,
         "at_seconds": 42.15,
-        "asset_id": "synth-technology-circuit",
-        "file": "assets/audio/technology/circuit.wav",
-        "category": "technology",
+        "asset_id": "synth-anime-hype-sparkle",
+        "file": "assets/audio/anime-hype/sparkle.wav",
+        "category": "anime-hype",
         "emotion": "technology",
         "intensity": 1,
         "volume": 0.13,
@@ -133,12 +135,12 @@
       {
         "scene": 8,
         "at_seconds": 48.15,
-        "asset_id": "synth-breaking-news-news-hit",
-        "file": "assets/audio/breaking-news/news-hit.wav",
-        "category": "breaking-news",
-        "emotion": "serious",
-        "intensity": 3,
-        "volume": 0.19,
+        "asset_id": "synth-funny-reactions-bonk",
+        "file": "assets/audio/funny-reactions/bonk.wav",
+        "category": "funny-reactions",
+        "emotion": "funny",
+        "intensity": 1,
+        "volume": 0.13,
         "licence": "CC0",
         "attribution_required": false,
         "creator": "Data AI News (synth)",
@@ -151,81 +153,81 @@
     {
       "n": 1,
       "category": "POLICY",
-      "subject": "Lovable now lets you vibe-code native iOS and Android apps",
+      "subject": "Nvidia’s board told to testify publicly about chip smuggling next year",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
+        "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
       ]
     },
     {
       "n": 2,
-      "category": "MODEL",
-      "subject": "Meta’s Muse wants to be the voice of your app",
+      "category": "AGENT",
+      "subject": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/"
+        "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
       ]
     },
     {
       "n": 3,
-      "category": "MODEL",
-      "subject": "Claude will now let you trigger tasks and write emails by voice",
+      "category": "POLICY",
+      "subject": "Frontier labs aren’t opening up AI chatbots for user safety testing",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
+        "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/"
       ]
     },
     {
       "n": 4,
-      "category": "CLOUD",
-      "subject": "Modernizing enterprise infrastructure for AI",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-16",
+      "category": "SECURITY",
+      "subject": "Dynamic Weird Machine Programming",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/"
+        "https://openai.com/index/dynamic-weird-machine-programming"
       ]
     },
     {
       "n": 5,
-      "category": "AGENT",
-      "subject": "How Deutsche Telekom turns conversation into connection",
+      "category": "MODEL",
+      "subject": "The judgement bubble",
       "publisher": "OpenAI News",
-      "publication_date": "2026-12-16",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
+        "https://openai.com/index/the-judgement-bubble"
       ]
     },
     {
       "n": 6,
-      "category": "SECURITY",
-      "subject": "How Brex is testing Daybreak to speed up security reviews",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-16",
+      "category": "AGENT",
+      "subject": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
+        "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/"
       ]
     },
     {
       "n": 7,
-      "category": "AI NEWS",
-      "subject": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-      "publisher": "Hugging Face Blog",
-      "publication_date": "2026-12-16",
+      "category": "POLICY",
+      "subject": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://huggingface.co/blog/tokenizers-v1-release"
+        "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
       ]
     },
     {
       "n": 8,
-      "category": "POLICY",
-      "subject": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
-      "publisher": "AWS Machine Learning Blog",
+      "category": "AI NEWS",
+      "subject": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "publisher": "Hugging Face Blog",
       "publication_date": "2026-12-15",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
+        "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
       ]
     }
   ]

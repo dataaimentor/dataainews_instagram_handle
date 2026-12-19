@@ -96,7 +96,15 @@
     "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
     "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
     "https://huggingface.co/blog/tokenizers-v1-release",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
+    "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+    "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+    "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+    "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+    "https://openai.com/index/dynamic-weird-machine-programming",
+    "https://openai.com/index/the-judgement-bubble",
+    "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/",
+    "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+    "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
   ],
   "packages": [
     {
@@ -270,6 +278,20 @@
         "https://huggingface.co/blog/tokenizers-v1-release",
         "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "reel",
+      "links": [
+        "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+        "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+        "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+        "https://openai.com/index/dynamic-weird-machine-programming",
+        "https://openai.com/index/the-judgement-bubble",
+        "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/",
+        "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+        "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+      ]
     }
   ],
   "used_titles": [
@@ -321,6 +343,14 @@
     "How Deutsche Telekom turns conversation into connection",
     "How Brex is testing Daybreak to speed up security reviews",
     "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-    "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring"
+    "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+    "Nvidia’s board told to testify publicly about chip smuggling next year",
+    "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+    "Frontier labs aren’t opening up AI chatbots for user safety testing",
+    "Dynamic Weird Machine Programming",
+    "The judgement bubble",
+    "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
+    "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
+    "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation"
   ]
 }

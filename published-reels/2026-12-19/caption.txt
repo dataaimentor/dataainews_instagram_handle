@@ -3,14 +3,14 @@
 🌆 Evening Brief | 19 December 2026
 8 Data + AI stories in 60 seconds:
 
-⚖️ Lovable now lets you vibe-code native iOS and Android apps
-🧠 Meta’s Muse wants to be the voice of your app
-🧠 Claude will now let you trigger tasks and write emails by voice
-☁️ Modernizing enterprise infrastructure for AI — For 15
-🕹️ How Deutsche Telekom turns conversation into connection
-🔐 How Brex is testing Daybreak to speed up security reviews
-🚀 tokenizers v1.0.0: Faster. Correct. Everywhere.
-⚖️ Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring
+⚖️ Nvidia’s board told to testify publicly about chip smuggling next year
+🕹️ Pocket says it has sold 600K devices as it preps to launch an agent for work automation — $200M
+⚖️ Frontier labs aren’t opening up AI chatbots for user safety testing
+🔐 Dynamic Weird Machine Programming
+🧠 The judgement bubble
+🕹️ When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick
+⚖️ Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore
+🚀 Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation — 8GB
 
 Which story changes your STACK? Comment the number 👇
 Save this and share it with a teammate who missed the news.
