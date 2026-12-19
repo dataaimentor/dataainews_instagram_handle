@@ -145,3 +145,36 @@ def make_ass(script, duration, output_path):
                       f"Default,,0,0,0,,{safe}")
         cursor += span
     open(output_path, "w", encoding="utf-8").write(header + "\n".join(events) + "\n")
+
+
+SOURCES_CTA = "🔗 Comment SOURCES and I'll DM you the original source links"
+
+
+def build_evening_reel_caption(stories, cards, date_label):
+    """Evening Reel caption: SOURCES first line, NO source list/URLs.
+
+    Original links are delivered only by follow-gated DM
+    (src/sources_dm.py); the description must never carry them.
+    """
+    lines = [SOURCES_CTA, "",
+             f"🌆 Evening Brief | {date_label}",
+             "8 Data + AI stories in 60 seconds:", ""]
+    for story, card in zip(stories, cards):
+        stat = card["stats"][0][0] if card["stats"] else ""
+        title = clean_text(story.get("title", ""), 112)
+        suffix = (f" — {stat}" if stat and stat not in title
+                  and any(c.isdigit() for c in stat) else "")
+        lines.append(f"{card['emoji']} {title}{suffix}")
+    lines += ["",
+              "Which story changes your STACK? Comment the number 👇",
+              "Save this and share it with a teammate who missed the news.",
+              f"Follow {HANDLE} for the daily Data, AI & Cloud brief — "
+              "carousel 9 AM, evening reel 6 PM IST.",
+              "", " ".join(BASE_HASHTAGS + ["#EveningBrief"])]
+    caption = "\n".join(lines)
+    while len(caption) > MAX_CAPTION and " #" in lines[-1]:
+        lines[-1] = lines[-1].rsplit(" #", 1)[0]
+        caption = "\n".join(lines)
+    if len(caption) > MAX_CAPTION:
+        caption = caption[:MAX_CAPTION].rsplit("\n", 1)[0]
+    return caption
