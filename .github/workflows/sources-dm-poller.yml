@@ -34,13 +34,4 @@ jobs:
         run: python scripts/sources_dm_poller.py
       - name: Commit SOURCES DM state
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/sources_dm_state.json || true
-          if git diff --cached --quiet; then
-            echo "SOURCES DM state unchanged."
-          else
-            git commit -m "chore: record SOURCES DM state [skip ci]"
-            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
-          fi
+        run: bash scripts/commit_and_push.sh "chore: record SOURCES DM state [skip ci]" state/sources_dm_state.json
