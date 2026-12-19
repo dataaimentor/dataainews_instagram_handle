@@ -79,7 +79,13 @@ class TestDec9ExactFormat(unittest.TestCase):
             calls["n"] += 1
             return 2 if calls["n"] <= 10 else 0  # first attempt bad
         er._overflow_count = fake_count
-        er._shot = lambda h, p, c: open(p, "wb").write(b"x")
+        def fake_shot(h, p, c):
+            from PIL import Image, ImageDraw
+            img = Image.new("RGB", (1080, 1920), (250, 247, 240))
+            d = ImageDraw.Draw(img)
+            d.rectangle([54, 260, 900, 1350], fill=(108, 63, 212))
+            img.save(p)
+        er._shot = fake_shot
         try:
             import tempfile
             with tempfile.TemporaryDirectory() as tmp:
