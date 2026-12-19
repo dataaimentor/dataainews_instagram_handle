@@ -88,7 +88,7 @@ jobs:
           retention-days: 14
       - name: Commit evening reel bundle and history
         if: always()
-        run: bash scripts/commit_and_push.sh "chore: publish evening reel bundle [skip ci]" published-reels/ state/history.json state/audio_history.json
+        run: 'bash scripts/commit_and_push.sh "chore: publish evening reel bundle [skip ci]" published-reels/ state/history.json state/audio_history.json'
       - name: Upload run summary
         if: always()
         env:
@@ -105,4 +105,4 @@ jobs:
 
       - name: Commit publish state
         if: always()
-        run: bash scripts/commit_and_push.sh "Publish reel: record publish state" state/publish_state.json
+        run: 'bash scripts/commit_and_push.sh "Publish reel: record publish state" state/publish_state.json'
