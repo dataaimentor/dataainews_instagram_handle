@@ -60,6 +60,7 @@ jobs:
           LLM_BASE_URL: http://127.0.0.1:11434/v1
           LLM_API_KEY: ollama-local
           LLM_MODEL: qwen2.5:3b
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then
             python scripts/generate_carousel.py --force
