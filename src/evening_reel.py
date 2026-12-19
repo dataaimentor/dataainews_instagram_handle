@@ -1,10 +1,12 @@
 """Evening Brief Reel for @dataainews (18:00 IST slot).
 
-Template = Dec-9 live Reel ("DAILY BRIEF, 8 stories, 60 seconds":
-cover, 8 story scenes category-date/headline/huge verified stat/
-source/why-it-matters/n-of-8/footer, one voice sentence per story,
-"THAT'S A WRAP" CTA) + Dec-1 hook ("EVENING BRIEF 6PM / 8 DATA +
-AI STORIES"). 1080x1920 dark, burned captions, synthetic voice.
+Template = Dec-9 live Reel ONLY (DgvMnICN6Bc), matched frame by
+frame: off-white #FAF7F0, Caveat headlines (purple/coral), Kalam
+body, mascot logo, pastel outlined stat card, lavender why card,
+header brand + category-date pill, footer + n/8, cover logo circle
++ "Today's AI Brief" + "8 stories - 60 seconds" + PRESS PLAY,
+THAT'S A WRAP CTA. No burned captions (Dec-9 has none). Only
+changes: latest news, date, EVENING BRIEF wording, SOURCES CTA.
 
 Fresh every trigger via carousel_pipeline.select_fresh_stories
 (dedupe history + carousel/reel packages incl. same-day, widen
@@ -24,9 +26,11 @@ from .carousel_pipeline import (date_label, ist_today, short_date_label)
 from .story_cards import story_card
 
 W, H = 1080, 1920
-BG, PANEL = "#071426", "#10243B"
-CYAN, PURPLE, CORAL = "#39D5FF", "#9274FF", "#FF6B5E"
-WHITE, MUTED = "#F7FAFF", "#AFC2D8"
+BG, PANEL = "#FAF7F0", "#E9E7F5"
+CYAN, PURPLE, CORAL = "#6C3FD4", "#6C3FD4", "#D84A35"
+WHITE, MUTED = "#1B2340", "#6B7280"
+PASTELS = ["#FFF3B8", "#DEE9FF", "#FFE3DE", "#EADFFF",
+           "#E3F2D8", "#FFF3B8", "#FFF3B8", "#DEE9FF"]
 MARGIN = 90
 STORIES = 8
 KEYWORD = "SOURCES"
@@ -106,129 +110,243 @@ def _draw(d, text, box, size, color=WHITE, bold=False, align="left",
     return overflow
 
 
-def _base(label, progress=None):
-    im = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(im)
-    d.ellipse((720, -240, 1320, 360), fill="#142B4B")
-    d.ellipse((-360, 1500, 320, 2180), fill="#142B4B")
-    d.rounded_rectangle((54, 70, 1026, 1848), radius=48, fill=PANEL,
-                        outline="#234866", width=3)
-    _draw(d, "DATA AI NEWS", (MARGIN, 118, W - MARGIN, 175), 36,
-          color=CYAN, bold=True)
-    _draw(d, label.upper(), (MARGIN, 182, W - MARGIN, 232), 27,
-          color=PURPLE, bold=True)
-    if progress is not None:
-        d.rounded_rectangle((MARGIN, 1690, W - MARGIN, 1702), radius=6,
-                            fill="#29445E")
-        d.rounded_rectangle((MARGIN, 1690,
-                             MARGIN + int((W - 2 * MARGIN) * progress),
-                             1702), radius=6, fill=CYAN)
-    _draw(d, "Data · AI · Cloud · Industry · @dataainews",
-          (MARGIN, 1740, W - MARGIN, 1795), 27, color=MUTED, bold=True)
-    return im, d
+
+def _esc(t):
+    import html as _h
+    return _h.escape(str(t or ""), quote=False)
+
+
+def _font_face():
+    """Caveat/Kalam TTFs fetched at render (binaries can't ride the
+    connector), cached in assets/fonts like the logo."""
+    import urllib.request
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "assets" / "fonts"
+    files = {
+        "Caveat.ttf": "https://github.com/google/fonts/raw/main/ofl/"
+                      "caveat/Caveat%5Bwght%5D.ttf",
+        "Kalam-Regular.ttf": "https://github.com/google/fonts/raw/"
+                             "main/ofl/kalam/Kalam-Regular.ttf",
+        "Kalam-Bold.ttf": "https://github.com/google/fonts/raw/main/"
+                          "ofl/kalam/Kalam-Bold.ttf",
+    }
+    root.mkdir(parents=True, exist_ok=True)
+    for name, url in files.items():
+        dest = root / name
+        if not (dest.exists() and dest.stat().st_size > 10000):
+            try:
+                req = urllib.request.Request(
+                    url, headers={"User-Agent": "dataainews-reel/1.0"})
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    dest.write_bytes(resp.read())
+            except Exception as exc:
+                print(f"font fetch failed {name}: {exc}")
+    uri = root.as_uri()
+    return (f"@font-face{{font-family:Caveat;src:url('{uri}/Caveat.ttf');"
+            "font-weight:400 700}"
+            f"@font-face{{font-family:Kalam;src:url('{uri}/Kalam-Regular.ttf')}}"
+            f"@font-face{{font-family:Kalam;src:url('{uri}/Kalam-Bold.ttf');"
+            "font-weight:700}")
+
+
+def _css(scale):
+    def px(n):
+        return int(n * scale)
+    return f"""
+{_font_face()}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;height:1920px;background:#FAF7F0;color:#1B2340;
+font-family:Kalam;overflow:hidden;position:relative}}
+.purple{{color:#6C3FD4}}.coral{{color:#D84A35}}
+header{{position:absolute;top:36px;left:54px;right:54px;display:flex;
+justify-content:space-between;align-items:flex-start}}
+.brand{{display:flex;align-items:center;gap:16px}}
+.brand img{{width:72px;height:72px;border-radius:50%;object-fit:cover;
+border:3px solid #1B2340}}
+.brand .name{{font-weight:700;font-size:{px(44)}px;line-height:1.05}}
+.pill{{border:3px solid #1B2340;border-radius:999px;padding:10px 28px;
+font-size:{px(28)}px;letter-spacing:1px;background:#FAF7F0;white-space:nowrap}}
+footer{{position:absolute;left:54px;right:54px;bottom:54px;
+border-top:2px solid #C9C4B8;padding-top:22px;display:flex;
+justify-content:space-between;font-size:{px(25)}px;color:#4B5563}}
+.fit{{overflow:hidden}}
+h1{{font-family:Caveat;font-weight:700;line-height:1.02;text-align:center}}
+.card{{border:4px solid #1B2340;border-radius:36px;
+box-shadow:6px 8px 0 rgba(27,35,64,.10)}}
+"""
+
+
+def _page(body, scale=1.0):
+    from .render_carousel import _FIT_SCRIPT
+    return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
+            + _css(scale) + "</style></head><body>" + body
+            + _FIT_SCRIPT + "</body></html>")
+
+
+def _header(label):
+    from .render_carousel import _logo_uri
+    return (f"<header><div class='brand'><img src='{_logo_uri()}'>"
+            f"<div class='name'>Data AI<br><span class='purple'>News</span>"
+            f"</div></div><div class='pill'>{_esc(label)}</div></header>")
+
+
+def _footer(progress=None):
+    right = f"<div>{progress}</div>" if progress else "<div></div>"
+    return ("<footer><div>Data · AI · Cloud · Industry · @dataainews</div>"
+            + right + "</footer>")
+
+
+def _headline(title, scale):
+    words = clean_text(title).rstrip(".").split()[:9]
+    mid = max(1, (len(words) + 1) // 2)
+    return (f"<span class='purple'>{_esc(' '.join(words[:mid]))}</span><br>"
+            f"<span class='coral'>{_esc(' '.join(words[mid:]))}</span>")
+
+
+def _scene_htmls(stories, cards, date_str, scale=1.0):
+    from .render_carousel import _logo_uri, truncate_words
+    def px(n):
+        return int(n * scale)
+    short = short_date_label(date_str).upper()  # e.g. 19 DEC
+    full = date_label(date_str).upper()
+    scenes = []
+    cover = _page(
+        _header(f"EVENING BRIEF - {full}")
+        + f"""<div style="position:absolute;top:250px;left:50%;
+transform:translateX(-50%);width:560px;height:560px;border:6px solid
+#1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
+style="width:100%;height:100%;object-fit:cover"></div>
+<div style="position:absolute;top:880px;left:54px;right:54px;
+text-align:center">
+<h1 class="fit" data-min="60" style="font-size:{px(164)}px;max-height:300px">
+<span class="purple">Today's</span><br><span class="coral">AI Brief</span></h1>
+<div style="display:inline-block;border:3px solid #1B2340;
+border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:36px">
+8 stories · 60 seconds</div>
+<div style="font-size:{px(30)}px;letter-spacing:3px;margin-top:64px">
+— PRESS PLAY —</div></div>""" + _footer(), scale)
+    scenes.append(("scene_01_cover.png", cover))
+    for i, (story, card) in enumerate(zip(stories, cards)):
+        stat, stat_label = (card["stats"][0] if card["stats"]
+                            else (card["category"], "in focus"))
+        why = truncate_words(re.sub(r"<[^>]+>", " ", card["why"]), 190)
+        body = _header(f"{card['category']} - {short}") + f"""
+<div style="position:absolute;top:190px;left:70px;right:70px">
+<h1 class="fit" data-truncate="1" data-min="52"
+style="font-size:{px(118)}px;max-height:330px">{_headline(story.get('title',''), scale)}</h1>
+<div class="card" style="background:{PASTELS[i % len(PASTELS)]};
+margin-top:44px;padding:34px 40px 28px;text-align:center">
+<div class="fit" data-truncate="1" data-min="54"
+style="font-family:Caveat;font-weight:700;font-size:{px(196)}px;
+line-height:1.02;color:#44403C;max-height:240px">{_esc(stat)}</div>
+<div class="fit" data-truncate="1" data-min="22"
+style="font-size:{px(30)}px;max-height:84px">{_esc(stat_label)}</div></div>
+<div style="text-align:center;font-size:{px(27)}px;color:#6B7280;
+margin-top:22px">source · {_esc(story.get('source','Source'))}</div>
+<div class="card" style="background:#E9E7F5;margin-top:26px;
+padding:28px 36px">
+<div style="font-weight:700;font-size:{px(27)}px;letter-spacing:1px">
+WHY IT MATTERS</div>
+<div class="fit" data-truncate="1" data-min="24"
+style="font-size:{px(32)}px;line-height:1.35;margin-top:10px;
+max-height:180px">{_esc(why)}</div></div></div>""" + _footer(f"{i+1}/8")
+        scenes.append((f"scene_{i+2:02d}_story.png", _page(body, scale)))
+    cta = _page(
+        _header("THAT'S A WRAP")
+        + f"""<div style="position:absolute;top:560px;left:50%;
+transform:translateX(-50%);width:380px;height:380px;border:6px solid
+#1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
+style="width:100%;height:100%;object-fit:cover"></div>
+<div style="position:absolute;top:1030px;left:54px;right:54px;
+text-align:center">
+<h1 class="fit" data-min="60" style="font-size:{px(156)}px;max-height:300px">
+<span class="purple">Follow for</span><br>
+<span class="coral">daily drops</span></h1>
+<div style="display:inline-block;background:#6C3FD4;color:#fff;
+border-radius:999px;padding:18px 54px;font-size:{px(40)}px;margin-top:44px">
+@dataainews</div>
+<div class="fit" data-truncate="1" data-min="24"
+style="font-size:{px(34)}px;margin-top:40px;max-height:100px">
+Comment SOURCES for the original links</div>
+<div style="font-size:{px(30)}px;color:#4B5563;margin-top:26px">
+Your daily Data, AI &amp; Cloud brief</div></div>""" + _footer(), scale)
+    scenes.append(("scene_10_cta.png", cta))
+    return scenes
+
+
+def _shot(html_text, out_path, chromium):
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "scene.html"
+        page.write_text(html_text, encoding="utf-8")
+        subprocess.run(
+            [chromium, "--headless", "--no-sandbox", "--disable-gpu",
+             "--hide-scrollbars", "--force-device-scale-factor=1",
+             "--virtual-time-budget=8000", "--window-size=1080,1920",
+             f"--screenshot={out_path}", page.as_uri()],
+            check=True, capture_output=True, timeout=180)
+
+
+def _overflow_count(html_text, chromium):
+    import tempfile
+    from pathlib import Path
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "scene.html"
+            page.write_text(html_text, encoding="utf-8")
+            out = subprocess.run(
+                [chromium, "--headless", "--no-sandbox", "--disable-gpu",
+                 "--hide-scrollbars", "--virtual-time-budget=8000",
+                 "--window-size=1080,1920", "--dump-dom", page.as_uri()],
+                check=True, capture_output=True, text=True, timeout=90)
+        m = re.search(r'data-overflow="(\d+)"', out.stdout)
+        return int(m.group(1)) if m else None
+    except Exception as exc:
+        print(f"reel overflow check skipped ({exc})")
+        return None
 
 
 def render_scenes(stories, cards, date_str, outdir, scale=1.0):
+    from .render_carousel import find_chromium
     os.makedirs(outdir, exist_ok=True)
-    registry, paths = [], []
-    short = short_date_label(date_str).upper()
-
-    def S(size):
-        return max(24, int(size * scale))
-
-    im, d = _base(f"Evening Brief · {short}")
-    d.rounded_rectangle((MARGIN, 300, MARGIN + 470, 364), radius=20,
-                        fill=CYAN)
-    _draw(d, "EVENING BRIEF • 6 PM", (MARGIN + 26, 314, MARGIN + 450, 356),
-          27, color=BG, bold=True)
-    _draw(d, "8 DATA + AI", (MARGIN, 424, W - MARGIN, 574), S(118),
-          bold=True, registry=registry)
-    _draw(d, "STORIES", (MARGIN, 579, W - MARGIN, 729), S(118),
-          color=CYAN, bold=True, registry=registry)
-    _draw(d, f"{date_label(date_str)} · 60 seconds",
-          (MARGIN, 774, W - MARGIN, 849), S(44), color=MUTED,
-          registry=registry)
-    _draw(d, "— PRESS PLAY —", (MARGIN, 904, W - MARGIN, 989), S(48),
-          color=PURPLE, bold=True, registry=registry)
-    _draw(d, "Comment SOURCES for the original links",
-          (MARGIN, 1420, W - MARGIN, 1540), S(42), color=CORAL, bold=True,
-          registry=registry)
-    cover = os.path.join(outdir, "scene_01_cover.png")
-    im.save(cover, optimize=True)
-    paths.append(cover)
-
-    for i, (story, card) in enumerate(zip(stories, cards)):
-        im, d = _base(f"{card['category']} · {short}",
-                      progress=(i + 1) / STORIES)
-        headline = re.sub(r"<[^>]+>", " ", card["headline"])
-        _draw(d, headline, (MARGIN, 290, W - MARGIN, 560), S(72),
-              bold=True, registry=registry)
-        stat, stat_label = (card["stats"][0] if card["stats"]
-                            else (card["category"], "in focus"))
-        d.rounded_rectangle((MARGIN, 600, W - MARGIN, 900), radius=36,
-                            fill="#173C5B", outline=CYAN, width=4)
-        _draw(d, str(stat), (MARGIN + 40, 635, W - MARGIN - 40, 800),
-              S(110), color=CYAN, bold=True, align="center",
-              registry=registry)
-        _draw(d, str(stat_label),
-              (MARGIN + 40, 805, W - MARGIN - 40, 880), S(34),
-              color=MUTED, align="center", registry=registry)
-        _draw(d, card["subtitle"], (MARGIN, 950, W - MARGIN, 1180),
-              S(40), registry=registry)
-        why = re.sub(r"<[^>]+>", " ", card["why"])
-        d.rounded_rectangle((MARGIN, 1210, W - MARGIN, 1460), radius=30,
-                            fill="#1B2A4A", outline=PURPLE, width=3)
-        _draw(d, "WHY IT MATTERS",
-              (MARGIN + 36, 1240, W - MARGIN - 36, 1295), S(30),
-              color=PURPLE, bold=True, registry=registry)
-        _draw(d, why, (MARGIN + 36, 1305, W - MARGIN - 36, 1440),
-              S(36), registry=registry)
-        _draw(d, f"source · {story.get('source', 'Source')}",
-              (MARGIN, 1500, W - MARGIN, 1560), S(32), color=MUTED,
-              registry=registry)
-        _draw(d, f"{i + 1}/{STORIES}", (MARGIN, 1580, W - MARGIN, 1650),
-              S(38), color=CYAN, bold=True, registry=registry)
-        path = os.path.join(outdir, f"scene_{i + 2:02d}_story.png")
-        im.save(path, optimize=True)
+    chromium = find_chromium()
+    paths = []
+    for name, html_text in _scene_htmls(stories, cards, date_str, scale):
+        path = os.path.join(outdir, name)
+        _shot(html_text, path, chromium)
         paths.append(path)
-
-    im, d = _base(f"Your Turn · {short}", progress=1.0)
-    _draw(d, "THAT'S A WRAP", (MARGIN, 380, W - MARGIN, 540), S(96),
-          bold=True, registry=registry)
-    _draw(d, "Comment SOURCES and I'll DM you the original source links",
-          (MARGIN, 590, W - MARGIN, 820), S(52), color=CORAL, bold=True,
-          registry=registry)
-    _draw(d, "Follow @dataainews for the daily Data, AI & Cloud brief",
-          (MARGIN, 880, W - MARGIN, 1080), S(48), color=CYAN, bold=True,
-          registry=registry)
-    _draw(d, "Save this · Share it with a teammate",
-          (MARGIN, 1140, W - MARGIN, 1250), S(40), color=MUTED,
-          registry=registry)
-    path = os.path.join(outdir, "scene_10_cta.png")
-    im.save(path, optimize=True)
-    paths.append(path)
-    return paths, registry
+    return paths, []
 
 
 def render_scenes_qa(stories, cards, date_str, outdir):
-    """Fix-loop: shrink and re-render until no box overflows."""
-    scale = 1.0
-    for attempt in range(4):
-        paths, registry = render_scenes(stories, cards, date_str,
-                                        outdir, scale=scale)
-        overflow = [r for r in registry if r["overflow"]]
-        if not overflow:
-            return paths, {"attempts": attempt + 1, "scale": scale,
-                           "overflow_fixed": attempt > 0}
-        print(f"reel QA: {len(overflow)} overflowing boxes at scale "
-              f"{scale:.2f}; re-rendering smaller (fix, not fail)")
-        scale *= 0.88
-    return paths, {"attempts": 4, "scale": scale, "overflow_fixed": False}
+    """Loop-back fix: DOM overflow/out-of-box check per frame; shrink
+    type and re-render until clean. Never fail/publish bad text."""
+    from .render_carousel import find_chromium
+    os.makedirs(outdir, exist_ok=True)
+    chromium = find_chromium()
+    scenes, total = None, None
+    for attempt, scale in enumerate((1.0, 0.93, 0.86, 0.79, 0.72), 1):
+        scenes = _scene_htmls(stories, cards, date_str, scale)
+        counts = [_overflow_count(h, chromium) for _, h in scenes]
+        known = [c for c in counts if c is not None]
+        total = sum(known) if known else None
+        print(f"reel QA attempt {attempt} scale={scale}: "
+              f"overflow={total} checked={len(known)}/10")
+        if total == 0 or not known:
+            break
+    paths = []
+    for name, html_text in scenes:
+        path = os.path.join(outdir, name)
+        _shot(html_text, path, chromium)
+        paths.append(path)
+    return paths, {"attempts": attempt, "scale": scale,
+                   "overflow": total, "overflow_fixed": total == 0}
 
 
 def build_script(stories, cards, date_str):
-    lines = [f"Evening brief for {date_label(date_str)}. "
-             "Eight data and AI stories in sixty seconds."]
+    lines = [f"Here's your evening data and AI news for today, "
+             f"{date_label(date_str)}."]
     for story, card in zip(stories, cards):
         subtitle = clean_text(card["subtitle"], 115)
         subtitle = re.split(r"(?<=[.!?])\s+", subtitle)[0]
@@ -252,9 +370,10 @@ def _probe_duration(path):
 def render_video(scene_paths, script, voice_path, out_path, ass_path):
     if not voice_path or not os.path.exists(voice_path):
         raise RuntimeError("Narration is required; refusing a silent reel")
-    duration = max(45.0, min(75.0, _probe_duration(voice_path) + 2.0))
-    from .caption_generator import make_ass
-    make_ass(script, duration, ass_path)
+    duration = _probe_duration(voice_path) + 2.0
+    # Dec-9 reel has no burned captions; keep ass_path for compat only.
+    with open(ass_path, "w", encoding="utf-8") as fh:
+        fh.write("")
     per_scene = duration / len(scene_paths)
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for path in scene_paths:
@@ -268,11 +387,9 @@ def render_video(scene_paths, script, voice_path, out_path, ass_path):
             f"[{i}:v]scale=1080:1920,fps=30,trim=duration={per_scene:.3f},"
             f"setsar=1,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
-    ass = ass_path.replace(":", "\\:")
     filters.append(
         "".join(labels) + f"concat=n={len(scene_paths)}:v=1:a=0,"
-        f"subtitles={ass}:force_style='FontName=DejaVu Sans,FontSize=30,"
-        "Outline=2,Shadow=1',format=yuv420p[vout]")
+        "format=yuv420p[vout]")
     cmd += ["-filter_complex", ";".join(filters), "-map", "[vout]",
             "-map", f"{len(scene_paths)}:a:0", "-t", f"{duration:.3f}",
             "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
