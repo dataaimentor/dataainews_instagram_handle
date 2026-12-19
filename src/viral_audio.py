@@ -184,8 +184,8 @@ def mix_under_voice(voice_path, bed_path, out_path):
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", voice_path,
            "-stream_loop", "-1", "-i", bed_path,
            "-filter_complex",
-           "[1:a]volume=0.16[bed];[0:a][bed]amix=inputs=2:"
-           "duration=first:dropout_transition=0[a]",
+           "[1:a]volume=0.10,afade=t=in:d=0.5[bed];[0:a][bed]amix=inputs=2:"
+           "duration=first:dropout_transition=0,alimiter=limit=0.95[a]",
            "-map", "[a]", "-c:a", "pcm_s16le", out_path]
     subprocess.run(cmd, check=True)
     return out_path

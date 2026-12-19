@@ -5,4 +5,5 @@ Pillow==11.0.0
 python-dotenv==1.0.1
 numpy==2.1.3
 soundfile==0.12.1
-kokoro==0.9.4
+kokoro-onnx>=0.4.9,<0.7  # Kokoro-82M TTS (guides engine), Apache-2.0, no torch
+piper-tts>=1.2,<2  # Piper fallback voice (MIT)
