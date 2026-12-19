@@ -64,4 +64,4 @@ jobs:
             --date "$(TZ=Asia/Kolkata date +%F)" --no-dry-run
       - name: Commit publish state
         if: always()
-        run: bash scripts/commit_and_push.sh "Publish viral reel: record publish state" state/publish_state.json
+        run: 'bash scripts/commit_and_push.sh "Publish viral reel: record publish state" state/publish_state.json'
