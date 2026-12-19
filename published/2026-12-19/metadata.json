@@ -6,87 +6,87 @@
   "palette": "Brand purple + coral on off-white, pastel outlined cards",
   "window_ist": "2026-12-17 to 2026-12-19 (inclusive)",
   "cta_line": "Which story changes your STACK?",
-  "cover_title": "Suits, models, GATES.",
-  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — How a small wealth, a16z star Martin Casado & more.",
+  "cover_title": "Suits, gates, MODELS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Lutnick says he will, OpenAI adds live video & more.",
   "stories": [
     {
       "slide": 2,
       "category": "POLICY",
-      "subject": "How a small wealth firm puts ChatGPT, Codex, and dots to work — Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-18",
+      "subject": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China — Lutnick wants to require chipmakers to add software to export-controlled chips that would make the chips unusable if they wound up in banned locations.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://openai.com/business/customer-stories/abundance-wealth-counselors"
+        "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
       ]
     },
     {
       "slide": 3,
-      "category": "SECURITY",
-      "subject": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse — Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
+      "category": "MODEL",
+      "subject": "OpenAI adds live video chat to ChatGPT — This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-18",
       "sources": [
-        "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/"
+        "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
       ]
     },
     {
       "slide": 4,
-      "category": "POLICY",
-      "subject": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension — The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
-      "publisher": "TechCrunch AI",
+      "category": "CLOUD",
+      "subject": "Market beyond your means — Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+      "publisher": "OpenAI News",
       "publication_date": "2026-12-18",
       "sources": [
-        "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+        "https://openai.com/index/market-beyond-your-means"
       ]
     },
     {
       "slide": 5,
-      "category": "MODEL",
-      "subject": "Introducing GLM 5.4 on Amazon Bedrock — GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI-assisted coding.",
-      "publisher": "AWS Machine Learning Blog",
-      "publication_date": "2026-12-18",
+      "category": "POLICY",
+      "subject": "Longevity seekers are usually the bad guys. One couple wants to flip the script. — Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+        "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/"
       ]
     },
     {
       "slide": 6,
-      "category": "POLICY",
-      "subject": "The Download: Changing Hollywood’s longevity narrative — A couple flips the script on aging portrayals in Hollywood",
+      "category": "SECURITY",
+      "subject": "The Download: AI’s year in 10 charts and China’s grip on rare earths — This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
       "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-18",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/"
+        "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/"
       ]
     },
     {
       "slide": 7,
-      "category": "POLICY",
-      "subject": "Why is the world so worried about China’s control of rare earths? — Leaders discuss rare earths amid AI governance",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-17",
+      "category": "OPEN MODEL",
+      "subject": "When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents — Predicting environment observations alongside actions lets multi-turn LLM agents internalize world dynamics without external simulators, yet it can sharply degrade closed-loop control.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-18",
       "sources": [
-        "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/"
+        "https://arxiv.org/abs/2612.28456"
       ]
     },
     {
       "slide": 8,
-      "category": "MODEL",
-      "subject": "How we built Intelligent UI in ChatGPT — Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-18",
+      "category": "AGENT",
+      "subject": "Build agentic customer research workflows with AWS Quick and Listen Labs — Connect the Listen Labs MCP server to AWS Quick to run customer research from goal to findings in one conversation.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://openai.com/index/how-we-built-intelligent-ui"
+        "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/"
       ]
     },
     {
       "slide": 9,
-      "category": "MODEL",
-      "subject": "LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding — Self-speculative decoding accelerates LLM inference by using a lightweight draft model for generation and a target model for verification, where the draft model is constructed by a subset of the target model's layers, and the key challenge lies in layer…",
-      "publisher": "arXiv cs.AI",
-      "publication_date": "2026-12-18",
+      "category": "SECURITY",
+      "subject": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock — Sevii built an Autonomous Defense and Remediation (ADR) platform on AWS, using Amazon Bedrock to power autonomous Cyber Warrior agents that hunt, investigate, and remediate threats at machine speed.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://arxiv.org/abs/2612.28261"
+        "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
       ]
     }
   ]

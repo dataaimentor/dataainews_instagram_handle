@@ -63,7 +63,15 @@
     "https://openai.com/index/introducing-gpt-live-1-2",
     "https://openai.com/business/customer-stories/qodo",
     "https://arxiv.org/abs/2612.28082",
-    "https://arxiv.org/abs/2612.28182"
+    "https://arxiv.org/abs/2612.28182",
+    "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+    "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+    "https://openai.com/index/market-beyond-your-means",
+    "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/",
+    "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
+    "https://arxiv.org/abs/2612.28456",
+    "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+    "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
   ],
   "packages": [
     {
@@ -174,6 +182,20 @@
         "https://arxiv.org/abs/2612.28082",
         "https://arxiv.org/abs/2612.28182"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "carousel",
+      "links": [
+        "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+        "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+        "https://openai.com/index/market-beyond-your-means",
+        "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/",
+        "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
+        "https://arxiv.org/abs/2612.28456",
+        "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+        "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
+      ]
     }
   ],
   "used_titles": [
@@ -192,6 +214,14 @@
     "Introducing GPT-Live-1.2 with full-duplex video",
     "Qodo reviews code 1.5x as fast with 50% fewer tokens",
     "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference",
-    "FlexNM: Adaptive Sparse Planes for Semi-structured LLM Compression"
+    "FlexNM: Adaptive Sparse Planes for Semi-structured LLM Compression",
+    "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+    "OpenAI adds live video chat to ChatGPT",
+    "Market beyond your means",
+    "Longevity seekers are usually the bad guys. One couple wants to flip the script.",
+    "The Download: AI’s year in 10 charts and China’s grip on rare earths",
+    "When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents",
+    "Build agentic customer research workflows with AWS Quick and Listen Labs",
+    "How Sevii builds autonomous cyber defense agents with Amazon Bedrock"
   ]
 }

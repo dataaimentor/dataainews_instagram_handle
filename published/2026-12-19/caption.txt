@@ -1,17 +1,17 @@
 🚀 Data AI News | 19 December 2026
 
-Suits, models, GATES. 8 Data + AI updates from the last 72 hrs — How a small wealth firm puts ChatGPT, Codex, and dots to work; a16z star Martin Casado on why we shouldn’t fear an AI security…; EFF calls on Google to let everyone turn off AI in Search, launches….
+Suits, gates, MODELS. 8 Data + AI updates from the last 72 hrs — Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled…; OpenAI adds live video chat to ChatGPT; Market beyond your means.
 
 8 Data + AI updates from the last 72 hours you can't skip:
 
-⚖️ How a small wealth firm puts ChatGPT, Codex, and dots to work
-🔐 a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse
-⚖️ EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension — $1B
-🧠 Introducing GLM 5.4 on Amazon Bedrock
-⚖️ The Download: Changing Hollywood’s longevity narrative
-⚖️ Why is the world so worried about China’s control of rare earths? — 98%
-🧠 How we built Intelligent UI in ChatGPT
-🧠 LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding
+⚖️ Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China
+🧠 OpenAI adds live video chat to ChatGPT
+☁️ Market beyond your means
+⚖️ Longevity seekers are usually the bad guys. One couple wants to flip the script.
+🔐 The Download: AI’s year in 10 charts and China’s grip on rare earths
+🤖 When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents
+🕹️ Build agentic customer research workflows with AWS Quick and Listen Labs
+🔐 How Sevii builds autonomous cyber defense agents with Amazon Bedrock
 
 Which story changes your STACK? Comment the slide number 👇
 
@@ -19,13 +19,13 @@ Save this post for your next standup or interview, and share it with a teammate 
 Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
 
 📚 Sources
-• How a small wealth firm puts ChatGPT, Codex, and dots to work — OpenAI News
-• a16z star Martin Casado on why we shouldn’t fear an AI security… — TechCrunch AI
-• EFF calls on Google to let everyone turn off AI in Search… — TechCrunch AI
-• Introducing GLM 5.4 on Amazon Bedrock — AWS Machine Learning Blog
-• The Download: Changing Hollywood’s longevity narrative — MIT Technology Review
-• Why is the world so worried about China’s control of rare… — MIT Technology Review
-• How we built Intelligent UI in ChatGPT — OpenAI News
-• LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding — arXiv cs.AI
+• Lutnick says he will require tech to ‘brick’ chips and GPUs… — TechCrunch AI
+• OpenAI adds live video chat to ChatGPT — TechCrunch AI
+• Market beyond your means — OpenAI News
+• Longevity seekers are usually the bad guys. One couple wants to… — MIT Technology Review
+• The Download: AI’s year in 10 charts and China’s grip on rare… — MIT Technology Review
+• When Predicting the Environment Hurts Control: Loss… — arXiv cs.AI
+• Build agentic customer research workflows with AWS Quick and… — AWS Machine Learning Blog
+• How Sevii builds autonomous cyber defense agents with Amazon… — AWS Machine Learning Blog
 
-#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #ChatGPT #Codex #Policy #Martin #Casado #Security #Google #Search #Amazon #Bedrock #Model #Download #Changing #China #Intelligent #LEAP
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Lutnick #GPUs #Policy #OpenAI #ChatGPT #Model #Market #Cloud #Longevity #Download #China #Security #Predicting #Environment #OpenModel #Build
