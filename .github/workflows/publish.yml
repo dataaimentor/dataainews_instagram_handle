@@ -79,4 +79,4 @@ jobs:
           python scripts/publish_instagram.py $ARGS
       - name: Commit publish state (idempotency)
         if: always()
-      run: bash scripts/commit_and_push.sh "chore: record Instagram publish state [skip ci]" state/publish_state.json
+      run: 'bash scripts/commit_and_push.sh "chore: record Instagram publish state [skip ci]" state/publish_state.json'
