@@ -425,6 +425,32 @@ def generate_viral_package(story, slot, out_root="published-viral",
                 voice_path = mix_under_voice(voice_path, bed_path, mixed)
             except Exception as exc:  # bed is garnish, never fatal
                 print("bed mix failed, voice only:", repr(exc))
+    # Viral Audio Intelligence: scene SFX, optional, never fatal.
+    sfx_plan = []
+    try:
+        from audio.select_audio import (attributions, mix_sfx,
+                                        select_sfx)
+        hist_path = os.path.join("state", "audio_history.json")
+        history = []
+        if os.path.exists(hist_path):
+            history = json.load(open(hist_path)).get("recent", [])
+        scenes_text = [story.get("title", ""), story.get("summary", ""),
+                       script, "Follow Data AI News"]
+        sfx_plan = select_sfx(scenes_text, history=history)
+        if sfx_plan and voice_path and os.path.exists(voice_path):
+            mixed_sfx = os.path.join(package_dir, "voice-sfx.wav")
+            new_voice = mix_sfx(voice_path, sfx_plan, mixed_sfx)
+            if new_voice != voice_path:
+                voice_path = new_voice
+            os.makedirs("state", exist_ok=True)
+            recent = (history + [p["asset_id"] for p in sfx_plan])[-40:]
+            json.dump({"recent": recent}, open(hist_path, "w"))
+        audio["sfx"] = sfx_plan
+        audio["sfx_attributions"] = attributions(sfx_plan)
+        print(f"viral sfx: {[p['asset_id'] for p in sfx_plan]}")
+    except Exception as exc:  # optional audio must never fail the reel
+        print("sfx skipped:", repr(exc))
+        audio["sfx"] = []
     from .evening_reel import render_video
     mp4_path = os.path.join(package_dir, "reel.mp4")
     duration = render_video(scene_paths, script, voice_path, mp4_path,
