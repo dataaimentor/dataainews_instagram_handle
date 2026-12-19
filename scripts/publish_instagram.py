@@ -25,6 +25,8 @@ def main(argv=None):
     parser.add_argument("--cover-url", default=None)
     parser.add_argument("--caption-file", default=None)
     parser.add_argument("--no-dry-run", action="store_true")
+    parser.add_argument("--slot", default=None,
+                        help="viral-13 / viral-21 slot guard + package")
     args = parser.parse_args(argv)
 
     date_str = args.date or ist_today()
@@ -43,10 +45,16 @@ def main(argv=None):
     else:
         # Auto-discover committed evening-reel package; explicit
         # --video-url/--cover-url/--caption-file still win.
-        package_dir = Path("published-reels") / date_str
+        package_dir = (Path("published-viral") / f"{date_str}-{args.slot}"
+                       if args.slot else Path("published-reels") / date_str)
         if args.video_url is None and (package_dir / "reel.mp4").exists():
-            from src.evening_reel import reel_media_urls
-            args.video_url, auto_cover = reel_media_urls(date_str)
+            if args.slot:
+                from src.viral_reel import viral_media_urls
+                args.video_url, auto_cover = viral_media_urls(
+                    date_str, args.slot)
+            else:
+                from src.evening_reel import reel_media_urls
+                args.video_url, auto_cover = reel_media_urls(date_str)
             if args.cover_url is None and (package_dir / "cover.jpg").exists():
                 args.cover_url = auto_cover
         caption_file = args.caption_file or (
@@ -61,7 +69,8 @@ def main(argv=None):
         caption = open(caption_file, encoding="utf-8").read().strip()
     result = publish(kind=args.kind, date_str=date_str, caption=caption,
                      image_urls=image_urls, video_url=args.video_url,
-                     cover_url=args.cover_url, dry_run=not args.no_dry_run)
+                     cover_url=args.cover_url, dry_run=not args.no_dry_run,
+                     slot=args.slot)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] in ("published", "dry_run", "already_published") else 1
 

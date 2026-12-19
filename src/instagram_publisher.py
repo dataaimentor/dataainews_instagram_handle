@@ -224,7 +224,7 @@ class GraphPublisher:
 def publish(kind, date_str, caption, image_urls=None, video_url=None,
             cover_url=None, dry_run=True, auto_publish=None,
             state_path=STATE_PATH, publisher=None, verifier=verify_media_url,
-            session=None):
+            session=None, slot=None):
     """Publish one carousel/reel, or explain exactly why not.
 
     Returns a result dict; never raises for gate/idempotency/verify
@@ -232,7 +232,7 @@ def publish(kind, date_str, caption, image_urls=None, video_url=None,
     """
     if auto_publish is None:
         auto_publish = os.getenv("AUTO_PUBLISH", "false").lower() == "true"
-    key = f"{date_str}:{kind}"
+    key = f"{date_str}:{kind}:{slot}" if slot else f"{date_str}:{kind}"
     state = load_publish_state(state_path)
     if key in state["published"]:
         return {"status": "already_published", "key": key,
@@ -269,6 +269,8 @@ def publish(kind, date_str, caption, image_urls=None, video_url=None,
         media_id, permalink = publisher.publish_reel(video_url, caption, cover_url)
     record = {"media_id": media_id, "permalink": permalink, "kind": kind,
               "date": date_str}
+    if slot:
+        record["slot"] = slot
     state["published"][key] = record
     save_publish_state(state, state_path)
     return {"status": "published", "key": key, **record}
