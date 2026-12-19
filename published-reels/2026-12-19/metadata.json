@@ -3,9 +3,9 @@
   "slot": "evening-18:00-IST",
   "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
   "keyword": "SOURCES",
-  "duration_seconds": 85.8,
+  "duration_seconds": 82.0,
   "selection": {
-    "window_hours": 72.0,
+    "window_hours": 96.0,
     "reused": [],
     "fresh": 8
   },
@@ -18,82 +18,82 @@
   "stories": [
     {
       "n": 1,
-      "category": "POLICY",
-      "subject": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
-      "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-17",
+      "category": "SECURITY",
+      "subject": "Strengthening security through modernization",
+      "publisher": "Microsoft Azure Blog",
+      "publication_date": "2026-12-18",
       "sources": [
-        "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+        "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/"
       ]
     },
     {
       "n": 2,
       "category": "POLICY",
-      "subject": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+      "subject": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
       "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-18",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+        "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
       ]
     },
     {
       "n": 3,
-      "category": "SCIENCE",
-      "subject": "Why people aren’t always on board with longevity research",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-18",
+      "category": "AI NEWS",
+      "subject": "Small pipes could be a big business — if Autofac can automate it",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/"
+        "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/"
       ]
     },
     {
       "n": 4,
-      "category": "CLOUD",
-      "subject": "The shocking methane math of the data center boom",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-18",
+      "category": "OPEN MODEL",
+      "subject": "Mistral takes aim at China’s open AI dominance with 2 new models",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
+        "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
       ]
     },
     {
       "n": 5,
-      "category": "MODEL",
-      "subject": "Introducing GPT-Live-1.2 with full-duplex video",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-18",
+      "category": "AGENT",
+      "subject": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://openai.com/index/introducing-gpt-live-1-2"
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
       ]
     },
     {
       "n": 6,
       "category": "MODEL",
-      "subject": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-18",
+      "subject": "Gemini Decision 2: A frontier decision model",
+      "publisher": "Google DeepMind Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://openai.com/business/customer-stories/qodo"
+        "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
       ]
     },
     {
       "n": 7,
-      "category": "DATA",
-      "subject": "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference",
-      "publisher": "arXiv cs.AI",
-      "publication_date": "2026-12-18",
+      "category": "AI NEWS",
+      "subject": "The Download: The internet’s bot takeover and introducing AI @ Work",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://arxiv.org/abs/2612.28082"
+        "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/"
       ]
     },
     {
       "n": 8,
-      "category": "OPEN MODEL",
-      "subject": "FlexNM: Adaptive Sparse Planes for Semi-structured LLM Compression",
-      "publisher": "arXiv cs.AI",
-      "publication_date": "2026-12-18",
+      "category": "CLOUD",
+      "subject": "Bots have taken over the internet. The data confirms it",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://arxiv.org/abs/2612.28182"
+        "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
       ]
     }
   ]

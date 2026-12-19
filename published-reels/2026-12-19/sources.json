@@ -1,58 +1,58 @@
 [
   {
     "n": 1,
-    "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
-    "publisher": "TechCrunch AI",
-    "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
-    "published": "2026-12-17"
+    "title": "Strengthening security through modernization",
+    "publisher": "Microsoft Azure Blog",
+    "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
+    "published": "2026-12-18"
   },
   {
     "n": 2,
-    "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+    "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
     "publisher": "TechCrunch AI",
-    "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
-    "published": "2026-12-18"
+    "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
+    "published": "2026-12-17"
   },
   {
     "n": 3,
-    "title": "Why people aren’t always on board with longevity research",
-    "publisher": "MIT Technology Review",
-    "url": "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/",
-    "published": "2026-12-18"
+    "title": "Small pipes could be a big business — if Autofac can automate it",
+    "publisher": "TechCrunch AI",
+    "url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+    "published": "2026-12-17"
   },
   {
     "n": 4,
-    "title": "The shocking methane math of the data center boom",
-    "publisher": "MIT Technology Review",
-    "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
-    "published": "2026-12-18"
+    "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
+    "publisher": "TechCrunch AI",
+    "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+    "published": "2026-12-17"
   },
   {
     "n": 5,
-    "title": "Introducing GPT-Live-1.2 with full-duplex video",
-    "publisher": "OpenAI News",
-    "url": "https://openai.com/index/introducing-gpt-live-1-2",
-    "published": "2026-12-18"
+    "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+    "publisher": "GitHub Blog",
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+    "published": "2026-12-15"
   },
   {
     "n": 6,
-    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-    "publisher": "OpenAI News",
-    "url": "https://openai.com/business/customer-stories/qodo",
-    "published": "2026-12-18"
+    "title": "Gemini Decision 2: A frontier decision model",
+    "publisher": "Google DeepMind Blog",
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "published": "2026-12-15"
   },
   {
     "n": 7,
-    "title": "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference",
-    "publisher": "arXiv cs.AI",
-    "url": "https://arxiv.org/abs/2612.28082",
-    "published": "2026-12-18"
+    "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
+    "publisher": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
+    "published": "2026-12-16"
   },
   {
     "n": 8,
-    "title": "FlexNM: Adaptive Sparse Planes for Semi-structured LLM Compression",
-    "publisher": "arXiv cs.AI",
-    "url": "https://arxiv.org/abs/2612.28182",
-    "published": "2026-12-18"
+    "title": "Bots have taken over the internet. The data confirms it",
+    "publisher": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+    "published": "2026-12-16"
   }
 ]
