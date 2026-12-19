@@ -6,87 +6,87 @@
   "palette": "Brand purple + coral on off-white, pastel outlined cards",
   "window_ist": "2026-12-17 to 2026-12-19 (inclusive)",
   "cta_line": "Which story changes your STACK?",
-  "cover_title": "Suits, gates, MODELS.",
-  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Lutnick says he will, OpenAI adds live video & more.",
+  "cover_title": "Gates, models, SIGNALS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Thinking Machines launches its, India’s deep tech ambitions & more.",
   "stories": [
     {
       "slide": 2,
-      "category": "POLICY",
-      "subject": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China — Lutnick wants to require chipmakers to add software to export-controlled chips that would make the chips unusable if they wound up in banned locations.",
+      "category": "MODEL",
+      "subject": "Thinking Machines launches its real-time AI model in limited preview — After a bumpy year, Murati's Thinking Machines delivered a small but real win — the real-time AI model it said was coming.",
       "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-17",
+      "publication_date": "2026-12-18",
       "sources": [
-        "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+        "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
       ]
     },
     {
       "slide": 3,
-      "category": "MODEL",
-      "subject": "OpenAI adds live video chat to ChatGPT — This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+      "category": "AI NEWS",
+      "subject": "India’s deep tech ambitions collide with its VCs’ risk appetite — Indian VCs invest less in deep tech startups in 2026",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-18",
       "sources": [
-        "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/"
       ]
     },
     {
       "slide": 4,
-      "category": "CLOUD",
-      "subject": "Market beyond your means — Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-18",
+      "category": "SECURITY",
+      "subject": "Mercor acknowledges customers paused projects after security incident — The Mercor CEO addressed allegations over the startup's China business after an anonymous account claiming to work for a competitor retracted its claims.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://openai.com/index/market-beyond-your-means"
+        "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
       ]
     },
     {
       "slide": 5,
-      "category": "POLICY",
-      "subject": "Longevity seekers are usually the bad guys. One couple wants to flip the script. — Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth.",
+      "category": "SECURITY",
+      "subject": "These 10 charts show what changed in AI in 2026 — It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself.",
       "publisher": "MIT Technology Review",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/"
+        "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/"
       ]
     },
     {
       "slide": 6,
-      "category": "SECURITY",
-      "subject": "The Download: AI’s year in 10 charts and China’s grip on rare earths — This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-17",
+      "category": "MODEL",
+      "subject": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer — Amazon SageMaker AI online model monitoring scores your model's live answers against a quality bar every few minutes, with no ground-truth labels.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/"
+        "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
       ]
     },
     {
       "slide": 7,
-      "category": "OPEN MODEL",
-      "subject": "When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents — Predicting environment observations alongside actions lets multi-turn LLM agents internalize world dynamics without external simulators, yet it can sharply degrade closed-loop control.",
-      "publisher": "arXiv cs.AI",
-      "publication_date": "2026-12-18",
+      "category": "SECURITY",
+      "subject": "Harness engineering in practice: moving Deep Insight from development to production — Moving an AI agent from prototype to production raises hard questions: where to run the code it generates, how to keep session state across components, and how to keep sensitive data off the internet.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://arxiv.org/abs/2612.28456"
+        "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/"
       ]
     },
     {
       "slide": 8,
-      "category": "AGENT",
-      "subject": "Build agentic customer research workflows with AWS Quick and Listen Labs — Connect the Listen Labs MCP server to AWS Quick to run customer research from goal to findings in one conversation.",
-      "publisher": "AWS Machine Learning Blog",
-      "publication_date": "2026-12-16",
+      "category": "DATA",
+      "subject": "Lyria 4: Evolving music generation into co-production — Lyria 4: Evolving music generation into co-production Dec 15, 2026 Deep musical understanding, exceptional editing, and studio-grade sound — built to collaborate with musicians from first spark to finished track.",
+      "publisher": "Google DeepMind Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/"
+        "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
       ]
     },
     {
       "slide": 9,
-      "category": "SECURITY",
-      "subject": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock — Sevii built an Autonomous Defense and Remediation (ADR) platform on AWS, using Amazon Bedrock to power autonomous Cyber Warrior agents that hunt, investigate, and remediate threats at machine speed.",
-      "publisher": "AWS Machine Learning Blog",
-      "publication_date": "2026-12-16",
+      "category": "SCIENCE",
+      "subject": "How Gemini 4 is helping scientists accelerate their research — How Gemini 4 is helping scientists accelerate their research Dec 15, 2026 From a formally verified quantum proof and faster open-source simulators to complex protein structures and wet-lab enzyme design, see how Gemini 4 and Google Antigravity are helping…",
+      "publisher": "Google DeepMind Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
+        "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
       ]
     }
   ]

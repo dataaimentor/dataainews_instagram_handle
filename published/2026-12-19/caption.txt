@@ -1,17 +1,17 @@
 🚀 Data AI News | 19 December 2026
 
-Suits, gates, MODELS. 8 Data + AI updates from the last 72 hrs — Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled…; OpenAI adds live video chat to ChatGPT; Market beyond your means.
+Gates, models, SIGNALS. 8 Data + AI updates from the last 72 hrs — Thinking Machines launches its real-time AI model in limited preview; India’s deep tech ambitions collide with its VCs’ risk appetite; Mercor acknowledges customers paused projects after security incident.
 
 8 Data + AI updates from the last 72 hours you can't skip:
 
-⚖️ Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China
-🧠 OpenAI adds live video chat to ChatGPT
-☁️ Market beyond your means
-⚖️ Longevity seekers are usually the bad guys. One couple wants to flip the script.
-🔐 The Download: AI’s year in 10 charts and China’s grip on rare earths
-🤖 When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents
-🕹️ Build agentic customer research workflows with AWS Quick and Listen Labs
-🔐 How Sevii builds autonomous cyber defense agents with Amazon Bedrock
+🧠 Thinking Machines launches its real-time AI model in limited preview
+🚀 India’s deep tech ambitions collide with its VCs’ risk appetite — 53%
+🔐 Mercor acknowledges customers paused projects after security incident
+🔐 These 10 charts show what changed in AI in 2026
+🧠 Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer
+🔐 Harness engineering in practice: moving Deep Insight from development to production
+🧱 Lyria 4: Evolving music generation into co-production
+🧬 How Gemini 4 is helping scientists accelerate their research
 
 Which story changes your STACK? Comment the slide number 👇
 
@@ -19,13 +19,13 @@ Save this post for your next standup or interview, and share it with a teammate 
 Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
 
 📚 Sources
-• Lutnick says he will require tech to ‘brick’ chips and GPUs… — TechCrunch AI
-• OpenAI adds live video chat to ChatGPT — TechCrunch AI
-• Market beyond your means — OpenAI News
-• Longevity seekers are usually the bad guys. One couple wants to… — MIT Technology Review
-• The Download: AI’s year in 10 charts and China’s grip on rare… — MIT Technology Review
-• When Predicting the Environment Hurts Control: Loss… — arXiv cs.AI
-• Build agentic customer research workflows with AWS Quick and… — AWS Machine Learning Blog
-• How Sevii builds autonomous cyber defense agents with Amazon… — AWS Machine Learning Blog
+• Thinking Machines launches its real-time AI model in limited… — TechCrunch AI
+• India’s deep tech ambitions collide with its VCs’ risk appetite — TechCrunch AI
+• Mercor acknowledges customers paused projects after security… — TechCrunch AI
+• These 10 charts show what changed in AI in 2026 — MIT Technology Review
+• Monitor, compare, and improve models with generative AI online… — AWS Machine Learning Blog
+• Harness engineering in practice: moving Deep Insight from… — AWS Machine Learning Blog
+• Lyria 4: Evolving music generation into co-production — Google DeepMind Blog
+• How Gemini 4 is helping scientists accelerate their research — Google DeepMind Blog
 
-#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Lutnick #GPUs #Policy #OpenAI #ChatGPT #Model #Market #Cloud #Longevity #Download #China #Security #Predicting #Environment #OpenModel #Build
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Thinking #Machines #Model #India #AiNews #Mercor #Security #Monitor #SageMaker #Harness #Deep #Lyria #Evolving #Data #Gemini #Science

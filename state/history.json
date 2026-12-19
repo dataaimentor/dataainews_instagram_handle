@@ -71,7 +71,15 @@
     "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
     "https://arxiv.org/abs/2612.28456",
     "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
-    "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
+    "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/",
+    "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+    "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+    "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+    "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+    "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+    "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+    "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+    "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
   ],
   "packages": [
     {
@@ -196,6 +204,20 @@
         "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
         "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "carousel",
+      "links": [
+        "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+        "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+        "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+        "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+        "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+        "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+        "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+        "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+      ]
     }
   ],
   "used_titles": [
@@ -222,6 +244,14 @@
     "The Download: AI’s year in 10 charts and China’s grip on rare earths",
     "When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents",
     "Build agentic customer research workflows with AWS Quick and Listen Labs",
-    "How Sevii builds autonomous cyber defense agents with Amazon Bedrock"
+    "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
+    "Thinking Machines launches its real-time AI model in limited preview",
+    "India’s deep tech ambitions collide with its VCs’ risk appetite",
+    "Mercor acknowledges customers paused projects after security incident",
+    "These 10 charts show what changed in AI in 2026",
+    "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
+    "Harness engineering in practice: moving Deep Insight from development to production",
+    "Lyria 4: Evolving music generation into co-production",
+    "How Gemini 4 is helping scientists accelerate their research"
   ]
 }
