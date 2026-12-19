@@ -3,7 +3,8 @@ name: Publish Data AI News to Instagram (gated)
 # Publishing is OFF by default. A real post requires BOTH:
 #   1. Repository variable AUTO_PUBLISH = true
 #   2. Manual dispatch with dry_run = false (scheduled runs stay dry
-#      unless AUTO_PUBLISH=true, and even then only carousel kind)
+#      unless AUTO_PUBLISH=true; carousel at 09:00 IST and Evening
+#      Brief reel at 18:00 IST)
 # plus secrets IG_USER_ID and IG_ACCESS_TOKEN.
 # Idempotency state in state/publish_state.json prevents double-posts.
 
@@ -36,7 +37,8 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: "30 3 * * *" # 09:00 Asia/Kolkata carousel slot
+    - cron: "30 3 * * *" # 09:00 Asia/Kolkata (UTC+5:30), carousel
+    - cron: "30 12 * * *" # 18:00 Asia/Kolkata (UTC+5:30), Evening Brief reel
 
 permissions:
   contents: write
@@ -48,35 +50,37 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
-      AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+      AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH || 'false' }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION || 'v25.0' }}
+      RAW_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install requests==2.32.3 PyYAML==6.0.2 Pillow==11.0.0 feedparser==6.0.11
-      - name: Publish (or dry-run) carousel/reel
+        run: pip install -r requirements.txt
+      - name: Publish (or dry run)
         run: |
-          ARGS="--kind ${{ inputs.kind || 'carousel' }}"
+          KIND="${{ inputs.kind || 'carousel' }}"
+          if [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then
+            KIND=reel
+          fi
+          ARGS="--kind $KIND"
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
           if [ -n "${{ inputs.video_url }}" ]; then ARGS="$ARGS --video-url ${{ inputs.video_url }}"; fi
           if [ -n "${{ inputs.cover_url }}" ]; then ARGS="$ARGS --cover-url ${{ inputs.cover_url }}"; fi
           if [ -n "${{ inputs.caption_file }}" ]; then ARGS="$ARGS --caption-file ${{ inputs.caption_file }}"; fi
-          # Scheduled runs may publish only when AUTO_PUBLISH=true;
-          # manual runs additionally need dry_run=false.
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$AUTO_PUBLISH" = "true" ]; then ARGS="$ARGS --no-dry-run"; fi
-          elif [ "${{ inputs.dry_run }}" = "false" ]; then
-            ARGS="$ARGS --no-dry-run"
+          if [ "${{ inputs.dry_run }}" = "true" ] || [ "${{ vars.AUTO_PUBLISH }}" != "true" ]; then
+            ARGS="$ARGS --dry-run"
           fi
-          echo "Running: python scripts/publish_instagram.py $ARGS (AUTO_PUBLISH=$AUTO_PUBLISH)"
+          echo "Running: python scripts/publish_instagram.py $ARGS"
           python scripts/publish_instagram.py $ARGS
-      - name: Commit publish state (only if changed)
+      - name: Commit publish state (idempotency)
         if: always()
         run: |
           git config user.name "github-actions[bot]"
@@ -85,6 +89,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Publish state unchanged."
           else
-            git commit -m "Record Data AI News publish state"
-            git push
+            git commit -m "chore: record Instagram publish state [skip ci]"
+            git push origin HEAD:main
           fi
