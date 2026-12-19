@@ -1,0 +1,100 @@
+{
+  "date_ist": "2026-12-19",
+  "slot": "evening-18:00-IST",
+  "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
+  "keyword": "SOURCES",
+  "duration_seconds": 85.8,
+  "selection": {
+    "window_hours": 72.0,
+    "reused": [],
+    "fresh": 8
+  },
+  "qa": {
+    "attempts": 1,
+    "scale": 1.0,
+    "overflow": 0,
+    "overflow_fixed": true
+  },
+  "stories": [
+    {
+      "n": 1,
+      "category": "POLICY",
+      "subject": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+      ]
+    },
+    {
+      "n": 2,
+      "category": "POLICY",
+      "subject": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+      ]
+    },
+    {
+      "n": 3,
+      "category": "SCIENCE",
+      "subject": "Why people aren’t always on board with longevity research",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/"
+      ]
+    },
+    {
+      "n": 4,
+      "category": "CLOUD",
+      "subject": "The shocking methane math of the data center boom",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
+      ]
+    },
+    {
+      "n": 5,
+      "category": "MODEL",
+      "subject": "Introducing GPT-Live-1.2 with full-duplex video",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://openai.com/index/introducing-gpt-live-1-2"
+      ]
+    },
+    {
+      "n": 6,
+      "category": "MODEL",
+      "subject": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://openai.com/business/customer-stories/qodo"
+      ]
+    },
+    {
+      "n": 7,
+      "category": "DATA",
+      "subject": "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://arxiv.org/abs/2612.28082"
+      ]
+    },
+    {
+      "n": 8,
+      "category": "OPEN MODEL",
+      "subject": "FlexNM: Adaptive Sparse Planes for Semi-structured LLM Compression",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://arxiv.org/abs/2612.28182"
+      ]
+    }
+  ]
+}

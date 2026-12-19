@@ -55,7 +55,15 @@
     "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/",
     "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
     "https://openai.com/index/how-we-built-intelligent-ui",
-    "https://arxiv.org/abs/2612.28261"
+    "https://arxiv.org/abs/2612.28261",
+    "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
+    "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+    "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/",
+    "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
+    "https://openai.com/index/introducing-gpt-live-1-2",
+    "https://openai.com/business/customer-stories/qodo",
+    "https://arxiv.org/abs/2612.28082",
+    "https://arxiv.org/abs/2612.28182"
   ],
   "packages": [
     {
@@ -152,6 +160,20 @@
         "https://openai.com/index/how-we-built-intelligent-ui",
         "https://arxiv.org/abs/2612.28261"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "reel",
+      "links": [
+        "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
+        "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+        "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/",
+        "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
+        "https://openai.com/index/introducing-gpt-live-1-2",
+        "https://openai.com/business/customer-stories/qodo",
+        "https://arxiv.org/abs/2612.28082",
+        "https://arxiv.org/abs/2612.28182"
+      ]
     }
   ],
   "used_titles": [
@@ -162,6 +184,14 @@
     "The Download: Changing Hollywood’s longevity narrative",
     "Why is the world so worried about China’s control of rare earths?",
     "How we built Intelligent UI in ChatGPT",
-    "LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding"
+    "LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding",
+    "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+    "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+    "Why people aren’t always on board with longevity research",
+    "The shocking methane math of the data center boom",
+    "Introducing GPT-Live-1.2 with full-duplex video",
+    "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+    "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference",
+    "FlexNM: Adaptive Sparse Planes for Semi-structured LLM Compression"
   ]
 }
