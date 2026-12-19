@@ -88,7 +88,15 @@
     "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
     "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
     "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
-    "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+    "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+    "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+    "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+    "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+    "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+    "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+    "https://huggingface.co/blog/tokenizers-v1-release",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
   ],
   "packages": [
     {
@@ -248,6 +256,20 @@
       "links": [
         "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "reel",
+      "links": [
+        "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+        "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+        "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+        "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+        "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+        "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+        "https://huggingface.co/blog/tokenizers-v1-release",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
+      ]
     }
   ],
   "used_titles": [
@@ -291,6 +313,14 @@
     "Gemini Decision 2: A frontier decision model",
     "The Download: The internet’s bot takeover and introducing AI @ Work",
     "Bots have taken over the internet. The data confirms it",
-    "ChatGPT’s Skydive voice control is now on Windows"
+    "ChatGPT’s Skydive voice control is now on Windows",
+    "Lovable now lets you vibe-code native iOS and Android apps",
+    "Meta’s Muse wants to be the voice of your app",
+    "Claude will now let you trigger tasks and write emails by voice",
+    "Modernizing enterprise infrastructure for AI",
+    "How Deutsche Telekom turns conversation into connection",
+    "How Brex is testing Daybreak to speed up security reviews",
+    "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+    "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring"
   ]
 }

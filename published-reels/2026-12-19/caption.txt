@@ -3,14 +3,14 @@
 🌆 Evening Brief | 19 December 2026
 8 Data + AI stories in 60 seconds:
 
-🔐 Strengthening security through modernization
-⚖️ Lutnick stands by embattled Nvidia CEO Jensen Huang
-🚀 Small pipes could be a big business — if Autofac can automate it
-🤖 Mistral takes aim at China’s open AI dominance with 2 new models
-🕹️ How GitHub Copilot Fusion can save energy on coding agent tasks — 41%
-🧠 Gemini Decision 2: A frontier decision model
-🚀 The Download: The internet’s bot takeover and introducing AI @ Work
-☁️ Bots have taken over the internet. The data confirms it
+⚖️ Lovable now lets you vibe-code native iOS and Android apps
+🧠 Meta’s Muse wants to be the voice of your app
+🧠 Claude will now let you trigger tasks and write emails by voice
+☁️ Modernizing enterprise infrastructure for AI — For 15
+🕹️ How Deutsche Telekom turns conversation into connection
+🔐 How Brex is testing Daybreak to speed up security reviews
+🚀 tokenizers v1.0.0: Faster. Correct. Everywhere.
+⚖️ Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring
 
 Which story changes your STACK? Comment the number 👇
 Save this and share it with a teammate who missed the news.

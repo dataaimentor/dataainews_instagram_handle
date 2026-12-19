@@ -1,58 +1,58 @@
 [
   {
     "n": 1,
-    "title": "Strengthening security through modernization",
-    "publisher": "Microsoft Azure Blog",
-    "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
-    "published": "2026-12-18"
+    "title": "Lovable now lets you vibe-code native iOS and Android apps",
+    "publisher": "TechCrunch AI",
+    "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+    "published": "2026-12-17"
   },
   {
     "n": 2,
-    "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
+    "title": "Meta’s Muse wants to be the voice of your app",
     "publisher": "TechCrunch AI",
-    "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
+    "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
     "published": "2026-12-17"
   },
   {
     "n": 3,
-    "title": "Small pipes could be a big business — if Autofac can automate it",
+    "title": "Claude will now let you trigger tasks and write emails by voice",
     "publisher": "TechCrunch AI",
-    "url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+    "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
     "published": "2026-12-17"
   },
   {
     "n": 4,
-    "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
-    "publisher": "TechCrunch AI",
-    "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-    "published": "2026-12-17"
+    "title": "Modernizing enterprise infrastructure for AI",
+    "publisher": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+    "published": "2026-12-16"
   },
   {
     "n": 5,
-    "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-    "publisher": "GitHub Blog",
-    "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-    "published": "2026-12-15"
+    "title": "How Deutsche Telekom turns conversation into connection",
+    "publisher": "OpenAI News",
+    "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "published": "2026-12-16"
   },
   {
     "n": 6,
-    "title": "Gemini Decision 2: A frontier decision model",
-    "publisher": "Google DeepMind Blog",
-    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-    "published": "2026-12-15"
+    "title": "How Brex is testing Daybreak to speed up security reviews",
+    "publisher": "OpenAI News",
+    "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+    "published": "2026-12-16"
   },
   {
     "n": 7,
-    "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
-    "publisher": "MIT Technology Review",
-    "url": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
+    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+    "publisher": "Hugging Face Blog",
+    "url": "https://huggingface.co/blog/tokenizers-v1-release",
     "published": "2026-12-16"
   },
   {
     "n": 8,
-    "title": "Bots have taken over the internet. The data confirms it",
-    "publisher": "MIT Technology Review",
-    "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
-    "published": "2026-12-16"
+    "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+    "publisher": "AWS Machine Learning Blog",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+    "published": "2026-12-15"
   }
 ]

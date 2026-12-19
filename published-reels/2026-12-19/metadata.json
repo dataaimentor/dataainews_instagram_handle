@@ -3,7 +3,7 @@
   "slot": "evening-18:00-IST",
   "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
   "keyword": "SOURCES",
-  "duration_seconds": 82.0,
+  "duration_seconds": 40.5,
   "selection": {
     "window_hours": 96.0,
     "reused": [],
@@ -15,85 +15,217 @@
     "overflow": 0,
     "overflow_fixed": true
   },
+  "audio": {
+    "bed": "soft-synth-pad-ducked",
+    "sfx": [
+      {
+        "scene": 0,
+        "at_seconds": 0.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 1,
+        "at_seconds": 6.15,
+        "asset_id": "synth-breaking-news-flash",
+        "file": "assets/audio/breaking-news/flash.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 2,
+        "at_seconds": 12.15,
+        "asset_id": "synth-technology-blip",
+        "file": "assets/audio/technology/blip.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 3,
+        "at_seconds": 18.15,
+        "asset_id": "synth-technology-boot",
+        "file": "assets/audio/technology/boot.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 4,
+        "at_seconds": 24.15,
+        "asset_id": "synth-technology-beep",
+        "file": "assets/audio/technology/beep.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 5,
+        "at_seconds": 30.15,
+        "asset_id": "synth-technology-ping",
+        "file": "assets/audio/technology/ping.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 6,
+        "at_seconds": 36.15,
+        "asset_id": "synth-breaking-news-chime",
+        "file": "assets/audio/breaking-news/chime.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 7,
+        "at_seconds": 42.15,
+        "asset_id": "synth-technology-circuit",
+        "file": "assets/audio/technology/circuit.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 8,
+        "at_seconds": 48.15,
+        "asset_id": "synth-breaking-news-news-hit",
+        "file": "assets/audio/breaking-news/news-hit.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      }
+    ],
+    "sfx_attributions": []
+  },
   "stories": [
     {
       "n": 1,
-      "category": "SECURITY",
-      "subject": "Strengthening security through modernization",
-      "publisher": "Microsoft Azure Blog",
-      "publication_date": "2026-12-18",
+      "category": "POLICY",
+      "subject": "Lovable now lets you vibe-code native iOS and Android apps",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-17",
       "sources": [
-        "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/"
+        "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
       ]
     },
     {
       "n": 2,
-      "category": "POLICY",
-      "subject": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
+      "category": "MODEL",
+      "subject": "Meta’s Muse wants to be the voice of your app",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+        "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/"
       ]
     },
     {
       "n": 3,
-      "category": "AI NEWS",
-      "subject": "Small pipes could be a big business — if Autofac can automate it",
+      "category": "MODEL",
+      "subject": "Claude will now let you trigger tasks and write emails by voice",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/"
+        "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
       ]
     },
     {
       "n": 4,
-      "category": "OPEN MODEL",
-      "subject": "Mistral takes aim at China’s open AI dominance with 2 new models",
-      "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-17",
+      "category": "CLOUD",
+      "subject": "Modernizing enterprise infrastructure for AI",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+        "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/"
       ]
     },
     {
       "n": 5,
       "category": "AGENT",
-      "subject": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-      "publisher": "GitHub Blog",
-      "publication_date": "2026-12-15",
+      "subject": "How Deutsche Telekom turns conversation into connection",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
+        "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
       ]
     },
     {
       "n": 6,
-      "category": "MODEL",
-      "subject": "Gemini Decision 2: A frontier decision model",
-      "publisher": "Google DeepMind Blog",
-      "publication_date": "2026-12-15",
+      "category": "SECURITY",
+      "subject": "How Brex is testing Daybreak to speed up security reviews",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-16",
       "sources": [
-        "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+        "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
       ]
     },
     {
       "n": 7,
       "category": "AI NEWS",
-      "subject": "The Download: The internet’s bot takeover and introducing AI @ Work",
-      "publisher": "MIT Technology Review",
+      "subject": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "publisher": "Hugging Face Blog",
       "publication_date": "2026-12-16",
       "sources": [
-        "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/"
+        "https://huggingface.co/blog/tokenizers-v1-release"
       ]
     },
     {
       "n": 8,
-      "category": "CLOUD",
-      "subject": "Bots have taken over the internet. The data confirms it",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-16",
+      "category": "POLICY",
+      "subject": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-15",
       "sources": [
-        "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
+        "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
       ]
     }
   ]
