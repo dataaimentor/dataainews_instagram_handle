@@ -2,7 +2,7 @@ name: Generate Data AI News carousel package
 
 # Existing-post format: 10 slides, 2160x2700, hand-drawn Caveat+Kalam,
 # cover + 8 stories (last 72h) + CTA. Commits published/<date>/ +
-# dedupe history. Publishing stays in publish.yml (gated, 18:30 IST).
+# dedupe history. Then publishes to Instagram in the same run (~09:00 IST).
 
 on:
   workflow_dispatch:
@@ -11,8 +11,12 @@ on:
         description: "Regenerate even if today's package exists"
         type: boolean
         default: false
+      publish:
+        description: "Also publish to Instagram after generating (scheduled runs always publish)"
+        type: boolean
+        default: false
   schedule:
-    - cron: "0 1 * * *" # 06:30 Asia/Kolkata
+    - cron: "20 3 * * *" # 08:50 Asia/Kolkata; publish lands ~09:00 IST
 
 permissions:
   contents: write
@@ -72,5 +76,26 @@ jobs:
           else
             DATE="$(TZ=Asia/Kolkata date +%F)"
             git commit -m "Data AI News carousel package $DATE"
+            git push
+          fi
+
+      - name: Publish carousel to Instagram
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+        run: python scripts/publish_instagram.py --kind carousel --date $(TZ=Asia/Kolkata date +%F) --no-dry-run
+
+      - name: Commit publish state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/publish_state.json
+          if git diff --cached --quiet; then
+            echo "No publish state changes to commit."
+          else
+            git commit -m "Publish carousel $(TZ=Asia/Kolkata date +%F): record publish state"
             git push
           fi
