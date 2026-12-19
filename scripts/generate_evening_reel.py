@@ -33,6 +33,11 @@ def main(argv=None):
     for root in ("published", args.out_root):
         l, t = package_story_links(root)
         links += l; titles += t
+    # Reference stories are concrete events, never newsletters/digests.
+    items = [it for it in items if not any(k in
+             (it.get("title") or "").lower() for k in
+             ("the download", "newsletter", "roundup", "digest",
+              "week in review", "daily brief:"))]
     stories, info = select_fresh_stories(
         items, history, extra_links=links, extra_titles=titles,
         limit=STORIES_PER_POST)

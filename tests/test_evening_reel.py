@@ -53,11 +53,11 @@ class TestDec9ExactFormat(unittest.TestCase):
         scenes = _scene_htmls(stories, cards, "2026-12-19")
         self.assertEqual(len(scenes), 10)
         cover, story1, cta = scenes[0][1], scenes[1][1], scenes[-1][1]
-        for needle in ("EVENING BRIEF - 19 DECEMBER 2026", "Today's",
+        for needle in ("EVENING BRIEF - 19 DEC 2026", "Today's",
                        "AI Brief", "8 stories · 60 seconds",
                        "PRESS PLAY", "#FAF7F0", "Caveat", "Kalam"):
             self.assertIn(needle, cover)
-        for needle in ("WHY IT MATTERS", "source ·", "1/8",
+        for needle in ("WHY IT MATTERS", "source -", "1/8",
                        "Data · AI · Cloud · Industry · @dataainews"):
             self.assertIn(needle, story1)
         for needle in ("THAT'S A WRAP", "Follow for", "daily drops",
@@ -109,3 +109,27 @@ class TestSafeZones(unittest.TestCase):
             self.assertNotIn("top:36px", html_text)
             self.assertNotIn("bottom:54px", html_text)
             self.assertNotIn("line-height:1.02", html_text)
+
+
+class TestReferenceExact(unittest.TestCase):
+    def test_script_reference_pattern(self):
+        stories = [story(i) for i in range(8)]
+        script = build_script(stories, [story_card(s) for s in stories],
+                              "2026-12-19")
+        self.assertTrue(script.startswith(
+            "Here's your evening data and AI news for today, "
+            "Saturday, December 19."))
+        self.assertNotIn("Publisher", script)
+        self.assertNotIn("…", script)
+        self.assertIn("That's your brief. Comment SOURCES", script)
+
+    def test_no_filler_stat(self):
+        from src.evening_reel import _stat_for, _short_headline
+        st = {"title": "Introducing GLM 5.4 on Amazon Bedrock"}
+        big, label = _stat_for(st, story_card(st | {
+            "link": "x", "summary": "GLM 5.4 is now available.",
+            "source": "AWS", "published": NOW.isoformat()}))
+        self.assertNotEqual(label, "in focus")
+        self.assertLessEqual(len(_short_headline(
+            "How GitHub Copilot Fusion can save energy on coding "
+            "agent tasks today").split()), 8)
