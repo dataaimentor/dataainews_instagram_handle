@@ -1,0 +1,46 @@
+name: SOURCES DM poller
+
+# Polls for SOURCES comments/DMs and sends the follow-gated sources DM.
+# State in state/sources_dm_state.json prevents duplicate DMs.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *" # every 15 minutes
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataai-news-sources-dm
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION || 'v25.0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Poll for SOURCES requests and send DMs
+        run: python scripts/sources_dm_poller.py
+      - name: Commit SOURCES DM state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/sources_dm_state.json || true
+          if git diff --cached --quiet; then
+            echo "SOURCES DM state unchanged."
+          else
+            git commit -m "chore: record SOURCES DM state [skip ci]"
+            git push origin HEAD:main
+          fi
