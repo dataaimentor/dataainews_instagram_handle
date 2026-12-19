@@ -1,8 +1,13 @@
 name: Generate Data AI News reel
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Also publish to Instagram after generating (scheduled runs always publish)"
+        type: boolean
+        default: false
   schedule:
-    - cron: "30 11 * * *" # 17:00 Asia/Kolkata (UTC+5:30)
+    - cron: "20 12 * * *" # 17:50 Asia/Kolkata (UTC+5:30); publish lands ~18:00 IST
 
 permissions:
   contents: write
@@ -94,3 +99,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/upload_run_summary.py --kind reel --job-status "${{ job.status }}"
+
+      - name: Publish reel to Instagram
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+        run: python scripts/publish_instagram.py --kind reel --date $(TZ=Asia/Kolkata date +%F) --no-dry-run
+
+      - name: Commit publish state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/publish_state.json
+          if git diff --cached --quiet; then
+            echo "No publish state changes to commit."
+          else
+            git commit -m "Publish reel $(TZ=Asia/Kolkata date +%F): record publish state"
+            git push
+          fi
