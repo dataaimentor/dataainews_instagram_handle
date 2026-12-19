@@ -73,7 +73,7 @@ jobs:
           if [ -n "${{ inputs.cover_url }}" ]; then ARGS="$ARGS --cover-url ${{ inputs.cover_url }}"; fi
           if [ -n "${{ inputs.caption_file }}" ]; then ARGS="$ARGS --caption-file ${{ inputs.caption_file }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ] || [ "${{ vars.AUTO_PUBLISH }}" != "true" ]; then
-            ARGS="$ARGS --dry-run"
+            ARGS="$ARGS --dry-run"; else ARGS="$ARGS --no-dry-run"
           fi
           echo "Running: python scripts/publish_instagram.py $ARGS"
           python scripts/publish_instagram.py $ARGS
