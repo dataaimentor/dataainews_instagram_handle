@@ -34,6 +34,9 @@ def vision_review(story, script, frames, media, metrics):
     """Try local open-weight vision models in order; return first valid review."""
     base=os.getenv("REVIEW_BASE_URL","").rstrip("/")
     key=os.getenv("REVIEW_API_KEY","")
+    # Free-only policy: local model endpoints only, never a paid API.
+    if base and not base.startswith(("http://127.0.0.1", "http://localhost")):
+        base = ""
     models=[m.strip() for m in os.getenv("REVIEW_MODELS",os.getenv("REVIEW_MODEL","")).split(",") if m.strip() and m.strip().lower().startswith(("qwen2.5", "qwen3"))]
     if not (base and key and models):
         return None

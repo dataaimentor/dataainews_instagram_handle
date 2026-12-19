@@ -41,28 +41,25 @@ through `scripts/publish_instagram.py` for caption/media resolution.
 
 Status check: `python scripts/agents_status.py`
 
-## Hugging Face integration
-Registry/router: `agents/hf.py`. Open-source models only, licence-checked
-against an allowlist (Apache-2.0/MIT/BSD/CC0/CC-BY); anything else is
-rejected. Results cached 24h in `.cache/hf-router`. Any failure — no
-token, API down, licence reject — **falls back gracefully** to the
-current local/Qwen path; pipelines never fail because HF is unavailable.
-The token is read from `HF_TOKEN` env only and is **never logged**.
+## Hugging Face integration — FREE / LOCAL ONLY
 
-| Task | Model | Licence | Fallback |
+Policy: **only entirely free models.** The Hugging Face Inference API /
+Inference Providers are **disabled and never called** (they consume
+credits and can require payment). Hugging Face is only a free source
+for downloading open-weight model files to run locally (Kokoro/Piper
+voice weights; Qwen via local Ollama). **No `HF_TOKEN` is required** —
+the GitHub secret may be deleted; workflows passing it are harmless
+because the code ignores it. Local open models are primary:
+Qwen (Ollama, localhost only), Kokoro-ONNX, Piper, keyword ranking,
+CSS visuals. Reel LLM/review endpoints are localhost-guarded in code,
+so a paid API base URL can never be used even if misconfigured.
+`hf_infer` (MCP tool) always routes to the local fallback and makes
+no network request. Carousel format untouched.
+
+| Task | Upstream open weights (free local download) | Licence | Local primary |
 |---|---|---|---|
-| text_polish | Qwen/Qwen2.5-7B-Instruct | Apache-2.0 | local-qwen |
+| text_polish | Qwen/Qwen2.5-7B-Instruct | Apache-2.0 | local-qwen (Ollama) |
 | embeddings/ranking | sentence-transformers/all-MiniLM-L6-v2 | Apache-2.0 | keyword-ranking |
 | tts | hexgrad/Kokoro-82M | Apache-2.0 | kokoro-onnx-local |
 | asr | openai/whisper-large-v3-turbo | MIT | none-optional |
 | image | black-forest-labs/FLUX.1-schnell | Apache-2.0 | css-visuals |
-
-### Exact user steps: create HF token + add GitHub secret
-1. Go to https://huggingface.co/settings/tokens (sign in / create free account).
-2. Click **Create new token** → name it `dataainews` → type **Read** → Create.
-3. Copy the token (starts `hf_`). **Never paste it in chat.**
-4. Go to https://github.com/dataaimentor/dataainews_instagram_handle/settings/secrets/actions
-5. **New repository secret** → Name: `HF_TOKEN` → paste token → **Add secret**.
-6. Tell Muse "HF secret added" — workflows then pass it as env
-   `HF_TOKEN: ${{ secrets.HF_TOKEN }}` (YAML edit via GitHub web UI).
-   Until then everything runs on local/Qwen fallback, nothing breaks.

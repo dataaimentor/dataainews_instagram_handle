@@ -38,21 +38,30 @@ class TestHF(unittest.TestCase):
         r = hf.hf_infer("text_polish", "hello")
         self.assertFalse(r["ok"]); self.assertEqual(r["source"], "fallback")
         self.assertEqual(r["fallback"], "local-qwen")
+    def test_free_only_never_calls_inference_api(self):
+        # Even with a token present, no network inference may happen.
+        os.environ["HF_TOKEN"] = "secret-token-value"
+        calls = []
+        def opener(url, **kw): calls.append(url); raise AssertionError("paid inference call")
+        try:
+            for task in hf.REGISTRY:
+                r = hf.hf_infer(task, "hi", opener=opener)
+                self.assertEqual(r["source"], "fallback", task)
+                self.assertNotIn("secret-token-value", str(r))
+            self.assertEqual(calls, [])
+            for entry in hf.registry().values():
+                self.assertEqual(entry["inference_api"], "disabled-free-only")
+                self.assertFalse(entry["token_required"])
+        finally:
+            os.environ.pop("HF_TOKEN", None)
     def test_bad_licence_rejected(self):
         hf.REGISTRY["bad"] = {"model": "x/y", "licence": "cc-by-nc-4.0",
                               "fallback": "local-qwen"}
         try:
-            os.environ["HF_TOKEN"] = "secret-token-value"
             r = hf.hf_infer("bad", "hi")
-            self.assertFalse(r["ok"]); self.assertNotIn("secret-token-value", str(r))
+            self.assertFalse(r["ok"])
         finally:
-            del hf.REGISTRY["bad"]; os.environ.pop("HF_TOKEN", None)
-    def test_token_never_in_error(self):
-        os.environ["HF_TOKEN"] = "secret-token-value"
-        def boom(url, **kw): raise RuntimeError("failed secret-token-value")
-        r = hf.hf_infer("embeddings", "hi", opener=boom)
-        self.assertNotIn("secret-token-value", str(r))
-        os.environ.pop("HF_TOKEN", None)
+            del hf.REGISTRY["bad"]
 
 class TestMCP(unittest.TestCase):
     def test_initialize_and_tools_list(self):
