@@ -133,3 +133,18 @@ class TestReferenceExact(unittest.TestCase):
         self.assertLessEqual(len(_short_headline(
             "How GitHub Copilot Fusion can save energy on coding "
             "agent tasks today").split()), 8)
+
+
+class TestFillRatio(unittest.TestCase):
+    def test_content_fills_safe_area(self):
+        from src.evening_reel import _scene_htmls
+        stories = [story(i) for i in range(8)]
+        cards = [story_card(s) for s in stories]
+        for name, html_text in _scene_htmls(stories, cards, "2026-12-19"):
+            self.assertIn("fillBottom", html_text)   # fill QA loop-back
+            self.assertIn("fill<1240", html_text)
+            if "story" in name:
+                self.assertIn("height:1018px", html_text)
+                self.assertIn("justify-content:space-between", html_text)
+                self.assertIn("font-size:122px", html_text)
+                self.assertIn("font-size:196px", html_text)
