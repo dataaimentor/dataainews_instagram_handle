@@ -71,6 +71,7 @@ jobs:
           KOKORO_VOICE: am_michael
           MAX_STORIES: "1"
           MAX_RENDER_ATTEMPTS: "3"
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python scripts/generate_evening_reel.py --force
       - name: Upload reel review bundle
         if: always()
