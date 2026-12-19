@@ -1,9 +1,12 @@
 """Generate today's @dataainews carousel package (IST date).
 
 Existing-post format: 10 slides (cover + 8 stories + CTA), 2160x2700,
-hand-drawn Caveat+Kalam. Idempotent per date; dedupe vs state/history.json;
-stories from the last 72h via RSS ranker. Fewer than 8 fresh stories ->
-exit 0 with a warning and no package (never pad).
+hand-drawn Caveat+Kalam. EVERY trigger (manual or scheduled) fetches
+fresh stories and regenerates the package, even if today's folder
+already exists: dedupe vs state/history.json + all existing packages
+(incl. earlier same-day runs), so re-triggers never repeat stories.
+If the fresh 72h pool is short, the window expands before any reuse.
+Publish duplicate guard per date is separate and unchanged.
 """
 import argparse
 import json
@@ -14,10 +17,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.carousel_pipeline import (HISTORY_PATH, STORIES_PER_POST,
-                                   filter_unused, generate_package, ist_today,
-                                   load_history, record_used, save_history)
+                                   generate_package, ist_today, load_history,
+                                   package_story_links, record_used,
+                                   save_history, select_fresh_stories)
 from src.news_fetcher import fetch_items
-from src.news_ranker import rank_items
 
 
 def main(argv=None):
@@ -31,21 +34,21 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     date_str = args.date or ist_today()
-    package_dir = os.path.join(args.out_root, date_str)
-    if os.path.exists(os.path.join(package_dir, "metadata.json")) and not args.force:
-        print(f"SKIP: package already exists for {date_str}: {package_dir}")
-        return 0
-
+    # No skip-if-exists: every pull/trigger gets fresh news and a fresh
+    # package for the date (--force kept for CLI compatibility).
     items = (json.load(open(args.fixture, encoding="utf-8"))
-             if args.fixture else fetch_items())
+             if args.fixture else fetch_items(limit=60))
     history = load_history(args.history)
-    ranked = rank_items(items, limit=STORIES_PER_POST * 6,
-                        exclude_links=history.get("used_links", []))
-    stories = filter_unused(ranked, history)[:STORIES_PER_POST]
+    pkg_links, pkg_titles = package_story_links(args.out_root)
+    stories, info = select_fresh_stories(
+        items, history, extra_links=pkg_links, extra_titles=pkg_titles)
+    print(f"fresh selection: {info['fresh']} new, "
+          f"{len(info['reused'])} reused (last resort), "
+          f"window {info['window_hours']:.0f}h")
     if len(stories) < STORIES_PER_POST:
-        print(f"WARNING: only {len(stories)} fresh, unused stories in the "
-              f"last 72h; existing format needs {STORIES_PER_POST}. "
-              "No package generated (failing closed, never padding).")
+        print(f"WARNING: only {len(stories)} stories available even after "
+              "expanding the window; existing format needs "
+              f"{STORIES_PER_POST}. No package generated.")
         return 0
 
     package_dir, manifest = generate_package(stories, out_root=args.out_root,

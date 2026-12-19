@@ -53,11 +53,12 @@ def load_history(path=HISTORY_PATH):
             data = json.load(open(path, encoding="utf-8"))
             if isinstance(data, dict):
                 data.setdefault("used_links", [])
+                data.setdefault("used_titles", [])
                 data.setdefault("packages", [])
                 return data
         except Exception:
             pass
-    return {"used_links": [], "packages": []}
+    return {"used_links": [], "used_titles": [], "packages": []}
 
 
 def save_history(history, path=HISTORY_PATH):
@@ -70,20 +71,121 @@ def save_history(history, path=HISTORY_PATH):
 
 def record_used(history, stories, date_str, kind):
     seen = {normalize_link(u) for u in history.get("used_links", [])}
+    seen_titles = {normalize_title(t) for t in history.get("used_titles", [])}
+    history.setdefault("used_titles", [])
     for story in stories:
         link = normalize_link(story.get("link"))
         if link and link not in seen:
             history["used_links"].append(story["link"])
             seen.add(link)
+        title = normalize_title(story.get("title"))
+        if title and title not in seen_titles:
+            history["used_titles"].append(story.get("title", ""))
+            seen_titles.add(title)
     history.setdefault("packages", []).append(
         {"date": date_str, "kind": kind,
          "links": [s.get("link", "") for s in stories]})
     return history
 
 
-def filter_unused(stories, history):
+def normalize_title(title):
+    return re.sub(r"[^a-z0-9]+", " ", str(title or "").lower()).strip()
+
+
+def filter_unused(stories, history, extra_links=(), extra_titles=()):
     used = {normalize_link(u) for u in history.get("used_links", [])}
-    return [s for s in stories if normalize_link(s.get("link")) not in used]
+    used |= {normalize_link(u) for u in extra_links}
+    used_titles = {normalize_title(t) for t in history.get("used_titles", [])}
+    used_titles |= {normalize_title(t) for t in extra_titles}
+    out, seen_titles = [], set()
+    for story in stories:
+        title = normalize_title(story.get("title"))
+        if normalize_link(story.get("link")) in used:
+            continue
+        if title and (title in used_titles or title in seen_titles):
+            continue
+        seen_titles.add(title)
+        out.append(story)
+    return out
+
+
+def package_story_links(out_root="published"):
+    """Source links/titles from every existing package (incl. earlier
+    same-day runs), so a re-trigger never repeats a story even if the
+    history commit was lost."""
+    links, titles = [], []
+    if os.path.isdir(out_root):
+        for name in sorted(os.listdir(out_root)):
+            meta_path = os.path.join(out_root, name, "metadata.json")
+            try:
+                meta = json.load(open(meta_path, encoding="utf-8"))
+            except Exception:
+                continue
+            for story in meta.get("stories", []):
+                links.extend(story.get("sources") or [])
+                subject = str(story.get("subject", ""))
+                titles.append(subject.split(" — ")[0])
+    return links, titles
+
+
+def select_fresh_stories(items, history, extra_links=(), extra_titles=(),
+                         limit=STORIES_PER_POST, now=None, keywords=None):
+    """Pick `limit` stories never used before, for every trigger.
+
+    Same-day re-triggers get fresh news: dedupe vs history + existing
+    packages. If the 72h pool is short after dedupe, expand the window
+    (5d, then 7d) and relax the per-source cap instead of repeating.
+    Only as a last resort reuse the oldest previously-used stories,
+    logged loudly. Returns (stories, info dict).
+    """
+    from .news_ranker import rank_items
+    exclude_links = list(history.get("used_links", [])) + list(extra_links)
+    exclude_titles = list(history.get("used_titles", [])) + list(extra_titles)
+    # Widening loop: never an empty slot. 72h -> 96h -> 5d -> 7d,
+    # relaxing the per-source cap as the window grows.
+    attempts = [(timedelta(hours=72), 2), (timedelta(hours=96), 3),
+                (timedelta(days=5), 3), (timedelta(days=7), 0)]
+    stories, used_window = [], attempts[0][0]
+    for window, cap in attempts:
+        ranked = rank_items(items, limit=limit * 8, now=now,
+                            exclude_links=exclude_links,
+                            exclude_titles=exclude_titles,
+                            keywords=keywords, freshness_window=window,
+                            max_per_source=cap)
+        stories = filter_unused(ranked, history, extra_links,
+                                extra_titles)[:limit]
+        used_window = window
+        if len(stories) >= limit:
+            break
+        print(f"fresh pool {len(stories)}/{limit} in "
+              f"{window.total_seconds() / 3600:.0f}h window "
+              f"(cap/source={cap or 'none'}); widening")
+    reused = []
+    if len(stories) < limit:
+        # Last resort only: oldest used stories first, clearly logged.
+        oldest_links = []
+        for package in history.get("packages", []):
+            oldest_links.extend(package.get("links", []))
+        by_link = {normalize_link(i.get("link")): i for i in items}
+        chosen = {normalize_link(s.get("link")) for s in stories}
+        for link in oldest_links:
+            item = by_link.get(normalize_link(link))
+            if item and normalize_link(link) not in chosen:
+                reused.append(item)
+                chosen.add(normalize_link(link))
+            if len(stories) + len(reused) >= limit:
+                break
+        if reused:
+            print("WARNING last-resort reuse of oldest stories: "
+                  + "; ".join(s.get("title", "") for s in reused))
+        stories = stories + reused
+    print(f"selected {len(stories)}/{limit} stories, "
+          f"window {used_window.total_seconds() / 3600:.0f}h, "
+          f"reused {len(reused)}")
+    info = {"window_hours": used_window.total_seconds() / 3600,
+            "reused": [s.get("title", "") for s in reused],
+            "fresh": len(stories) - len(reused)}
+    return stories[:limit], info
 
 
 def story_sections(story):

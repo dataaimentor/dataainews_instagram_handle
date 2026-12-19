@@ -38,3 +38,9 @@ sources:
   - name: arXiv cs.AI
     url: https://export.arxiv.org/rss/cs.AI
     topics: [AI, research]
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    topics: [AI, startups]
+  - name: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+    topics: [AI, research]

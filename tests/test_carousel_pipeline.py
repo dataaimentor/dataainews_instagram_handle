@@ -181,11 +181,13 @@ class PublishTests(unittest.TestCase):
             self.assertFalse(os.path.exists(state))
 
     def test_unverified_media_blocks(self):
-        result = publish(
-            kind="carousel", date_str="2026-12-18", caption="cap",
-            image_urls=["https://x/1.jpg", "https://x/2.jpg"],
-            dry_run=True, auto_publish=True,
-            verifier=lambda url, session=None: False)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = publish(
+                kind="carousel", date_str="2026-12-18", caption="cap",
+                image_urls=["https://x/1.jpg", "https://x/2.jpg"],
+                dry_run=True, auto_publish=True,
+                state_path=os.path.join(tmp, "publish_state.json"),
+                verifier=lambda url, session=None: False)
         self.assertEqual(result["status"], "media_url_unverified")
 
     def test_idempotent_second_publish_skips(self):

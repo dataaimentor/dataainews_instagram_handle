@@ -38,17 +38,31 @@ def _published_iso(entry):
     return ""
 
 
-def fetch_feed(source, limit=30, session=None, timeout=20):
-    """Fetch one feed; returns [] on any failure (logged, not raised)."""
+def fetch_feed(source, limit=30, session=None, timeout=20, attempts=3):
+    """Fetch one feed with retries; [] only after all attempts fail.
+
+    Transient TLS/403/429 failures (e.g. Snowflake, arXiv) must not
+    shrink the fresh pool into an empty slot.
+    """
     session = session or requests
-    try:
-        response = session.get(source["url"], timeout=timeout,
-                               headers={"User-Agent": USER_AGENT})
-        response.raise_for_status()
-        feed = feedparser.parse(response.content)
-    except Exception as exc:
-        print(f"Feed skipped ({source.get('name', source.get('url'))}): "
-              f"{type(exc).__name__}: {exc}")
+    feed = None
+    for attempt in range(1, attempts + 1):
+        try:
+            response = session.get(source["url"], timeout=timeout,
+                                   headers={"User-Agent": USER_AGENT})
+            response.raise_for_status()
+            feed = feedparser.parse(response.content)
+            if feed.entries:
+                break
+            raise ValueError("feed parsed with no entries")
+        except Exception as exc:
+            print(f"Feed attempt {attempt}/{attempts} failed "
+                  f"({source.get('name', source.get('url'))}): "
+                  f"{type(exc).__name__}: {exc}")
+            feed = None
+    if feed is None:
+        print(f"Feed skipped after {attempts} attempts: "
+              f"{source.get('name', source.get('url'))}")
         return []
     items = []
     for entry in feed.entries[:limit]:

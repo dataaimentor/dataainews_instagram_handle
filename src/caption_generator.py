@@ -31,16 +31,33 @@ def clean_text(text, limit=None):
     return text
 
 
+_HASHTAG_STOP = {
+    "the", "set", "from", "with", "your", "how", "why", "what", "when",
+    "adding", "understanding", "staying", "measuring", "using", "using",
+    "introducing", "announcing", "building", "making", "getting", "new",
+    "now", "more", "into", "over", "under", "about", "after", "before",
+    "this", "that", "these", "those", "their", "there", "here", "just",
+    "best", "first", "next", "open", "free", "live", "daily", "today",
+}
+
+
 def _hashtags(stories, cards):
     tags = list(BASE_HASHTAGS)
+    seen = {t.lower() for t in tags}
     for story, card in zip(stories, cards):
-        for word in re.findall(r"[A-Z][a-zA-Z0-9]{2,}", story.get("title", ""))[:2]:
+        picked = 0
+        for word in re.findall(r"[A-Z][a-zA-Z0-9]{3,}", story.get("title", "")):
+            if word.lower() in _HASHTAG_STOP or picked >= 2:
+                continue
             tag = "#" + word
-            if tag not in tags:
+            if tag.lower() not in seen:
                 tags.append(tag)
+                seen.add(tag.lower())
+                picked += 1
         cat_tag = "#" + card["category"].title().replace(" ", "")
-        if cat_tag not in tags:
+        if cat_tag.lower() not in seen:
             tags.append(cat_tag)
+            seen.add(cat_tag.lower())
     return " ".join(tags[:25])
 
 
