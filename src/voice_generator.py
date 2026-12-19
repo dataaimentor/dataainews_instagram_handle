@@ -19,8 +19,12 @@ import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
-import numpy as np
-import soundfile as sf
+try:  # light CI has no audio deps; module must still import there
+    import numpy as np
+    import soundfile as sf
+except ImportError:  # generate_voice falls through to espeak-ng
+    np = None
+    sf = None
 
 SR = 24000
 VOICE = os.getenv("KOKORO_VOICE", "am_michael")
@@ -121,7 +125,11 @@ def generate_voice(script, outdir):
     path = os.path.join(outdir, "voiceover.wav")
     os.makedirs(outdir, exist_ok=True)
     errors = []
-    for name, fn in (("kokoro-onnx", _kokoro), ("piper", _piper)):
+    engines = (("kokoro-onnx", _kokoro), ("piper", _piper))
+    if np is None or sf is None:
+        errors.append("numpy/soundfile not installed")
+        engines = ()
+    for name, fn in engines:
         try:
             samples, sr = fn(text)
             sf.write(path, _resample(samples, sr), SR)

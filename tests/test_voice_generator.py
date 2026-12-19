@@ -1,8 +1,13 @@
 import os
 import sys
+import unittest
 from unittest import mock
 
-import numpy as np
+try:
+    import numpy as np
+    import soundfile  # noqa: F401
+except ImportError as exc:  # light CI without audio deps
+    raise unittest.SkipTest(f"audio deps unavailable: {exc}")
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from src import voice_generator as vg

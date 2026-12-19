@@ -248,13 +248,17 @@ def _headline(title, scale):
 def _stat_for(story, card):
     """Reference stat is a real number/short token ($126M, 41, 45s,
     1st, Beta) + context label. Never filler like 'in focus'."""
+    filler = {"in focus", "the story", "story category"}
     for big, label in card.get("stats", []):
         big = clean_text(big)
         if big and len(big) <= 14 and any(c.isdigit() for c in big):
-            return big, clean_text(label, 60)
+            label = clean_text(label, 60)
+            if label.lower() in filler or not label:
+                label = card.get("category", "AI NEWS").lower()
+            return big, label
     for big, label in card.get("stats", []):
         big = clean_text(big)
-        if big and len(big) <= 12 and label != "in focus":
+        if big and len(big) <= 12 and label.lower() not in filler:
             return big, clean_text(label, 60)
     words = [w.strip(",:") for w in _short_headline(
         story.get("title", "")).split() if w[:1].isupper()]
