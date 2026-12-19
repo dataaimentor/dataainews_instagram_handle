@@ -81,3 +81,59 @@ class TestViral(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestViralAudio(unittest.TestCase):
+    def test_funny_visual_is_music_only(self):
+        from src.viral_audio import choose_audio_mode
+        a = choose_audio_mode(CAT, "viral-13", "2026-12-19")
+        self.assertEqual(a["mode"], "music")
+        self.assertEqual(a["bed"], "funny")
+
+    def test_creepy_is_tense_bed(self):
+        from src.viral_audio import choose_audio_mode
+        s = story("Creepy humanoid robot face mirrors your emotion",
+                  summary="A haunted-looking robot demo went viral.")
+        a = choose_audio_mode(s, "viral-21", "2026-12-19")
+        self.assertEqual(a["bed"], "tense")
+
+    def test_complex_story_gets_voiceover(self):
+        from src.viral_audio import choose_audio_mode
+        s = story("Researchers announce quantum chip architecture "
+                  "benchmark for enterprise model training",
+                  summary="The framework protocol dataset results "
+                          "show billion parameter infrastructure "
+                          "gains across semiconductor policy studies. " * 4)
+        self.assertEqual(choose_audio_mode(s)["mode"], "voiceover")
+
+    def test_borderline_alternates_by_slot_and_day(self):
+        from src.viral_audio import choose_audio_mode
+        s = story("Talking AI gadget surprises everyone",
+                  summary="It surprised everyone.")
+        modes = {choose_audio_mode(s, slot, day)["mode"]
+                 for slot in ("viral-13", "viral-21")
+                 for day in ("2026-12-19", "2026-12-20")}
+        self.assertEqual(modes, {"music", "voiceover"})
+
+    def test_synth_beds_are_original_valid_wav(self):
+        import wave
+        from src.viral_audio import synth_bed
+        with tempfile.TemporaryDirectory() as tmp:
+            for bed in ("drums", "funny", "tense"):
+                path = synth_bed(bed, os.path.join(tmp, bed + ".wav"),
+                                 duration=3.0, seed=7)
+                with wave.open(path) as wf:
+                    frames = wf.readframes(wf.getnframes())
+                    self.assertAlmostEqual(
+                        wf.getnframes() / wf.getframerate(), 3.0, places=1)
+                self.assertTrue(any(frames))  # not silent
+                again = synth_bed(bed, os.path.join(tmp, bed + "2.wav"),
+                                  duration=3.0, seed=7)
+                self.assertEqual(open(path, "rb").read(),
+                                 open(again, "rb").read())
+
+    def test_music_mode_big_captions_and_credit(self):
+        scenes = _scene_htmls(CAT, "2026-12-19", "BREAKING",
+                              big_captions=True)
+        self.assertIn("font-size:56px", "".join(h for _, h in scenes))
+        self.assertIn("Original synth audio",
+                      build_caption(CAT, "2026-12-19", "BREAKING"))
