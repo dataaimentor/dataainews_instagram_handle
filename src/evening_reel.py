@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .caption_generator import build_evening_reel_caption, clean_text
 from .carousel_pipeline import (date_label, ist_today, short_date_label)
-from .story_cards import story_card
+from .story_cards import build_card_with_qa, story_card
 
 W, H = 1080, 1920
 BG, PANEL = "#FAF7F0", "#E9E7F5"
@@ -410,7 +410,7 @@ def generate_evening_package(stories, out_root="published-reels",
     date_str = date_str or ist_today()
     package_dir = os.path.join(out_root, date_str)
     os.makedirs(package_dir, exist_ok=True)
-    cards = [story_card(s) for s in stories]
+    cards = [build_card_with_qa(s) for s in stories]
     script = build_script(stories, cards, date_str)
     scenes_dir = os.path.join(package_dir, "scenes")
     scene_paths, qa = render_scenes_qa(stories, cards, date_str, scenes_dir)

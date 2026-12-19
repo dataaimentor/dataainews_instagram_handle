@@ -97,9 +97,22 @@ def _sentences(text):
 
 def headline_html(title):
     """Short two-line Caveat headline; last strong word coral CAPS."""
-    words = clean_text(title).rstrip(".").split()
-    words = words[:7]
-    while len(words)>3 and words[-1].lower().strip('.,:') in {'on','with','to','for','of','in','at','by','and','the','a','an','from'}: words.pop()
+    full = clean_text(title).rstrip(".")
+    clause = re.split(r"\s+[-\u2014]\s+|:\s+|,\s+", full)[0]
+    if 3 <= len(clause.split()) <= 8:
+        words = clause.split()
+        tail = re.search(r"\b(to\s+\w+)\s*$", full)
+        if (tail and clause != full and words[-1][:1].isupper()):
+            words = words + tail.group(1).split()
+    elif len(full.split()) <= 9:
+        words = full.split()
+    else:
+        words = full.split()[:7]
+    while len(words) > 3 and words[-1].lower().strip('.,:') in {
+            'on','with','to','for','of','in','at','by','and','the','a',
+            'an','from','is','are','was','were','be','as','into','over',
+            'after','before','how','why'}:
+        words.pop()
     if not words:
         return "Today in <span class='coral'>AI</span>."
     # coral word: first number/keyword, else last word
@@ -181,9 +194,23 @@ def _enrich(story, summary):
         paras = re.findall(r"(?is)<p[^>]*>(.*?)</p>", raw)
         text = clean_text(" ".join(
             re.sub(r"<[^>]+>", " ", p) for p in paras), 4000)
-        # keep sentences mentioning title keywords first
-        keys = {w.lower() for w in re.findall(r"[A-Za-z]{5,}", story.get("title", ""))}
-        sents = [s for s in _sentences(text) if len(s) < 320]
+        # ONLY sentences clearly about THIS story (>=2 title keywords or
+        # one proper-noun keyword); article sidebars carry other
+        # stories' stats and must never contaminate the slide.
+        stop = {"about","after","before","their","there","these","those",
+                "which","while","would","could","should","launches",
+                "launch","introducing","announces"}
+        keys = {w.lower() for w in re.findall(r"[A-Za-z]{4,}", story.get("title", ""))
+                if w.lower() not in stop}
+        proper = {w.lower() for w in re.findall(
+            r"\b(?:[A-Z]{2,}|[A-Z][a-z]+[A-Z][A-Za-z]*)\b", story.get("title", ""))}
+        sents = []
+        for s in _sentences(text):
+            if len(s) >= 320:
+                continue
+            hits = {k for k in keys if k in s.lower()}
+            if len(hits) >= 2 or hits & proper:
+                sents.append(s)
         sents.sort(key=lambda s: -sum(k in s.lower() for k in keys))
         extra = " ".join(sents[:8])
         return (summary + " " + extra).strip() if extra else summary
@@ -221,10 +248,22 @@ def _title_cards(title, category, summary=""):
             seen.add(big.lower()); out.append((big, label))
     return out
 
-def story_card(story):
+def _why_for(title, category):
+    """Story-specific why: name this story's subject, safe implication."""
+    base = _WHY.get(category, _WHY["AI NEWS"])
+    m = re.search(r"\b(?:[A-Z]{2,}|[A-Z][A-Za-z0-9]+(?:\s+[A-Z][A-Za-z0-9]+){0,2})\b", title)
+    subject = m.group(0) if m and m.group(0).lower() not in {"how","why","the"} else ""
+    if subject and subject.lower() not in base.lower():
+        return f"For anyone tracking {subject}: " + base[0].lower() + base[1:]
+    return base
+
+
+def story_card(story, enrich=True):
     """Full slide content dict for one story (see render_carousel)."""
     title = clean_text(story.get("title", ""))
-    summary = _enrich(story, clean_text(story.get("summary", ""), 900))
+    own_summary = clean_text(story.get("summary", ""), 900)
+    own_summary = re.sub(r"^arXiv:[\d.]+v\d+ Announce Type: \w+ Abstract:\s*", "", own_summary)
+    summary = _enrich(story, own_summary) if enrich else own_summary
     summary = re.sub(r"^arXiv:[\d.]+v\d+ Announce Type: \w+ Abstract:\s*", "", summary)
     category, emoji = classify(title, summary)
     sentences = _sentences(summary)
@@ -235,9 +274,10 @@ def story_card(story):
         subtitle = subtitle[:260].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     if not subtitle.strip(". "):
         subtitle = title + "."
-    stats = extract_stats(title, summary)
+    # Stats ONLY from this story's own title+summary, never enriched text.
+    stats = extract_stats(title, own_summary)
     # Fill remaining stat slots with non-numeric facts (never invented numbers)
-    fillers = _title_cards(title, category, summary)
+    fillers = _title_cards(title, category, own_summary)
     for filler in fillers:
         if len(stats) >= 3:
             break
@@ -255,7 +295,9 @@ def story_card(story):
             text = subtitle
         else:
             text = f"{title} — via {story.get('source','the source')}."
-        details.append((emoji, detail_titles[i], clean_text(text, 132)))
+        details.append((emoji, detail_titles[i],
+                        re.sub(r"\s+\$?[\d][\d,.]*\s*\u2026?$", "",
+                               clean_text(text, 132))))
     chips = [f"{emoji} {category.title()}",
              f"📰 {_short(story.get('source', 'Source'), 22)}",
              f"📅 {(story.get('published') or '')[:10] or 'Last 72 hrs'}"]
@@ -265,9 +307,69 @@ def story_card(story):
         "headline": headline_html(title),
         "subtitle": subtitle,
         "stats": stats[:3], "chips": chips, "details": details,
-        "why": _WHY.get(category, _WHY["AI NEWS"]),
+        "why": _why_for(title, category),
         "source_footer": f"{domain} · {story.get('source', 'Source')}",
         "title": title,
         "slug": re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:42] or "story",
     }
     return _qwen_polish(story, card)
+
+
+_JUNK_MARKERS = re.compile(
+    r"opens?\s+in\s+(?:a\s+)?new\s+(?:window|tab)|read more|subscribe now|"
+    r"share this|advertisement|sponsored content|related articles|"
+    r"cookie (?:policy|settings)|skip to (?:main )?content", re.I)
+
+
+def _norm_numbers(text):
+    return {n.replace("billion", "b").replace("million", "m")
+            .replace("trillion", "t").rstrip("+")
+            for n in _numbers_in(text)}
+
+
+def validate_card(story, card):
+    """QA: no scrape junk; every number must come from THIS story's
+    own title+summary (no cross-story contamination)."""
+    errors = []
+    texts = [card.get("headline", ""), card.get("subtitle", ""),
+             card.get("why", "")]
+    texts += [f"{b} {l}" for b, l in card.get("stats", [])]
+    texts += [d[2] for d in card.get("details", [])]
+    for t in texts:
+        if _JUNK_MARKERS.search(re.sub(r"<[^>]+>", " ", str(t))):
+            errors.append(f"scrape junk in card text: {str(t)[:60]}")
+    own = _norm_numbers(f"{story.get('title','')} {story.get('summary','')}")
+    shown = _norm_numbers(" ".join(re.sub(r"<[^>]+>", "", str(t)) for t in texts))
+    foreign = {n for n in shown - own
+               if any(c.isdigit() for c in n)
+               and not re.fullmatch(r"20\d\d", n)}
+    if foreign:
+        errors.append(f"numbers not in own story: {sorted(foreign)}")
+    return errors
+
+
+def build_card_with_qa(story):
+    """Loop-back fix: build -> validate -> rebuild without enrichment
+    -> sanitize -> re-validate. Never return a bad card silently."""
+    card = story_card(story)
+    errors = validate_card(story, card)
+    if not errors:
+        return card
+    print(f"card QA failed for {story.get('title','')[:50]}: {errors}; "
+          "looping back without enrichment")
+    card = story_card(story, enrich=False)
+    errors = validate_card(story, card)
+    if errors:
+        own = _norm_numbers(f"{story.get('title','')} {story.get('summary','')}")
+        card["stats"] = [(b, l) for b, l in card["stats"]
+                         if not (_norm_numbers(b) - own)]
+        card["subtitle"] = clean_text(story.get("title", ""), 260) + "."
+        card["details"] = [(card["emoji"], t,
+                            clean_text(story.get("title", ""), 132))
+                           for _, t, _ in card["details"]]
+        card["why"] = _why_for(clean_text(story.get("title", "")),
+                               card["category"])
+        errors = validate_card(story, card)
+    if errors:
+        raise ValueError(f"card QA still failing after loop-back: {errors}")
+    return card
