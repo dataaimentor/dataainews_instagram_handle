@@ -92,7 +92,7 @@ jobs:
             echo "No evening reel changes to commit."
           else
             git commit -m "chore: publish evening reel bundle [skip ci]"
-            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done origin HEAD:main
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
           fi
       - name: Upload run summary
         if: always()
