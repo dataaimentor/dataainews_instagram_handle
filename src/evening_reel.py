@@ -488,6 +488,15 @@ def generate_evening_package(stories, out_root="published-reels",
     if voice_path is None:
         from .voice_generator import generate_voice
         voice_path = generate_voice(script, package_dir)
+    # Soft ducked music bed + scene SFX (all reels), optional/never fatal.
+    audio_info = {}
+    try:
+        from .reel_audio import dress_reel_audio
+        scene_texts = [script] + [f"{c['headline']} {c['why']}" for c in cards]
+        voice_path, audio_info = dress_reel_audio(
+            voice_path, package_dir, scene_texts, seed=len(date_str))
+    except Exception as exc:
+        print("reel audio dressing skipped:", repr(exc))
     mp4_path = os.path.join(package_dir, "reel.mp4")
     duration = render_video(scene_paths, script, voice_path, mp4_path,
                             os.path.join(package_dir, "captions.ass"))
@@ -510,7 +519,7 @@ def generate_evening_package(stories, out_root="published-reels",
         "date_ist": date_str, "slot": "evening-18:00-IST",
         "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
         "keyword": KEYWORD, "duration_seconds": round(duration, 1),
-        "selection": selection_info or {}, "qa": qa,
+        "selection": selection_info or {}, "qa": qa, "audio": audio_info,
         "stories": [
             {"n": i + 1, "category": card["category"],
              "subject": clean_text(story.get("title", ""), 300),
