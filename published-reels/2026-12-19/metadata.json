@@ -3,9 +3,9 @@
   "slot": "evening-18:00-IST",
   "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
   "keyword": "SOURCES",
-  "duration_seconds": 42.2,
+  "duration_seconds": 40.1,
   "selection": {
-    "window_hours": 96.0,
+    "window_hours": 120.0,
     "reused": [],
     "fresh": 8
   },
@@ -23,10 +23,10 @@
       {
         "scene": 0,
         "at_seconds": 0.15,
-        "asset_id": "synth-suspense-drone",
-        "file": "assets/audio/suspense/drone.wav",
-        "category": "suspense",
-        "emotion": "suspense",
+        "asset_id": "synth-anime-hype-level-up",
+        "file": "assets/audio/anime-hype/level-up.wav",
+        "category": "anime-hype",
+        "emotion": "technology",
         "intensity": 1,
         "volume": 0.13,
         "licence": "CC0",
@@ -37,12 +37,12 @@
       {
         "scene": 1,
         "at_seconds": 6.15,
-        "asset_id": "synth-breaking-news-alert",
-        "file": "assets/audio/breaking-news/alert.wav",
-        "category": "breaking-news",
-        "emotion": "serious",
-        "intensity": 3,
-        "volume": 0.19,
+        "asset_id": "synth-funny-reactions-kazoo",
+        "file": "assets/audio/funny-reactions/kazoo.wav",
+        "category": "funny-reactions",
+        "emotion": "funny",
+        "intensity": 1,
+        "volume": 0.13,
         "licence": "CC0",
         "attribution_required": false,
         "creator": "Data AI News (synth)",
@@ -51,9 +51,9 @@
       {
         "scene": 2,
         "at_seconds": 12.15,
-        "asset_id": "synth-technology-data",
-        "file": "assets/audio/technology/data.wav",
-        "category": "technology",
+        "asset_id": "synth-anime-hype-power-up",
+        "file": "assets/audio/anime-hype/power-up.wav",
+        "category": "anime-hype",
         "emotion": "technology",
         "intensity": 1,
         "volume": 0.13,
@@ -65,36 +65,8 @@
       {
         "scene": 3,
         "at_seconds": 18.15,
-        "asset_id": "synth-breaking-news-ticker",
-        "file": "assets/audio/breaking-news/ticker.wav",
-        "category": "breaking-news",
-        "emotion": "serious",
-        "intensity": 3,
-        "volume": 0.19,
-        "licence": "CC0",
-        "attribution_required": false,
-        "creator": "Data AI News (synth)",
-        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
-      },
-      {
-        "scene": 4,
-        "at_seconds": 24.15,
-        "asset_id": "synth-breaking-news-siren-soft",
-        "file": "assets/audio/breaking-news/siren-soft.wav",
-        "category": "breaking-news",
-        "emotion": "serious",
-        "intensity": 3,
-        "volume": 0.19,
-        "licence": "CC0",
-        "attribution_required": false,
-        "creator": "Data AI News (synth)",
-        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
-      },
-      {
-        "scene": 5,
-        "at_seconds": 30.15,
-        "asset_id": "synth-funny-reactions-boing",
-        "file": "assets/audio/funny-reactions/boing.wav",
+        "asset_id": "synth-funny-reactions-pop",
+        "file": "assets/audio/funny-reactions/pop.wav",
         "category": "funny-reactions",
         "emotion": "funny",
         "intensity": 1,
@@ -105,11 +77,39 @@
         "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
       },
       {
+        "scene": 4,
+        "at_seconds": 24.15,
+        "asset_id": "synth-anime-hype-nova",
+        "file": "assets/audio/anime-hype/nova.wav",
+        "category": "anime-hype",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 5,
+        "at_seconds": 30.15,
+        "asset_id": "synth-anime-hype-surge",
+        "file": "assets/audio/anime-hype/surge.wav",
+        "category": "anime-hype",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
         "scene": 6,
         "at_seconds": 36.15,
-        "asset_id": "synth-technology-robot",
-        "file": "assets/audio/technology/robot.wav",
-        "category": "technology",
+        "asset_id": "synth-anime-hype-charge",
+        "file": "assets/audio/anime-hype/charge.wav",
+        "category": "anime-hype",
         "emotion": "technology",
         "intensity": 1,
         "volume": 0.13,
@@ -121,8 +121,8 @@
       {
         "scene": 7,
         "at_seconds": 42.15,
-        "asset_id": "synth-anime-hype-sparkle",
-        "file": "assets/audio/anime-hype/sparkle.wav",
+        "asset_id": "synth-anime-hype-burst",
+        "file": "assets/audio/anime-hype/burst.wav",
         "category": "anime-hype",
         "emotion": "technology",
         "intensity": 1,
@@ -135,10 +135,10 @@
       {
         "scene": 8,
         "at_seconds": 48.15,
-        "asset_id": "synth-funny-reactions-bonk",
-        "file": "assets/audio/funny-reactions/bonk.wav",
-        "category": "funny-reactions",
-        "emotion": "funny",
+        "asset_id": "synth-anime-hype-shine",
+        "file": "assets/audio/anime-hype/shine.wav",
+        "category": "anime-hype",
+        "emotion": "technology",
         "intensity": 1,
         "volume": 0.13,
         "licence": "CC0",
@@ -153,81 +153,81 @@
     {
       "n": 1,
       "category": "POLICY",
-      "subject": "Nvidia’s board told to testify publicly about chip smuggling next year",
+      "subject": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+        "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/"
       ]
     },
     {
       "n": 2,
       "category": "AGENT",
-      "subject": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
-      "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-17",
+      "subject": "Is insurance the answer?",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-14",
       "sources": [
-        "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
+        "https://openai.com/index/is-insurance-the-answer"
       ]
     },
     {
       "n": 3,
-      "category": "POLICY",
-      "subject": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+      "category": "MODEL",
+      "subject": "How Higgsfield built a fast-growing business around AI video",
       "publisher": "TechCrunch AI",
       "publication_date": "2026-12-17",
       "sources": [
-        "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/"
+        "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/"
       ]
     },
     {
       "n": 4,
-      "category": "SECURITY",
-      "subject": "Dynamic Weird Machine Programming",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-15",
+      "category": "AGENT",
+      "subject": "What Should Companies Invest in When AI Models Keep Getting Better?",
+      "publisher": "NVIDIA Blog",
+      "publication_date": "2026-12-14",
       "sources": [
-        "https://openai.com/index/dynamic-weird-machine-programming"
+        "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/"
       ]
     },
     {
       "n": 5,
-      "category": "MODEL",
-      "subject": "The judgement bubble",
-      "publisher": "OpenAI News",
-      "publication_date": "2026-12-15",
+      "category": "AGENT",
+      "subject": "The path from AI spend to AI value runs through your infrastructure",
+      "publisher": "Microsoft Azure Blog",
+      "publication_date": "2026-12-14",
       "sources": [
-        "https://openai.com/index/the-judgement-bubble"
+        "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/"
       ]
     },
     {
       "n": 6,
-      "category": "AGENT",
-      "subject": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
-      "publisher": "AWS Machine Learning Blog",
+      "category": "MODEL",
+      "subject": "Building Robust and Domain-Adapted Tabular Foundation Models",
+      "publisher": "Hugging Face Blog",
       "publication_date": "2026-12-15",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/"
+        "https://huggingface.co/blog/ibm-research/rad-tfm"
       ]
     },
     {
       "n": 7,
-      "category": "POLICY",
-      "subject": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
-      "publisher": "AWS Machine Learning Blog",
+      "category": "MODEL",
+      "subject": "How Meesho lets AI clear low-risk pull requests",
+      "publisher": "OpenAI News",
       "publication_date": "2026-12-15",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
+        "https://openai.com/business/customer-stories/meesho-code-review-codex"
       ]
     },
     {
       "n": 8,
-      "category": "AI NEWS",
-      "subject": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-      "publisher": "Hugging Face Blog",
+      "category": "AGENT",
+      "subject": "AI use is accelerating. So is the gap between companies.",
+      "publisher": "OpenAI News",
       "publication_date": "2026-12-15",
       "sources": [
-        "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+        "https://openai.com/index/enterprise-ai-in-2027"
       ]
     }
   ]

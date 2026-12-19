@@ -3,14 +3,14 @@
 🌆 Evening Brief | 19 December 2026
 8 Data + AI stories in 60 seconds:
 
-⚖️ Nvidia’s board told to testify publicly about chip smuggling next year
-🕹️ Pocket says it has sold 600K devices as it preps to launch an agent for work automation — $200M
-⚖️ Frontier labs aren’t opening up AI chatbots for user safety testing
-🔐 Dynamic Weird Machine Programming
-🧠 The judgement bubble
-🕹️ When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick
-⚖️ Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore
-🚀 Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation — 8GB
+⚖️ Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’
+🕹️ Is insurance the answer?
+🧠 How Higgsfield built a fast-growing business around AI video
+🕹️ What Should Companies Invest in When AI Models Keep Getting Better?
+🕹️ The path from AI spend to AI value runs through your infrastructure
+🧠 Building Robust and Domain-Adapted Tabular Foundation Models
+🧠 How Meesho lets AI clear low-risk pull requests
+🕹️ AI use is accelerating. So is the gap between companies.
 
 Which story changes your STACK? Comment the number 👇
 Save this and share it with a teammate who missed the news.

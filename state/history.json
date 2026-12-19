@@ -104,7 +104,15 @@
     "https://openai.com/index/the-judgement-bubble",
     "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/",
     "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
-    "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+    "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+    "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
+    "https://openai.com/index/is-insurance-the-answer",
+    "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+    "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+    "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/",
+    "https://huggingface.co/blog/ibm-research/rad-tfm",
+    "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "https://openai.com/index/enterprise-ai-in-2027"
   ],
   "packages": [
     {
@@ -292,6 +300,20 @@
         "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
         "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "reel",
+      "links": [
+        "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
+        "https://openai.com/index/is-insurance-the-answer",
+        "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+        "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+        "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/",
+        "https://huggingface.co/blog/ibm-research/rad-tfm",
+        "https://openai.com/business/customer-stories/meesho-code-review-codex",
+        "https://openai.com/index/enterprise-ai-in-2027"
+      ]
     }
   ],
   "used_titles": [
@@ -351,6 +373,14 @@
     "The judgement bubble",
     "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
     "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
-    "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation"
+    "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+    "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
+    "Is insurance the answer?",
+    "How Higgsfield built a fast-growing business around AI video",
+    "What Should Companies Invest in When AI Models Keep Getting Better?",
+    "The path from AI spend to AI value runs through your infrastructure",
+    "Building Robust and Domain-Adapted Tabular Foundation Models",
+    "How Meesho lets AI clear low-risk pull requests",
+    "AI use is accelerating. So is the gap between companies."
   ]
 }
