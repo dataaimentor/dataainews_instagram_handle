@@ -21,10 +21,21 @@ def normalize_link(link):
     return re.sub(r"[?#].*$", "", str(link or "")).rstrip("/").lower()
 
 
+_JUNK_RE = re.compile(
+    r"\(?\s*opens?\s+in\s+(?:a\s+)?new\s+(?:window|tab)\s*\)?"
+    r"|\b(?:read more|continue reading|subscribe(?: now)?|sign up for[^.]*|"
+    r"share this (?:article|story|post)|advertisement|sponsored content|"
+    r"related (?:articles?|stories)|cookie (?:policy|settings)|"
+    r"skip to (?:main )?content|all rights reserved)\b\.?",
+    re.IGNORECASE)
+
+
 def clean_text(text, limit=None):
     text = _html.unescape(str(text or ""))
     text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
+    text = _JUNK_RE.sub(" ", text)
+    text = re.sub(r"\s+([.,;:!?])", r"\1", text)
+    text = re.sub(r"\s+", " ", text).strip().lstrip(". ")
     if limit and len(text) > limit:
         cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
         text = cut + "…"

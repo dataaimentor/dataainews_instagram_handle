@@ -7,13 +7,6 @@
       "date": "2026-12-18",
       "note": "Published 2026-12-18 via Instagram connector (Agents, models, SUITS.); seeded so Meta API auto-post never duplicates it."
     },
-    "2026-12-19:carousel": {
-      "media_id": "18124500883988077",
-      "permalink": "https://www.instagram.com/p/DhG_Z4TFDkX/",
-      "kind": "carousel",
-      "date": "2026-12-19",
-      "note": "Published 2026-12-19 via Meta API (Agents, billions, SIGNALS.); media_publish returned HTTP 403 after publishing, seeded so scheduled auto-post never duplicates it."
-    },
     "2026-12-19:reel:manual": {
       "media_id": "17940873612421613",
       "permalink": "https://www.instagram.com/reel/DhHKQfpIhqs/",

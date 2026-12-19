@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 from .caption_generator import build_carousel_caption, clean_text, normalize_link
 from .render_carousel import render_carousel
-from .story_cards import story_card
+from .story_cards import build_card_with_qa, story_card
 
 IST = timezone(timedelta(hours=5, minutes=30))
 STORIES_PER_POST = 8
@@ -303,7 +303,7 @@ def generate_package(stories, out_root="published", date_str=None, brand=None):
     for stale in os.listdir(package_dir):
         if stale.endswith(".jpg"):
             os.remove(os.path.join(package_dir, stale))
-    cards = [story_card(s) for s in stories]
+    cards = [build_card_with_qa(s) for s in stories]
     title_plain, title_html = cover_title(cards)
     subtitle = ("8 Data + AI moves from the last 72 hrs — "
                 + ", ".join(" ".join(clean_text(s["title"]).split()[:4])
