@@ -2,9 +2,9 @@ name: Publish Data AI News to Instagram (gated)
 
 # Publishing is OFF by default. A real post requires BOTH:
 #   1. Repository variable AUTO_PUBLISH = true
-#   2. Manual dispatch with dry_run = false (scheduled runs stay dry
-#      unless AUTO_PUBLISH=true; carousel at 09:00 IST and Evening
-#      Brief reel at 18:00 IST)
+#   2. Manual dispatch with dry_run = false (manual fallback/retry only; scheduled publishing
+#      now happens in generate-carousel.yml ~09:00 IST and
+#      generate-reels.yml ~18:00 IST; this workflow has no schedule)
 # plus secrets IG_USER_ID and IG_ACCESS_TOKEN.
 # Idempotency state in state/publish_state.json prevents double-posts.
 
@@ -36,9 +36,6 @@ on:
         description: "Dry run (build payloads, post nothing)"
         type: boolean
         default: true
-  schedule:
-    - cron: "30 3 * * *" # 09:00 Asia/Kolkata (UTC+5:30), carousel
-    - cron: "30 12 * * *" # 18:00 Asia/Kolkata (UTC+5:30), Evening Brief reel
 
 permissions:
   contents: write
