@@ -18,6 +18,11 @@ from .caption_generator import normalize_link
 FRESHNESS_WINDOW = timedelta(hours=72)
 
 
+def normalize_title(title):
+    import re
+    return re.sub(r"[^a-z0-9]+", " ", str(title or "").lower()).strip()
+
+
 def parse_published(value):
     if not value:
         return None
@@ -47,18 +52,23 @@ def _keywords(path="config/topics.yaml"):
 
 
 def rank_items(items, limit=5, now=None, exclude_links=None,
-               keywords=None, freshness_window=FRESHNESS_WINDOW):
+               keywords=None, freshness_window=FRESHNESS_WINDOW,
+               max_per_source=2, exclude_titles=None):
     now = now or datetime.now(timezone.utc)
     keywords = _keywords() if keywords is None else [k.lower() for k in keywords]
     excluded = {normalize_link(u) for u in (exclude_links or [])}
-    seen, ranked = set(), []
+    excluded_titles = {normalize_title(t) for t in (exclude_titles or [])}
+    seen, seen_titles, ranked = set(), set(), []
     for item in items:
         if not item.get("title") or not item.get("link"):
             continue
         key = normalize_link(item["link"])
-        if key in seen or key in excluded:
+        title_key = normalize_title(item["title"])
+        if key in seen or key in excluded or title_key in seen_titles \
+                or title_key in excluded_titles:
             continue
         seen.add(key)
+        seen_titles.add(title_key)
         if not is_fresh(item, now=now, window=freshness_window):
             continue
         hay = (item["title"] + " " + item.get("summary", "")).lower()
@@ -78,7 +88,7 @@ def rank_items(items, limit=5, now=None, exclude_links=None,
     selected, per_source = [], {}
     for _, _, item in ranked:
         source = item.get("source", "")
-        if per_source.get(source, 0) >= 2:
+        if max_per_source and per_source.get(source, 0) >= max_per_source:
             continue
         per_source[source] = per_source.get(source, 0) + 1
         selected.append(item)

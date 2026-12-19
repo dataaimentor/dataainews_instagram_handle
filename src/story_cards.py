@@ -80,7 +80,7 @@ def extract_stats(title, summary, limit=3):
         seen.add(big.lower())
         tail = text[match.end():match.end() + 90]
         label = re.split(r"[.,;:—\-–()]", tail)[0].strip()
-        label = " ".join(label.split()[:6])
+        label = " ".join(label.split()[:6])[:44].rsplit(" ", 1)[0] if len(" ".join(label.split()[:6])) > 44 else " ".join(label.split()[:6])
         if len(label) < 4:
             head = text[max(0, match.start() - 60):match.start()]
             label = " ".join(re.split(r"[.,;:]", head)[-1].split()[-5:])
@@ -192,20 +192,28 @@ def _enrich(story, summary):
         return summary
 
 
-def _title_cards(title, category):
+def _short(text, limit):
+    """Word-boundary shorten without a dangling ellipsis in stat cards."""
+    words = " ".join(str(text or "").split()).split()
+    while words and len(" ".join(words)) > limit:
+        words.pop()
+    return " ".join(words)
+
+
+def _title_cards(title, category, summary=""):
     """Meaningful non-numeric cards from title: product/feature/category."""
     cards = []
     # Capitalised product phrases (e.g. Gemini Live, Paddock PRO, AWS Quick)
-    for phrase in re.findall(r"\b(?:[A-Z][A-Za-z0-9]+|[A-Z]{2,})(?:\s+(?:[A-Z][A-Za-z0-9]+|[A-Z]{2,}|\d[\w.]*)){0,2}", title):
+    for phrase in re.findall(r"\b(?:[A-Z][A-Za-z0-9]+|[A-Z]{2,})(?:\s+(?:[A-Z][A-Za-z0-9]+|[A-Z]{2,}|\d[\w.]*)){0,2}", title + ". " + summary):
         phrase = phrase.strip()
         if len(phrase) > 3 and phrase.lower() not in {"how","the","from","with","your"} and not (title.startswith(phrase) and " " not in phrase):
-            cards.append((phrase[:22], "in focus"))
+            cards.append((_short(phrase, 18), "in focus"))
     # Title segments around colon/dash as feature cards
     for seg in re.split(r"[:\u2014-]", title):
         words = [w for w in seg.split() if w.lower() not in
                  {"how","the","a","an","to","for","of","with","your","on","in","and"}]
         if len(words) >= 2:
-            cards.append((" ".join(words[:3])[:22], "the story"))
+            cards.append((_short(" ".join(words[:3]), 18), "the story"))
     cards.append((category.title(), "story category"))
     seen, out = set(), []
     for big, label in cards:
@@ -229,11 +237,13 @@ def story_card(story):
         subtitle = title + "."
     stats = extract_stats(title, summary)
     # Fill remaining stat slots with non-numeric facts (never invented numbers)
-    fillers = _title_cards(title, category)
+    fillers = _title_cards(title, category, summary)
     for filler in fillers:
         if len(stats) >= 3:
             break
-        if filler[0] and filler[0] not in [s[0] for s in stats]:
+        existing = [s[0].lower().rstrip("…") for s in stats]
+        cand = filler[0].lower().rstrip("…")
+        if filler[0] and not any(cand in e or e in cand for e in existing):
             stats.append(filler)
     detail_titles = ["The story", "The detail", "The context"]
     pool = [s for s in sentences if s not in subtitle] or sentences
@@ -245,9 +255,9 @@ def story_card(story):
             text = subtitle
         else:
             text = f"{title} — via {story.get('source','the source')}."
-        details.append((emoji, detail_titles[i], clean_text(text, 170)))
+        details.append((emoji, detail_titles[i], clean_text(text, 132)))
     chips = [f"{emoji} {category.title()}",
-             f"📰 {story.get('source', 'Source')[:26]}",
+             f"📰 {_short(story.get('source', 'Source'), 22)}",
              f"📅 {(story.get('published') or '')[:10] or 'Last 72 hrs'}"]
     domain = re.sub(r"^https?://(www\.)?", "", story.get("link", "")).split("/")[0]
     card = {
