@@ -51,13 +51,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python scripts/generate_viral_reel.py --slot "${{ steps.slot.outputs.slot }}" --force
       - name: Commit package + history
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add published-viral state/history.json state/audio_history.json
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "Data AI News viral package ${{ steps.slot.outputs.slot }}"
-          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
+        run: bash scripts/commit_and_push.sh "Data AI News viral package" published-viral state/history.json state/audio_history.json
       - name: Publish viral reel to Instagram
         if: github.event_name == 'schedule' || inputs.publish
         env:
@@ -70,10 +64,4 @@ jobs:
             --date "$(TZ=Asia/Kolkata date +%F)" --no-dry-run
       - name: Commit publish state
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/publish_state.json
-          if git diff --cached --quiet; then echo "no state change"; exit 0; fi
-          git commit -m "Publish viral reel: record publish state"
-          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
+        run: bash scripts/commit_and_push.sh "Publish viral reel: record publish state" state/publish_state.json
