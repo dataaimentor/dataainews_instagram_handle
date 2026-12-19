@@ -1,0 +1,32 @@
+{
+  "date_ist": "2026-12-19",
+  "slot": "viral-13",
+  "label": "BREAKING",
+  "format": "Viral Breaking: 1 story, 4 scenes, 1080x1920, original CSS visuals, voiceover + captions",
+  "keyword": "SOURCES",
+  "duration_seconds": 28.4,
+  "selection": {
+    "window_hours": 48,
+    "reused": false,
+    "score": 16.3
+  },
+  "qa": {
+    "attempts": 1,
+    "scale": 1.0,
+    "overflow": 0,
+    "overflow_fixed": true
+  },
+  "interpretation": false,
+  "stories": [
+    {
+      "n": 1,
+      "category": "BREAKING",
+      "subject": "ChatGPT’s Skydive voice control is now on Windows",
+      "publisher": "The Verge",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+      ]
+    }
+  ]
+}

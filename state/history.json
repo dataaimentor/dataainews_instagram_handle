@@ -87,7 +87,8 @@
     "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
     "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
     "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
-    "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
+    "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+    "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
   ],
   "packages": [
     {
@@ -240,6 +241,13 @@
         "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
         "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "viral-13",
+      "links": [
+        "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+      ]
     }
   ],
   "used_titles": [
@@ -282,6 +290,7 @@
     "How GitHub Copilot Fusion can save energy on coding agent tasks",
     "Gemini Decision 2: A frontier decision model",
     "The Download: The internet’s bot takeover and introducing AI @ Work",
-    "Bots have taken over the internet. The data confirms it"
+    "Bots have taken over the internet. The data confirms it",
+    "ChatGPT’s Skydive voice control is now on Windows"
   ]
 }
