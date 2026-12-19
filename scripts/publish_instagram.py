@@ -41,7 +41,21 @@ def main(argv=None):
         image_urls = carousel_media_urls(date_str, slides)
         caption_file = args.caption_file or str(package_dir / "caption.txt")
     else:
-        caption_file = args.caption_file
+        # Auto-discover committed evening-reel package; explicit
+        # --video-url/--cover-url/--caption-file still win.
+        package_dir = Path("published-reels") / date_str
+        if args.video_url is None and (package_dir / "reel.mp4").exists():
+            from src.evening_reel import reel_media_urls
+            args.video_url, auto_cover = reel_media_urls(date_str)
+            if args.cover_url is None and (package_dir / "cover.jpg").exists():
+                args.cover_url = auto_cover
+        caption_file = args.caption_file or (
+            str(package_dir / "caption.txt")
+            if (package_dir / "caption.txt").exists() else None)
+        if not args.video_url:
+            print(f"No reel package for {date_str} at {package_dir} and "
+                  "no --video-url; nothing to publish.")
+            return 0
     caption = ""
     if caption_file and os.path.exists(caption_file):
         caption = open(caption_file, encoding="utf-8").read().strip()
