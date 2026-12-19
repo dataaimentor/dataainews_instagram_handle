@@ -8,10 +8,12 @@
       "note": "Published 2026-12-18 via Instagram connector (Agents, models, SUITS.); seeded so Meta API auto-post never duplicates it."
     },
     "2026-12-19:reel:manual": {
-      "media_id": "17940873612421613",
-      "permalink": "https://www.instagram.com/reel/DhHKQfpIhqs/",
+      "media_id": "18117648038174235",
+      "permalink": "https://www.instagram.com/reel/DhHwBQdNI1T/",
       "kind": "reel",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "slot": "manual",
+      "note": "Evening-format reel published manually 2026-12-19 (run 50456986673); bundle/state push lost to state/history.json rebase conflict, seeded here. Key is :manual so the 17:50 IST scheduled evening slot still posts fresh."
     },
     "2026-12-19:carousel": {
       "media_id": "18121671911162599",
