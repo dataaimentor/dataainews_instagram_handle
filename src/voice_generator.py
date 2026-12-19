@@ -2,7 +2,7 @@
 
 Kokoro-82M via kokoro-onnx (Apache-2.0) is the voice: model files
 kokoro-v1.0.onnx + voices-v1.0.bin from thewh1teagle/kokoro-onnx releases,
-voice am_michael (guides' primary), speed 1.02. The old torch `kokoro`
+voice am_michael (guides' primary), speed 1.2. The old torch `kokoro`
 package broke in Actions (torch.jit has no attribute 'script') and every
 reel fell back to robotic espeak-ng; kokoro-onnx needs no torch.
 
@@ -24,7 +24,7 @@ import soundfile as sf
 
 SR = 24000
 VOICE = os.getenv("KOKORO_VOICE", "am_michael")
-SPEED = float(os.getenv("KOKORO_SPEED", "1.02"))
+SPEED = float(os.getenv("KOKORO_SPEED", "1.2"))
 
 KOKORO_DIR = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "kokoro"))
 KOKORO_BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
