@@ -9,6 +9,10 @@ Safety contract:
   container is created.
 * Dry-run builds and returns the exact payloads without network writes
   (URL verification can be injected/mocked in tests).
+* Meta can publish and *then* return an error from media_publish
+  (observed 2026-12-19: HTTP 403, post live). On a media_publish
+  failure we verify recent media by caption before giving up, so a
+  live post is recorded in state instead of duplicated by a retry.
 """
 import json
 import os
@@ -89,6 +93,16 @@ def verify_media_url(url, session=None, timeout=20):
         return False
 
 
+class GraphAPIError(RuntimeError):
+    """Graph API failure carrying Meta's error body (token redacted)."""
+
+    def __init__(self, status_code, body, path=""):
+        self.status_code = status_code
+        self.body = body
+        super().__init__(
+            f"Graph API {path} failed HTTP {status_code}: {body}")
+
+
 class GraphPublisher:
     def __init__(self, ig_user_id, access_token, session=None,
                  base=GRAPH_BASE, sleep=time.sleep):
@@ -98,19 +112,25 @@ class GraphPublisher:
         self.base = base.rstrip("/")
         self.sleep = sleep
 
+    def _check(self, response, path):
+        if response.status_code >= 400:
+            body = (getattr(response, "text", "") or "")[:2000]
+            if self.access_token:
+                body = body.replace(self.access_token, "***")
+            raise GraphAPIError(response.status_code, body, path)
+        return response.json()
+
     def _post(self, path, payload):
         data = dict(payload)
         data["access_token"] = self.access_token
         response = self.session.post(f"{self.base}/{path}", data=data, timeout=60)
-        response.raise_for_status()
-        return response.json()
+        return self._check(response, path)
 
     def _get(self, path, params):
         query = dict(params)
         query["access_token"] = self.access_token
         response = self.session.get(f"{self.base}/{path}", params=query, timeout=60)
-        response.raise_for_status()
-        return response.json()
+        return self._check(response, path)
 
     def create_container(self, payload):
         result = self._post(f"{self.ig_user_id}/media", payload)
@@ -126,15 +146,52 @@ class GraphPublisher:
             if code == "FINISHED":
                 return True
             if code in ("ERROR", "EXPIRED"):
-                raise RuntimeError(f"Container {container_id} status {code}")
+                raise RuntimeError(
+                    f"Container {container_id} status {code}: {status}")
             self.sleep(delay)
         raise RuntimeError(f"Container {container_id} not FINISHED in time")
 
-    def publish_container(self, container_id):
-        result = self._post(f"{self.ig_user_id}/media_publish",
-                            {"creation_id": container_id})
+    def find_recent_media(self, caption, attempts=3, delay=5):
+        """Return (media_id, permalink) if a recent post matches caption.
+
+        Used after a media_publish error: Meta sometimes publishes and
+        still returns an error, so absence of a success response is not
+        proof nothing posted. Matches on the caption head, which is
+        unique per day (date + hook).
+        """
+        needle = " ".join((caption or "").split())[:100]
+        if not needle:
+            return None
+        for attempt in range(attempts):
+            try:
+                result = self._get(f"{self.ig_user_id}/media", {
+                    "fields": "id,permalink,caption,timestamp", "limit": 5})
+            except Exception:
+                result = {}
+            for item in result.get("data", []) or []:
+                theirs = " ".join((item.get("caption") or "").split())
+                if theirs[:100] == needle or needle in theirs:
+                    return item.get("id", ""), item.get("permalink", "")
+            if attempt + 1 < attempts:
+                self.sleep(delay)
+        return None
+
+    def publish_container(self, container_id, caption=None):
+        try:
+            result = self._post(f"{self.ig_user_id}/media_publish",
+                                {"creation_id": container_id})
+        except Exception:
+            recovered = self.find_recent_media(caption)
+            if recovered and recovered[0]:
+                print("media_publish errored but post is live; "
+                      f"recording {recovered[1] or recovered[0]}")
+                return recovered
+            raise
         media_id = result.get("id")
         if not media_id:
+            recovered = self.find_recent_media(caption)
+            if recovered and recovered[0]:
+                return recovered
             raise RuntimeError(f"Publish returned no media id: {result}")
         permalink = ""
         try:
@@ -147,19 +204,21 @@ class GraphPublisher:
     def publish_carousel(self, image_urls, caption):
         child_ids = [self.create_container(
             {"image_url": url, "is_carousel_item": "true"}) for url in image_urls]
+        for child_id in child_ids:
+            self.wait_until_finished(child_id, attempts=12, delay=5)
         parent_id = self.create_container({
             "media_type": "CAROUSEL",
             "caption": caption,
             "children": ",".join(child_ids),
         })
-        self.wait_until_finished(parent_id, attempts=12, delay=5)
-        return self.publish_container(parent_id)
+        self.wait_until_finished(parent_id, attempts=24, delay=5)
+        return self.publish_container(parent_id, caption=caption)
 
     def publish_reel(self, video_url, caption, cover_url=None):
         payload = build_reel_payload(video_url, caption, cover_url)["container"]
         container_id = self.create_container(payload)
         self.wait_until_finished(container_id)
-        return self.publish_container(container_id)
+        return self.publish_container(container_id, caption=caption)
 
 
 def publish(kind, date_str, caption, image_urls=None, video_url=None,
