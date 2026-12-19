@@ -88,17 +88,7 @@ jobs:
           retention-days: 14
       - name: Commit evening reel bundle and history
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d published-reels ]; then git add published-reels/; fi
-          git add state/history.json || true
-          if git diff --cached --quiet; then
-            echo "No evening reel changes to commit."
-          else
-            git commit -m "chore: publish evening reel bundle [skip ci]"
-            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
-          fi
+        run: bash scripts/commit_and_push.sh "chore: publish evening reel bundle [skip ci]" published-reels/ state/history.json state/audio_history.json
       - name: Upload run summary
         if: always()
         env:
@@ -115,13 +105,4 @@ jobs:
 
       - name: Commit publish state
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/publish_state.json
-          if git diff --cached --quiet; then
-            echo "No publish state changes to commit."
-          else
-            git commit -m "Publish reel $(TZ=Asia/Kolkata date +%F): record publish state"
-            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
-          fi
+        run: bash scripts/commit_and_push.sh "Publish reel: record publish state" state/publish_state.json
