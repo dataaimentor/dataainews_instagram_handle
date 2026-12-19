@@ -73,6 +73,20 @@ def load_registry(packages_root=PACKAGES_ROOT, publish_state=None):
                 continue
             if sources:
                 registry[date_str] = {"sources": sources, "media_id": ""}
+    # Viral packages: published-viral/<date>-<slot>/sources.json,
+    # registry key "<date>-<slot>" so each slot DMs its own link.
+    viral_root = "published-viral"
+    if os.path.isdir(viral_root):
+        for name in sorted(os.listdir(viral_root)):
+            sources_path = os.path.join(viral_root, name, "sources.json")
+            if not os.path.exists(sources_path):
+                continue
+            try:
+                sources = json.load(open(sources_path, encoding="utf-8"))
+            except Exception:
+                continue
+            if sources:
+                registry[name] = {"sources": sources, "media_id": ""}
     state = publish_state if publish_state is not None \
         else load_publish_state()
     for key, record in (state.get("published") or {}).items():
@@ -80,6 +94,11 @@ def load_registry(packages_root=PACKAGES_ROOT, publish_state=None):
             date_str = key[:-len(":reel")]
             if date_str in registry:
                 registry[date_str]["media_id"] = record.get("media_id", "")
+        elif ":reel:viral-" in key:
+            date_str, slot = key.split(":reel:", 1)
+            reg_key = f"{date_str}-{slot}"
+            if reg_key in registry:
+                registry[reg_key]["media_id"] = record.get("media_id", "")
     return registry
 
 
@@ -97,14 +116,14 @@ def resolve_package(registry, media_id=None, date_str=None):
 
 
 def links_message(date_str, sources):
-    lines = [f"🔗 Original sources — Evening Brief {date_str}", ""]
+    lines = [f"🔗 Original sources — Data AI News {date_str}", ""]
     for source in sources:
         lines.append(f"{source.get('n', '')}. "
                      f"{clean_text(source.get('title', ''), 90)} "
                      f"({source.get('publisher', 'Source')})")
         lines.append(source.get("url", ""))
-    lines += ["", "Follow @dataainews — carousel 9 AM, "
-                  "evening reel 6 PM IST."]
+    lines += ["", "Follow @dataainews — carousel 9 AM, viral 1 PM + "
+                  "9 PM, evening reel 6 PM IST."]
     return "\n".join(lines)
 
 

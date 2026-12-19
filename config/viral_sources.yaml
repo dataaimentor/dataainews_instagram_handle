@@ -1,0 +1,26 @@
+# Viral-leaning tech feeds for the BREAKING slot (13:00 + 21:00 IST).
+# Every URL verified returning RSS/Atom on 2026-12-19. Fetcher skips
+# failures gracefully. Stories are rebuilt with original visuals and
+# credited; never repost another account's media.
+sources:
+  - name: The Verge
+    url: https://www.theverge.com/rss/index.xml
+    topics: [tech, viral]
+  - name: WIRED
+    url: https://www.wired.com/feed/rss
+    topics: [tech, science, viral]
+  - name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+    topics: [tech, science]
+  - name: Futurism
+    url: https://futurism.com/feed
+    topics: [AI, science, viral]
+  - name: Interesting Engineering
+    url: https://interestingengineering.com/feed
+    topics: [engineering, tech, viral]
+  - name: New Scientist
+    url: https://www.newscientist.com/feed/home/
+    topics: [science, viral]
+  - name: 404 Media
+    url: https://www.404media.co/rss/
+    topics: [tech, internet, viral]
