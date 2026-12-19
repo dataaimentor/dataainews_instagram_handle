@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Synth SFX generated on demand
+assets/audio/**/*.wav

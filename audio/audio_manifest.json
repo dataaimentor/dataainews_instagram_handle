@@ -1,0 +1,1130 @@
+{
+ "version": 1,
+ "assets": [
+  {
+   "id": "synth-funny-reactions-boing",
+   "file": "assets/audio/funny-reactions/boing.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "boing",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 1,
+   "duration_seconds": 0.45
+  },
+  {
+   "id": "synth-funny-reactions-pop",
+   "file": "assets/audio/funny-reactions/pop.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "pop",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 2,
+   "duration_seconds": 0.54
+  },
+  {
+   "id": "synth-funny-reactions-slide-whistle",
+   "file": "assets/audio/funny-reactions/slide-whistle.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "slide-whistle",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 3,
+   "duration_seconds": 0.63
+  },
+  {
+   "id": "synth-funny-reactions-wah",
+   "file": "assets/audio/funny-reactions/wah.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "wah",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 4,
+   "duration_seconds": 0.72
+  },
+  {
+   "id": "synth-funny-reactions-squeak",
+   "file": "assets/audio/funny-reactions/squeak.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "squeak",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 5,
+   "duration_seconds": 0.81
+  },
+  {
+   "id": "synth-funny-reactions-bonk",
+   "file": "assets/audio/funny-reactions/bonk.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "bonk",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 1,
+   "duration_seconds": 0.9
+  },
+  {
+   "id": "synth-funny-reactions-kazoo",
+   "file": "assets/audio/funny-reactions/kazoo.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "kazoo",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 2,
+   "duration_seconds": 0.99
+  },
+  {
+   "id": "synth-funny-reactions-spring",
+   "file": "assets/audio/funny-reactions/spring.wav",
+   "category": "funny-reactions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "funny-reactions",
+    "spring",
+    "funny"
+   ],
+   "emotion": "funny",
+   "intensity": 3,
+   "duration_seconds": 1.08
+  },
+  {
+   "id": "synth-dramatic-impacts-boom",
+   "file": "assets/audio/dramatic-impacts/boom.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "boom",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 1,
+   "duration_seconds": 0.45
+  },
+  {
+   "id": "synth-dramatic-impacts-hit",
+   "file": "assets/audio/dramatic-impacts/hit.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "hit",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 2,
+   "duration_seconds": 0.54
+  },
+  {
+   "id": "synth-dramatic-impacts-slam",
+   "file": "assets/audio/dramatic-impacts/slam.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "slam",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 3,
+   "duration_seconds": 0.63
+  },
+  {
+   "id": "synth-dramatic-impacts-thud",
+   "file": "assets/audio/dramatic-impacts/thud.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "thud",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 4,
+   "duration_seconds": 0.72
+  },
+  {
+   "id": "synth-dramatic-impacts-crash",
+   "file": "assets/audio/dramatic-impacts/crash.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "crash",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 5,
+   "duration_seconds": 0.81
+  },
+  {
+   "id": "synth-dramatic-impacts-punch",
+   "file": "assets/audio/dramatic-impacts/punch.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "punch",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 1,
+   "duration_seconds": 0.9
+  },
+  {
+   "id": "synth-dramatic-impacts-drop",
+   "file": "assets/audio/dramatic-impacts/drop.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "drop",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 2,
+   "duration_seconds": 0.99
+  },
+  {
+   "id": "synth-dramatic-impacts-quake",
+   "file": "assets/audio/dramatic-impacts/quake.wav",
+   "category": "dramatic-impacts",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "dramatic-impacts",
+    "quake",
+    "dramatic"
+   ],
+   "emotion": "dramatic",
+   "intensity": 3,
+   "duration_seconds": 1.08
+  },
+  {
+   "id": "synth-suspense-drone",
+   "file": "assets/audio/suspense/drone.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "drone",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 1,
+   "duration_seconds": 0.45
+  },
+  {
+   "id": "synth-suspense-heartbeat",
+   "file": "assets/audio/suspense/heartbeat.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "heartbeat",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 2,
+   "duration_seconds": 0.54
+  },
+  {
+   "id": "synth-suspense-riser",
+   "file": "assets/audio/suspense/riser.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "riser",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 3,
+   "duration_seconds": 0.63
+  },
+  {
+   "id": "synth-suspense-whisper-noise",
+   "file": "assets/audio/suspense/whisper-noise.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "whisper-noise",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 4,
+   "duration_seconds": 0.72
+  },
+  {
+   "id": "synth-suspense-pulse",
+   "file": "assets/audio/suspense/pulse.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "pulse",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 5,
+   "duration_seconds": 0.81
+  },
+  {
+   "id": "synth-suspense-shimmer",
+   "file": "assets/audio/suspense/shimmer.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "shimmer",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 1,
+   "duration_seconds": 0.9
+  },
+  {
+   "id": "synth-suspense-creak",
+   "file": "assets/audio/suspense/creak.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "creak",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 2,
+   "duration_seconds": 0.99
+  },
+  {
+   "id": "synth-suspense-void",
+   "file": "assets/audio/suspense/void.wav",
+   "category": "suspense",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "suspense",
+    "void",
+    "suspense"
+   ],
+   "emotion": "suspense",
+   "intensity": 3,
+   "duration_seconds": 1.08
+  },
+  {
+   "id": "synth-breaking-news-sting",
+   "file": "assets/audio/breaking-news/sting.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "sting",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 1,
+   "duration_seconds": 0.45
+  },
+  {
+   "id": "synth-breaking-news-alert",
+   "file": "assets/audio/breaking-news/alert.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "alert",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 2,
+   "duration_seconds": 0.54
+  },
+  {
+   "id": "synth-breaking-news-chime",
+   "file": "assets/audio/breaking-news/chime.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "chime",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 3,
+   "duration_seconds": 0.63
+  },
+  {
+   "id": "synth-breaking-news-ticker",
+   "file": "assets/audio/breaking-news/ticker.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "ticker",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 4,
+   "duration_seconds": 0.72
+  },
+  {
+   "id": "synth-breaking-news-horn",
+   "file": "assets/audio/breaking-news/horn.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "horn",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 5,
+   "duration_seconds": 0.81
+  },
+  {
+   "id": "synth-breaking-news-siren-soft",
+   "file": "assets/audio/breaking-news/siren-soft.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "siren-soft",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 1,
+   "duration_seconds": 0.9
+  },
+  {
+   "id": "synth-breaking-news-news-hit",
+   "file": "assets/audio/breaking-news/news-hit.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "news-hit",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 2,
+   "duration_seconds": 0.99
+  },
+  {
+   "id": "synth-breaking-news-flash",
+   "file": "assets/audio/breaking-news/flash.wav",
+   "category": "breaking-news",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "breaking-news",
+    "flash",
+    "breaking"
+   ],
+   "emotion": "breaking",
+   "intensity": 3,
+   "duration_seconds": 1.08
+  },
+  {
+   "id": "synth-transitions-whoosh",
+   "file": "assets/audio/transitions/whoosh.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "whoosh",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 1,
+   "duration_seconds": 0.45
+  },
+  {
+   "id": "synth-transitions-swoosh",
+   "file": "assets/audio/transitions/swoosh.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "swoosh",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 2,
+   "duration_seconds": 0.54
+  },
+  {
+   "id": "synth-transitions-zip",
+   "file": "assets/audio/transitions/zip.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "zip",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 3,
+   "duration_seconds": 0.63
+  },
+  {
+   "id": "synth-transitions-sweep",
+   "file": "assets/audio/transitions/sweep.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "sweep",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 4,
+   "duration_seconds": 0.72
+  },
+  {
+   "id": "synth-transitions-glide",
+   "file": "assets/audio/transitions/glide.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "glide",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 5,
+   "duration_seconds": 0.81
+  },
+  {
+   "id": "synth-transitions-rush",
+   "file": "assets/audio/transitions/rush.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "rush",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 1,
+   "duration_seconds": 0.9
+  },
+  {
+   "id": "synth-transitions-flip",
+   "file": "assets/audio/transitions/flip.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "flip",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 2,
+   "duration_seconds": 0.99
+  },
+  {
+   "id": "synth-transitions-dash",
+   "file": "assets/audio/transitions/dash.wav",
+   "category": "transitions",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "transitions",
+    "dash",
+    "neutral"
+   ],
+   "emotion": "neutral",
+   "intensity": 3,
+   "duration_seconds": 1.08
+  },
+  {
+   "id": "synth-anime-hype-sparkle",
+   "file": "assets/audio/anime-hype/sparkle.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "sparkle",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 1,
+   "duration_seconds": 0.45
+  },
+  {
+   "id": "synth-anime-hype-power-up",
+   "file": "assets/audio/anime-hype/power-up.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "power-up",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 2,
+   "duration_seconds": 0.54
+  },
+  {
+   "id": "synth-anime-hype-charge",
+   "file": "assets/audio/anime-hype/charge.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "charge",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 3,
+   "duration_seconds": 0.63
+  },
+  {
+   "id": "synth-anime-hype-burst",
+   "file": "assets/audio/anime-hype/burst.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "burst",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 4,
+   "duration_seconds": 0.72
+  },
+  {
+   "id": "synth-anime-hype-shine",
+   "file": "assets/audio/anime-hype/shine.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "shine",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 5,
+   "duration_seconds": 0.81
+  },
+  {
+   "id": "synth-anime-hype-level-up",
+   "file": "assets/audio/anime-hype/level-up.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "level-up",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 1,
+   "duration_seconds": 0.9
+  },
+  {
+   "id": "synth-anime-hype-nova",
+   "file": "assets/audio/anime-hype/nova.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "nova",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 2,
+   "duration_seconds": 0.99
+  },
+  {
+   "id": "synth-anime-hype-surge",
+   "file": "assets/audio/anime-hype/surge.wav",
+   "category": "anime-hype",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "anime-hype",
+    "surge",
+    "hype"
+   ],
+   "emotion": "hype",
+   "intensity": 3,
+   "duration_seconds": 1.08
+  },
+  {
+   "id": "synth-technology-blip",
+   "file": "assets/audio/technology/blip.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "blip",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 1,
+   "duration_seconds": 0.45
+  },
+  {
+   "id": "synth-technology-beep",
+   "file": "assets/audio/technology/beep.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "beep",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 2,
+   "duration_seconds": 0.54
+  },
+  {
+   "id": "synth-technology-circuit",
+   "file": "assets/audio/technology/circuit.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "circuit",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 3,
+   "duration_seconds": 0.63
+  },
+  {
+   "id": "synth-technology-data",
+   "file": "assets/audio/technology/data.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "data",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 4,
+   "duration_seconds": 0.72
+  },
+  {
+   "id": "synth-technology-robot",
+   "file": "assets/audio/technology/robot.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "robot",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 5,
+   "duration_seconds": 0.81
+  },
+  {
+   "id": "synth-technology-scan",
+   "file": "assets/audio/technology/scan.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "scan",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 1,
+   "duration_seconds": 0.9
+  },
+  {
+   "id": "synth-technology-boot",
+   "file": "assets/audio/technology/boot.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "boot",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 2,
+   "duration_seconds": 0.99
+  },
+  {
+   "id": "synth-technology-ping",
+   "file": "assets/audio/technology/ping.wav",
+   "category": "technology",
+   "source": "Original synth (audio/generate_synth_assets.py)",
+   "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py",
+   "creator": "Data AI News (synth)",
+   "licence": "CC0",
+   "commercial_use": true,
+   "attribution_required": false,
+   "download_date": "2026-12-19",
+   "tags": [
+    "technology",
+    "ping",
+    "technology"
+   ],
+   "emotion": "technology",
+   "intensity": 3,
+   "duration_seconds": 1.08
+  }
+ ],
+ "external_sources": {
+  "freesound": "API discovery, CC0/CC-BY only, FREESOUND_API_KEY secret",
+  "mixkit": "manual curation only, no scraping",
+  "meta_sound_collection": "manual curation only, IG/FB licence scope"
+ }
+}
