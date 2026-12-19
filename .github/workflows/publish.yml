@@ -36,7 +36,7 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: "0 13 * * *" # 18:30 Asia/Kolkata carousel slot
+    - cron: "30 3 * * *" # 09:00 Asia/Kolkata carousel slot
 
 permissions:
   contents: write
@@ -77,6 +77,7 @@ jobs:
           echo "Running: python scripts/publish_instagram.py $ARGS (AUTO_PUBLISH=$AUTO_PUBLISH)"
           python scripts/publish_instagram.py $ARGS
       - name: Commit publish state (only if changed)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
