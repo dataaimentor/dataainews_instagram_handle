@@ -43,8 +43,8 @@ class TestStrictVisualQA(unittest.TestCase):
         stories = [{"title": f"Story {i} launches", "source": "X",
                     "summary": "s", "link": f"https://x/{i}"}
                    for i in range(8)]
-        orig = er._overflow_count
-        er._overflow_count = lambda h, c: None
+        orig = er._overflow_detail
+        er._overflow_detail = lambda h, c: None
         try:
             with tempfile.TemporaryDirectory() as t:
                 with self.assertRaises(RuntimeError):
@@ -52,7 +52,7 @@ class TestStrictVisualQA(unittest.TestCase):
                         [story_card(s) for s in stories],
                         "2026-12-19", t)
         finally:
-            er._overflow_count = orig
+            er._overflow_detail = orig
 
 if __name__ == "__main__":
     unittest.main()
