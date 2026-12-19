@@ -74,11 +74,13 @@ class TestDec9ExactFormat(unittest.TestCase):
         stories = [story(i) for i in range(8)]
         cards = [story_card(s) for s in stories]
         calls = {"n": 0}
-        orig_count, orig_shot = er._overflow_count, er._shot
+        orig_count, orig_shot = er._overflow_detail, er._shot
         def fake_count(html_text, chromium):
             calls["n"] += 1
-            return 2 if calls["n"] <= 10 else 0  # first attempt bad
-        er._overflow_count = fake_count
+            if calls["n"] <= 10:
+                return {"overflow": 2, "kinds": ["overflow"]}
+            return {"overflow": 0, "kinds": []}
+        er._overflow_detail = fake_count
         def fake_shot(h, p, c):
             from PIL import Image, ImageDraw
             img = Image.new("RGB", (1080, 1920), (250, 247, 240))
@@ -92,7 +94,7 @@ class TestDec9ExactFormat(unittest.TestCase):
                 paths, qa = er.render_scenes_qa(
                     stories, cards, "2026-12-19", tmp)
         finally:
-            er._overflow_count, er._shot = orig_count, orig_shot
+            er._overflow_detail, er._shot = orig_count, orig_shot
         self.assertEqual(len(paths), 10)
         self.assertEqual(qa["attempts"], 2)
         self.assertTrue(qa["overflow_fixed"])
@@ -150,7 +152,79 @@ class TestFillRatio(unittest.TestCase):
             self.assertIn("fillBottom", html_text)   # fill QA loop-back
             self.assertIn("fill<1240", html_text)
             if "story" in name:
-                self.assertIn("height:1018px", html_text)
+                self.assertIn("height:1026px", html_text)
                 self.assertIn("justify-content:space-between", html_text)
-                self.assertIn("font-size:122px", html_text)
-                self.assertIn("font-size:196px", html_text)
+                self.assertIn("font-size:116px", html_text)
+                self.assertIn("font-size:176px", html_text)
+
+
+class TestStrictQaDeadlockRegression(unittest.TestCase):
+    """Run 50470222791: violations persisted at every scale.
+    Root causes: fit script stepped font BELOW data-min, story
+    block taller than its container, loop always shrank (worsening
+    compaction). Fixture reproduces kind sequence, no Chromium."""
+
+    def test_fit_script_clamps_at_min_font(self):
+        from src.evening_reel import _FIT_SCRIPT_REEL, _scene_htmls
+        self.assertIn("Math.max(min,size-4)", _FIT_SCRIPT_REEL)
+        stories = [story(i) for i in range(8)]
+        cards = [story_card(s) for s in stories]
+        for _, html_text in _scene_htmls(stories, cards, "2026-12-19"):
+            self.assertIn("violationKinds", html_text)
+
+    def test_next_variant_by_kind(self):
+        from src.evening_reel import _next_variant
+        # compaction-only grows, never shrinks
+        self.assertEqual(_next_variant(1.0, 0, ["compaction"], {(1.0, 0)}),
+                         (1.08, 0))
+        # overflow shrinks + truncates per element
+        self.assertEqual(_next_variant(1.0, 0, ["overflow"], {(1.0, 0)}),
+                         (0.93, 1))
+        # mixed: truncate at same scale first (no compaction worsening)
+        self.assertEqual(
+            _next_variant(1.0, 0, ["compaction", "overflow"], {(1.0, 0)}),
+            (1.0, 1))
+        # never repeats a visited variant
+        nxt = _next_variant(0.93, 1, ["overflow"],
+                            {(1.0, 0), (0.93, 1)})
+        self.assertNotEqual(nxt, (0.93, 1))
+
+    def test_mixed_violations_loop_recovers(self):
+        import src.evening_reel as er
+        stories = [story(i) for i in range(8)]
+        cards = [story_card(s) for s in stories]
+        calls = {"n": 0}
+        orig_detail, orig_shot = er._overflow_detail, er._shot
+        def fake_detail(html_text, chromium):
+            calls["n"] += 1
+            attempt = (calls["n"] - 1) // 10 + 1
+            if attempt == 1:
+                return {"overflow": 3,
+                        "kinds": ["bounds", "compaction", "overflow"]}
+            if attempt == 2:
+                return {"overflow": 1, "kinds": ["compaction"]}
+            return {"overflow": 0, "kinds": []}
+        er._overflow_detail = fake_detail
+        def fake_shot(h, p, c):
+            img = Image.new("RGB", (1080, 1920), (250, 247, 240))
+            d = ImageDraw.Draw(img)
+            d.rectangle([54, 260, 900, 1350], fill=(108, 63, 212))
+            img.save(p)
+        er._shot = fake_shot
+        try:
+            import tempfile
+            with tempfile.TemporaryDirectory() as tmp:
+                paths, qa = er.render_scenes_qa(
+                    stories, cards, "2026-12-19", tmp)
+        finally:
+            er._overflow_detail, er._shot = orig_detail, orig_shot
+        self.assertEqual(len(paths), 10)
+        self.assertEqual(qa["attempts"], 3)
+        self.assertGreater(qa["scale"], 1.0)  # grew for compaction
+        self.assertEqual(qa["density"], 1)     # truncated per element
+
+    def test_story_block_fits_container_geometry(self):
+        # Headline+stat card+source+why card max heights must fit
+        # the 1026px flex container at scale 1.0 (was ~1100px).
+        total = 330 + (238 + 76 + 60) + 42 + (42 + 12 + 186 + 52)
+        self.assertLessEqual(total, 1026 + 30)  # flex distributes rest

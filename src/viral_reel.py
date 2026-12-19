@@ -274,11 +274,10 @@ height:300px}}
 
 
 def _page(body, scale=1.0):
-    from .render_carousel import _FIT_SCRIPT
-    from .evening_reel import _SAFE_SCRIPT
+    from .evening_reel import _FIT_SCRIPT_REEL, _SAFE_SCRIPT
     return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
             + _css(scale) + "</style></head><body>" + body
-            + _FIT_SCRIPT + _SAFE_SCRIPT + "</body></html>")
+            + _FIT_SCRIPT_REEL + _SAFE_SCRIPT + "</body></html>")
 
 
 def _header(label, date_str):
@@ -367,28 +366,31 @@ def render_scenes_qa(story, date_str, label, outdir, big_captions=False):
     """Strict loop-back QA (same gate as evening): DOM + pixel
     fill; overflow shrinks, compaction scales up, unknown or
     exhausted raises. Never publish a bad-looking Reel."""
-    from .evening_reel import _overflow_count, _shot
+    from .evening_reel import _next_variant, _overflow_detail, _shot
     from .render_carousel import find_chromium
     from .visual_qa import analyze_frames
     os.makedirs(outdir, exist_ok=True)
     chromium = find_chromium()
-    shrink, grow = [0.93, 0.86, 0.79, 0.72], [1.08, 1.15, 1.22]
     scale, attempt, last_bad = 1.0, 0, "none"
-    while attempt < 8:
+    visited = set()
+    while attempt < 10:
+        visited.add((scale, 0))
         attempt += 1
         scenes = _scene_htmls(story, date_str, label, scale, big_captions)
-        counts = [_overflow_count(h, chromium) for _, h in scenes]
-        if any(c is None for c in counts):
+        details = [_overflow_detail(h, chromium) for _, h in scenes]
+        if any(d is None for d in details):
             raise RuntimeError("strict QA unavailable (DOM check "
                                "failed); refusing to publish unchecked")
-        total = sum(counts)
+        total = sum(d["overflow"] for d in details)
+        kinds = sorted({k for d in details for k in d["kinds"]})
         print(f"viral QA attempt {attempt} scale={scale}: "
-              f"overflow={total} checked={len(counts)}/4")
+              f"overflow={total} kinds={kinds} checked={len(details)}/4")
         if total:
-            last_bad = f"dom violations={total} scale={scale}"
-            if not shrink:
+            last_bad = f"dom violations={total} kinds={kinds} scale={scale}"
+            nxt = _next_variant(scale, 0, kinds, visited)
+            if nxt is None:
                 break
-            scale = shrink.pop(0)
+            scale = nxt[0]
             continue
         paths = []
         for name, html_text in scenes:
@@ -402,9 +404,14 @@ def render_scenes_qa(story, date_str, label, outdir, big_captions=False):
                            "visual_qa": "strict-pass"}
         last_bad = f"pixel QA {bad}"
         print(f"viral pixel QA failed scale={scale}: {bad}")
-        if not grow:
+        flat = " ".join(v for vs in bad.values() for v in vs)
+        kinds = (["compaction"] if ("compacted" in flat or
+                 "fill ratio" in flat or "dead top" in flat)
+                 else ["bounds"])
+        nxt = _next_variant(scale, 0, kinds, visited)
+        if nxt is None:
             break
-        scale = grow.pop(0)
+        scale = nxt[0]
     raise RuntimeError(f"strict visual QA exhausted variants; "
                        f"not publishing. Last: {last_bad}")
 

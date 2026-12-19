@@ -180,47 +180,92 @@ box-shadow:6px 8px 0 rgba(27,35,64,.10)}}
 """
 
 
+
+_FIT_SCRIPT_REEL = """
+<script>
+(function(){
+  function over(el,hard){
+    var fs=parseFloat(getComputedStyle(el).fontSize)||50;
+    var tol=hard?fs*1.1:Math.max(14,fs*0.28);
+    return el.scrollHeight>el.clientHeight+tol||el.scrollWidth>el.clientWidth+4;
+  }
+  function truncate(el){
+    // Drop last word from last text node (preserves span colours).
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    var nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+    for(var i=nodes.length-1;i>=0;i--){
+      var t=nodes[i].textContent.replace(/…$/,'').trimEnd();
+      var cut=t.lastIndexOf(' ');
+      if(cut>=2){nodes[i].textContent=t.slice(0,cut).replace(/[,;:—-]+$/,'')+'…';return true;}
+      if(t.length>4){nodes[i].textContent=t.slice(0,Math.max(2,t.length-4))+'…';return true;}
+    }
+    return false;
+  }
+  document.querySelectorAll('.fit').forEach(function(el){
+    var min=parseFloat(el.dataset.min||'34');
+    var size=parseFloat(getComputedStyle(el).fontSize);
+    var guard=0;
+    // Clamp AT the floor: stepping past data-min created min-font
+    // violations at every scale (run 50470222791 deadlock).
+    while(over(el)&&size>min&&guard++<80){
+      size=Math.max(min,size-4);el.style.fontSize=size+'px';}
+    guard=0;
+    while(over(el,true)&&el.dataset.truncate&&guard++<60){
+      if(!truncate(el))break;
+    }
+    // One more shrink pass after truncation if room above floor.
+    guard=0;
+    while(over(el)&&size>min&&guard++<80){
+      size=Math.max(min,size-4);el.style.fontSize=size+'px';}
+  });
+  var bad=0;
+  document.querySelectorAll('.fit').forEach(function(el){if(over(el))bad++;});
+  document.body.dataset.overflow=bad;
+})();
+</script>"""
+
 _SAFE_SCRIPT = """
 <script>
 (function(){
-  var bad=0;
+  var bad=0,kinds=[];
+  function flag(k){bad++;if(kinds.indexOf(k)<0)kinds.push(k);}
   document.querySelectorAll('header,footer,h1,.card,.pill,.safe')
   .forEach(function(el){
     var r=el.getBoundingClientRect();
-    if(r.top<240||r.bottom>1440||r.right>940||r.left<24)bad++;
+    if(r.top<240||r.bottom>1440||r.right>940||r.left<24)flag('bounds');
   });
   // Inner-content fill: fixed-height containers lie; measure the
   // deepest visible child (incl. viral .caption), not the box.
   var fill=0, top=9999;
-  document.querySelectorAll('.safe > *, .caption').forEach(function(el){
+  document.querySelectorAll('.safe > *, .hero, .caption').forEach(function(el){
     var r=el.getBoundingClientRect();
     if(r.height>0){fill=Math.max(fill,r.bottom);top=Math.min(top,r.top);}});
   document.body.dataset.fillBottom=Math.round(fill);
-  if(!fill||fill<1240)bad++;  // compacted: empty bottom gap >200px
-  if(top>560)bad++;           // dead top gap
+  if(!fill||fill<1240)flag('compaction');
+  if(top>560)flag('topgap');
   // Min font floors: shrinking below data-min is failure, not fix.
   document.querySelectorAll('[data-min]').forEach(function(el){
     var fs=parseFloat(getComputedStyle(el).fontSize);
-    if(fs<parseFloat(el.dataset.min))bad++;});
+    if(fs<parseFloat(el.dataset.min))flag('minfont');});
   // Header/footer must sit in their bands; descenders need leading.
   var hd=document.querySelector('header'), ft=document.querySelector('footer');
   if(hd){var hr=hd.getBoundingClientRect();
-    if(hr.top<240||hr.top>290)bad++;}
+    if(hr.top<240||hr.top>290)flag('header');}
   if(ft){var fr=ft.getBoundingClientRect();
-    if(fr.bottom<1360||fr.bottom>1440)bad++;}
+    if(fr.bottom<1360||fr.bottom>1440)flag('footer');}
   document.querySelectorAll('h1').forEach(function(el){
     var cs=getComputedStyle(el);
-    if(parseFloat(cs.lineHeight)/parseFloat(cs.fontSize)<1.25)bad++;});
+    if(parseFloat(cs.lineHeight)/parseFloat(cs.fontSize)<1.25)flag('leading');});
   document.body.dataset.safeViolations=bad;
+  document.body.dataset.violationKinds=kinds.join(',');
 })();
 </script>"""
 
 
 def _page(body, scale=1.0):
-    from .render_carousel import _FIT_SCRIPT
     return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
             + _css(scale) + "</style></head><body>" + body
-            + _FIT_SCRIPT + _SAFE_SCRIPT + "</body></html>")
+            + _FIT_SCRIPT_REEL + _SAFE_SCRIPT + "</body></html>")
 
 
 def _header(label):
@@ -260,8 +305,8 @@ def _short_source(source):
     return s
 
 
-def _headline(title, scale):
-    words = _short_headline(title).split()
+def _headline(title, scale, max_words=8):
+    words = _short_headline(title).split()[:max_words]
     mid = max(1, (len(words) + 1) // 2)
     return (f"<span class='purple'>{_esc(' '.join(words[:mid]))}</span><br>"
             f"<span class='coral'>{_esc(' '.join(words[mid:]))}</span>")
@@ -288,7 +333,11 @@ def _stat_for(story, card):
             card["category"].lower())
 
 
-def _scene_htmls(stories, cards, date_str, scale=1.0):
+def _scene_htmls(stories, cards, date_str, scale=1.0, density=0):
+    # density: per-element content truncation variant (why chars /
+    # headline words) for overflow, without shrinking whole frame.
+    why_chars = (170, 140, 110)[min(density, 2)]
+    head_words = (8, 7, 6)[min(density, 2)]
     from .render_carousel import _logo_uri, truncate_words
     def px(n):
         return int(n * scale)
@@ -297,13 +346,13 @@ def _scene_htmls(stories, cards, date_str, scale=1.0):
     scenes = []
     cover = _page(
         _header(f"EVENING BRIEF - {short} {date_str[:4]}")
-        + f"""<div style="position:absolute;top:352px;left:44%;
-transform:translateX(-50%);width:470px;height:470px;border:6px solid
+        + f"""<div class="hero" style="position:absolute;top:352px;left:44%;
+transform:translateX(-50%);width:440px;height:440px;border:6px solid
 #1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
 style="width:100%;height:100%;object-fit:cover"></div>
-<div class="safe" style="position:absolute;top:852px;left:54px;right:150px;
+<div class="safe" style="position:absolute;top:812px;left:54px;right:150px;
 text-align:center">
-<h1 class="fit" data-min="60" style="font-size:{px(152)}px;max-height:430px">
+<h1 class="fit" data-min="60" style="font-size:{px(144)}px;max-height:430px">
 <span class="purple">Today's</span><br><span class="coral">AI Brief</span></h1>
 <div style="display:inline-block;border:3px solid #1B2340;
 border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:18px">
@@ -313,35 +362,35 @@ border-radius:999px;padding:10px 34px;font-size:{px(32)}px;margin-top:18px">
     scenes.append(("scene_01_cover.png", cover))
     for i, (story, card) in enumerate(zip(stories, cards)):
         stat, stat_label = _stat_for(story, card)
-        why = truncate_words(re.sub(r"<[^>]+>", " ", card["why"]), 190)
+        why = truncate_words(re.sub(r"<[^>]+>", " ", card["why"]), why_chars)
         body = _header(f"{card['category']} - {short}") + f"""
-<div class="safe" style="position:absolute;top:352px;left:54px;right:150px;height:1018px;display:flex;flex-direction:column;justify-content:space-between">
+<div class="safe" style="position:absolute;top:344px;left:54px;right:150px;height:1026px;display:flex;flex-direction:column;justify-content:space-between">
 <h1 class="fit" data-truncate="1" data-min="52"
-style="font-size:{px(122)}px;max-height:360px">{_headline(story.get('title',''), scale)}</h1>
+style="font-size:{px(116)}px;max-height:330px">{_headline(story.get('title',''), scale, head_words)}</h1>
 <div class="card" style="background:{PASTELS[i % len(PASTELS)]};
-padding:40px 36px 34px;text-align:center">
+padding:32px 36px 28px;text-align:center">
 <div class="fit" data-truncate="1" data-min="54"
-style="font-family:Caveat;font-weight:700;font-size:{px(196)}px;
-line-height:1.3;color:#44403C;max-height:262px">{_esc(stat)}</div>
+style="font-family:Caveat;font-weight:700;font-size:{px(176)}px;
+line-height:1.3;color:#44403C;max-height:238px">{_esc(stat)}</div>
 <div class="fit" data-truncate="1" data-min="22"
-style="font-size:{px(36)}px;max-height:96px">{_esc(stat_label)}</div></div>
+style="font-size:{px(34)}px;max-height:76px">{_esc(stat_label)}</div></div>
 <div style="text-align:center;font-size:{px(31)}px;color:#6B7280">source - {_esc(_short_source(story.get('source','Source')))}</div>
-<div class="card" style="background:#E9E7F5;padding:30px 36px">
+<div class="card" style="background:#E9E7F5;padding:26px 36px">
 <div style="font-weight:700;font-size:{px(31)}px;letter-spacing:1px">
 WHY IT MATTERS</div>
 <div class="fit" data-truncate="1" data-min="24"
-style="font-size:{px(38)}px;line-height:1.4;margin-top:12px;
-max-height:214px">{_esc(why)}</div></div></div>""" + _footer(f"{i+1}/8")
+style="font-size:{px(36)}px;line-height:1.4;margin-top:12px;
+max-height:186px">{_esc(why)}</div></div></div>""" + _footer(f"{i+1}/8")
         scenes.append((f"scene_{i+2:02d}_story.png", _page(body, scale)))
     cta = _page(
         _header("THAT'S A WRAP")
-        + f"""<div style="position:absolute;top:356px;left:44%;
-transform:translateX(-50%);width:400px;height:400px;border:6px solid
+        + f"""<div class="hero" style="position:absolute;top:356px;left:44%;
+transform:translateX(-50%);width:360px;height:360px;border:6px solid
 #1B2340;border-radius:50%;overflow:hidden"><img src="{_logo_uri()}"
 style="width:100%;height:100%;object-fit:cover"></div>
-<div class="safe" style="position:absolute;top:792px;left:54px;right:150px;
+<div class="safe" style="position:absolute;top:736px;left:54px;right:150px;
 text-align:center">
-<h1 class="fit" data-min="60" style="font-size:{px(148)}px;max-height:420px">
+<h1 class="fit" data-min="60" style="font-size:{px(140)}px;max-height:420px">
 <span class="purple">Follow for</span><br>
 <span class="coral">daily drops</span></h1>
 <div style="display:inline-block;background:#6C3FD4;color:#fff;
@@ -370,7 +419,10 @@ def _shot(html_text, out_path, chromium):
             check=True, capture_output=True, timeout=180)
 
 
-def _overflow_count(html_text, chromium):
+def _overflow_detail(html_text, chromium):
+    """{overflow:int, kinds:[...]} or None if QA unavailable.
+    Kinds drive the loop: compaction->grow, overflow/bounds->
+    shrink+truncate, mixed->truncate per element first."""
     import tempfile
     from pathlib import Path
     try:
@@ -386,11 +438,49 @@ def _overflow_count(html_text, chromium):
         v = re.search(r'data-safe-violations="(\d+)"', out.stdout)
         if m is None and v is None:
             return None
-        return (int(m.group(1)) if m else 0) + \
-            (int(v.group(1)) if v else 0)
+        kinds = []
+        k = re.search(r'data-violation-kinds="([^"]*)"', out.stdout)
+        if k and k.group(1):
+            kinds = [x for x in k.group(1).split(",") if x]
+        overflow = int(m.group(1)) if m else 0
+        if overflow:
+            kinds.append("overflow")
+        total = overflow + (int(v.group(1)) if v else 0)
+        return {"overflow": total, "kinds": kinds}
     except Exception as exc:
         print(f"reel overflow check skipped ({exc})")
         return None
+
+
+def _overflow_count(html_text, chromium):
+    d = _overflow_detail(html_text, chromium)
+    return None if d is None else d["overflow"]
+
+
+def _next_variant(scale, density, kinds, visited):
+    """Pick next (scale,density) by violation kind; never repeat.
+    Compaction-only grows; overflow shrinks+truncates; mixed
+    truncates per element at same scale before shrinking (shrinking
+    a compacted frame only compacts it further)."""
+    kinds = set(kinds)
+    grow = [1.08, 1.15, 1.22]
+    shrink = [0.93, 0.86, 0.79, 0.72]
+    cands = []
+    if kinds and kinds <= {"compaction", "topgap"}:
+        cands = [(g, density) for g in grow if g > scale]
+        cands += [(scale, min(density + 1, 2))]
+    elif "compaction" in kinds or "topgap" in kinds:
+        cands = [(scale, min(density + 1, 2)),
+                 (1.08, min(density + 1, 2)),
+                 (0.93, min(density + 1, 2)),
+                 (0.86, 2), (1.15, 2)]
+    else:  # overflow/bounds/minfont/header/footer/leading
+        cands = [(x, min(density + 1, 2)) for x in shrink if x < scale]
+        cands += [(scale, min(density + 1, 2)), (0.72, 2)]
+    for c in cands:
+        if c not in visited and c != (scale, density):
+            return c
+    return None
 
 
 def render_scenes(stories, cards, date_str, outdir, scale=1.0):
@@ -407,31 +497,36 @@ def render_scenes(stories, cards, date_str, outdir, scale=1.0):
 
 def render_scenes_qa(stories, cards, date_str, outdir):
     """Strict loop-back QA: DOM overflow/fill/fonts + screenshot
-    pixel fill (src.visual_qa). Overflow -> shrink variant;
-    compaction -> scale-up variant. QA unknown or variants
-    exhausted -> raise. A bad-looking Reel is NEVER published."""
+    pixel fill (src.visual_qa). Violation kinds drive variants:
+    compaction scales UP, overflow shrinks + truncates per element,
+    mixed truncates first. QA unknown or variants exhausted ->
+    raise. A bad-looking Reel is NEVER published."""
     from .render_carousel import find_chromium
     from .visual_qa import analyze_frames
     os.makedirs(outdir, exist_ok=True)
     chromium = find_chromium()
-    shrink = [0.93, 0.86, 0.79, 0.72]
-    grow = [1.08, 1.15, 1.22]
-    scale, attempt, last_bad = 1.0, 0, "none"
-    while attempt < 8:
+    scale, density, attempt, last_bad = 1.0, 0, 0, "none"
+    visited = set()
+    while attempt < 10:
         attempt += 1
-        scenes = _scene_htmls(stories, cards, date_str, scale)
-        counts = [_overflow_count(h, chromium) for _, h in scenes]
-        if any(c is None for c in counts):
+        visited.add((scale, density))
+        scenes = _scene_htmls(stories, cards, date_str, scale, density)
+        details = [_overflow_detail(h, chromium) for _, h in scenes]
+        if any(d is None for d in details):
             raise RuntimeError("strict QA unavailable (DOM check "
                                "failed); refusing to publish unchecked")
-        total = sum(counts)
-        print(f"reel QA attempt {attempt} scale={scale}: "
-              f"overflow={total} checked={len(counts)}/10")
+        total = sum(d["overflow"] for d in details)
+        kinds = sorted({k for d in details for k in d["kinds"]})
+        print(f"reel QA attempt {attempt} scale={scale} "
+              f"density={density}: overflow={total} kinds={kinds} "
+              f"checked={len(details)}/10")
         if total:
-            last_bad = f"dom violations={total} scale={scale}"
-            if not shrink:
+            last_bad = (f"dom violations={total} kinds={kinds} "
+                        f"scale={scale} density={density}")
+            nxt = _next_variant(scale, density, kinds, visited)
+            if nxt is None:
                 break
-            scale = shrink.pop(0)
+            scale, density = nxt
             continue
         paths = []
         for name, html_text in scenes:
@@ -441,13 +536,19 @@ def render_scenes_qa(stories, cards, date_str, outdir):
         bad = analyze_frames(paths)
         if not bad:
             return paths, {"attempts": attempt, "scale": scale,
-                           "overflow": 0, "overflow_fixed": True,
+                           "density": density, "overflow": 0,
+                           "overflow_fixed": True,
                            "visual_qa": "strict-pass"}
         last_bad = f"pixel QA {bad}"
         print(f"reel pixel QA failed scale={scale}: {bad}")
-        if not grow:
+        flat = " ".join(v for vs in bad.values() for v in vs)
+        kinds = (["compaction"] if ("compacted" in flat or
+                 "fill ratio" in flat or "dead top" in flat)
+                 else ["bounds"])
+        nxt = _next_variant(scale, density, kinds, visited)
+        if nxt is None:
             break
-        scale = grow.pop(0)
+        scale, density = nxt
     raise RuntimeError(f"strict visual QA exhausted variants; "
                        f"not publishing. Last: {last_bad}")
 
