@@ -76,7 +76,7 @@ jobs:
           else
             DATE="$(TZ=Asia/Kolkata date +%F)"
             git commit -m "Data AI News carousel package $DATE"
-            git push
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
           fi
 
       - name: Publish carousel to Instagram
@@ -97,5 +97,5 @@ jobs:
             echo "No publish state changes to commit."
           else
             git commit -m "Publish carousel $(TZ=Asia/Kolkata date +%F): record publish state"
-            git push
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
           fi
