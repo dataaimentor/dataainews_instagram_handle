@@ -8,12 +8,18 @@ narration stays clear and nothing clips. Scene SFX come from the audio
 intelligence library (audio/select_audio.py). Optional: any failure
 returns the narration unchanged, a reel never fails for audio dressing.
 """
+from __future__ import annotations
+
 import json
 import os
 import subprocess
 
-import numpy as np
-import soundfile as sf
+try:  # light CI has no audio deps; dressing is optional anyway
+    import numpy as np
+    import soundfile as sf
+except ImportError:
+    np = None
+    sf = None
 
 SR = 24000
 BED_GAIN = 0.05          # soft pad level before ducking (guides level)
