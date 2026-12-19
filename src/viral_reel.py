@@ -364,28 +364,49 @@ Viral tech daily · 1 PM + 9 PM IST</div></div>"""
 
 
 def render_scenes_qa(story, date_str, label, outdir, big_captions=False):
-    """Loop-back: shrink type until overflow/safe-zone clean."""
+    """Strict loop-back QA (same gate as evening): DOM + pixel
+    fill; overflow shrinks, compaction scales up, unknown or
+    exhausted raises. Never publish a bad-looking Reel."""
     from .evening_reel import _overflow_count, _shot
     from .render_carousel import find_chromium
+    from .visual_qa import analyze_frames
     os.makedirs(outdir, exist_ok=True)
     chromium = find_chromium()
-    scenes, total, attempt, scale = None, None, 0, 1.0
-    for attempt, scale in enumerate((1.0, 0.93, 0.86, 0.79, 0.72), 1):
+    shrink, grow = [0.93, 0.86, 0.79, 0.72], [1.08, 1.15, 1.22]
+    scale, attempt, last_bad = 1.0, 0, "none"
+    while attempt < 8:
+        attempt += 1
         scenes = _scene_htmls(story, date_str, label, scale, big_captions)
         counts = [_overflow_count(h, chromium) for _, h in scenes]
-        known = [c for c in counts if c is not None]
-        total = sum(known) if known else None
+        if any(c is None for c in counts):
+            raise RuntimeError("strict QA unavailable (DOM check "
+                               "failed); refusing to publish unchecked")
+        total = sum(counts)
         print(f"viral QA attempt {attempt} scale={scale}: "
-              f"overflow={total} checked={len(known)}/4")
-        if total == 0 or not known:
+              f"overflow={total} checked={len(counts)}/4")
+        if total:
+            last_bad = f"dom violations={total} scale={scale}"
+            if not shrink:
+                break
+            scale = shrink.pop(0)
+            continue
+        paths = []
+        for name, html_text in scenes:
+            path = os.path.join(outdir, name)
+            _shot(html_text, path, chromium)
+            paths.append(path)
+        bad = analyze_frames(paths)
+        if not bad:
+            return paths, {"attempts": attempt, "scale": scale,
+                           "overflow": 0, "overflow_fixed": True,
+                           "visual_qa": "strict-pass"}
+        last_bad = f"pixel QA {bad}"
+        print(f"viral pixel QA failed scale={scale}: {bad}")
+        if not grow:
             break
-    paths = []
-    for name, html_text in scenes:
-        path = os.path.join(outdir, name)
-        _shot(html_text, path, chromium)
-        paths.append(path)
-    return paths, {"attempts": attempt, "scale": scale,
-                   "overflow": total, "overflow_fixed": total == 0}
+        scale = grow.pop(0)
+    raise RuntimeError(f"strict visual QA exhausted variants; "
+                       f"not publishing. Last: {last_bad}")
 
 
 def generate_viral_package(story, slot, out_root="published-viral",

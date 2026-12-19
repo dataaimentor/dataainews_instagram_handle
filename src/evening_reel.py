@@ -189,11 +189,28 @@ _SAFE_SCRIPT = """
     var r=el.getBoundingClientRect();
     if(r.top<240||r.bottom>1440||r.right>940||r.left<24)bad++;
   });
-  var fill=0;
-  document.querySelectorAll('.safe').forEach(function(el){
-    fill=Math.max(fill,el.getBoundingClientRect().bottom);});
+  // Inner-content fill: fixed-height containers lie; measure the
+  // deepest visible child (incl. viral .caption), not the box.
+  var fill=0, top=9999;
+  document.querySelectorAll('.safe > *, .caption').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.height>0){fill=Math.max(fill,r.bottom);top=Math.min(top,r.top);}});
   document.body.dataset.fillBottom=Math.round(fill);
-  if(fill&&fill<1240)bad++;  // compacted layout: content must fill safe area
+  if(!fill||fill<1240)bad++;  // compacted: empty bottom gap >200px
+  if(top>560)bad++;           // dead top gap
+  // Min font floors: shrinking below data-min is failure, not fix.
+  document.querySelectorAll('[data-min]').forEach(function(el){
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    if(fs<parseFloat(el.dataset.min))bad++;});
+  // Header/footer must sit in their bands; descenders need leading.
+  var hd=document.querySelector('header'), ft=document.querySelector('footer');
+  if(hd){var hr=hd.getBoundingClientRect();
+    if(hr.top<240||hr.top>290)bad++;}
+  if(ft){var fr=ft.getBoundingClientRect();
+    if(fr.bottom<1360||fr.bottom>1440)bad++;}
+  document.querySelectorAll('h1').forEach(function(el){
+    var cs=getComputedStyle(el);
+    if(parseFloat(cs.lineHeight)/parseFloat(cs.fontSize)<1.25)bad++;});
   document.body.dataset.safeViolations=bad;
 })();
 </script>"""
@@ -389,28 +406,50 @@ def render_scenes(stories, cards, date_str, outdir, scale=1.0):
 
 
 def render_scenes_qa(stories, cards, date_str, outdir):
-    """Loop-back fix: DOM overflow/out-of-box check per frame; shrink
-    type and re-render until clean. Never fail/publish bad text."""
+    """Strict loop-back QA: DOM overflow/fill/fonts + screenshot
+    pixel fill (src.visual_qa). Overflow -> shrink variant;
+    compaction -> scale-up variant. QA unknown or variants
+    exhausted -> raise. A bad-looking Reel is NEVER published."""
     from .render_carousel import find_chromium
+    from .visual_qa import analyze_frames
     os.makedirs(outdir, exist_ok=True)
     chromium = find_chromium()
-    scenes, total = None, None
-    for attempt, scale in enumerate((1.0, 0.93, 0.86, 0.79, 0.72), 1):
+    shrink = [0.93, 0.86, 0.79, 0.72]
+    grow = [1.08, 1.15, 1.22]
+    scale, attempt, last_bad = 1.0, 0, "none"
+    while attempt < 8:
+        attempt += 1
         scenes = _scene_htmls(stories, cards, date_str, scale)
         counts = [_overflow_count(h, chromium) for _, h in scenes]
-        known = [c for c in counts if c is not None]
-        total = sum(known) if known else None
+        if any(c is None for c in counts):
+            raise RuntimeError("strict QA unavailable (DOM check "
+                               "failed); refusing to publish unchecked")
+        total = sum(counts)
         print(f"reel QA attempt {attempt} scale={scale}: "
-              f"overflow={total} checked={len(known)}/10")
-        if total == 0 or not known:
+              f"overflow={total} checked={len(counts)}/10")
+        if total:
+            last_bad = f"dom violations={total} scale={scale}"
+            if not shrink:
+                break
+            scale = shrink.pop(0)
+            continue
+        paths = []
+        for name, html_text in scenes:
+            path = os.path.join(outdir, name)
+            _shot(html_text, path, chromium)
+            paths.append(path)
+        bad = analyze_frames(paths)
+        if not bad:
+            return paths, {"attempts": attempt, "scale": scale,
+                           "overflow": 0, "overflow_fixed": True,
+                           "visual_qa": "strict-pass"}
+        last_bad = f"pixel QA {bad}"
+        print(f"reel pixel QA failed scale={scale}: {bad}")
+        if not grow:
             break
-    paths = []
-    for name, html_text in scenes:
-        path = os.path.join(outdir, name)
-        _shot(html_text, path, chromium)
-        paths.append(path)
-    return paths, {"attempts": attempt, "scale": scale,
-                   "overflow": total, "overflow_fixed": total == 0}
+        scale = grow.pop(0)
+    raise RuntimeError(f"strict visual QA exhausted variants; "
+                       f"not publishing. Last: {last_bad}")
 
 
 def build_script(stories, cards, date_str):
