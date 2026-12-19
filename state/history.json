@@ -47,7 +47,15 @@
     "https://openai.com/index/faster-inference-with-etched",
     "https://openai.com/index/human-oversight-of-ai-research",
     "https://huggingface.co/blog/smolswarm",
-    "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+    "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+    "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+    "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+    "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+    "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/",
+    "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
+    "https://openai.com/index/how-we-built-intelligent-ui",
+    "https://arxiv.org/abs/2612.28261"
   ],
   "packages": [
     {
@@ -130,6 +138,30 @@
         "https://huggingface.co/blog/smolswarm",
         "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "carousel",
+      "links": [
+        "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+        "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+        "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+        "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/",
+        "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
+        "https://openai.com/index/how-we-built-intelligent-ui",
+        "https://arxiv.org/abs/2612.28261"
+      ]
     }
+  ],
+  "used_titles": [
+    "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+    "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+    "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+    "Introducing GLM 5.4 on Amazon Bedrock",
+    "The Download: Changing Hollywood’s longevity narrative",
+    "Why is the world so worried about China’s control of rare earths?",
+    "How we built Intelligent UI in ChatGPT",
+    "LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding"
   ]
 }

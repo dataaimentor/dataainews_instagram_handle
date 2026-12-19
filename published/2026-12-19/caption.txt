@@ -1,17 +1,17 @@
 🚀 Data AI News | 19 December 2026
 
-Agents, billions, SIGNALS. 8 Data + AI updates from the last 72 hrs — The Databricks Decisions API is now generally available: 28x faster…; Set numeric targets in Amazon SageMaker AI inference recommendations; Understanding AI agent costs: Agent-level cost visibility with Amazon….
+Suits, models, GATES. 8 Data + AI updates from the last 72 hrs — How a small wealth firm puts ChatGPT, Codex, and dots to work; a16z star Martin Casado on why we shouldn’t fear an AI security…; EFF calls on Google to let everyone turn off AI in Search, launches….
 
 8 Data + AI updates from the last 72 hours you can't skip:
 
-🧱 The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs
-🚀 Set numeric targets in Amazon SageMaker AI inference recommendations
-🕹️ Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore
-🔐 Adding custom CodeQL queries to Code Scanning
-🧠 From better models to faster inference with Etched — 28hours
-🧬 Staying in the loop: Measuring human oversight of agent-mediated AI research
-🕹️ SmolSwarm: learning to collaborate through self-distillation — 9B
-⚖️ Hugging Face Memo Series
+⚖️ How a small wealth firm puts ChatGPT, Codex, and dots to work
+🔐 a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse
+⚖️ EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension — $1B
+🧠 Introducing GLM 5.4 on Amazon Bedrock
+⚖️ The Download: Changing Hollywood’s longevity narrative
+⚖️ Why is the world so worried about China’s control of rare earths? — 98%
+🧠 How we built Intelligent UI in ChatGPT
+🧠 LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding
 
 Which story changes your STACK? Comment the slide number 👇
 
@@ -19,13 +19,13 @@ Save this post for your next standup or interview, and share it with a teammate 
 Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
 
 📚 Sources
-• The Databricks Decisions API is now generally available: 28x… — Databricks Blog
-• Set numeric targets in Amazon SageMaker AI inference… — AWS Machine Learning Blog
-• Understanding AI agent costs: Agent-level cost visibility with… — AWS Machine Learning Blog
-• Adding custom CodeQL queries to Code Scanning — GitHub Blog
-• From better models to faster inference with Etched — OpenAI News
-• Staying in the loop: Measuring human oversight of… — OpenAI News
-• SmolSwarm: learning to collaborate through self-distillation — Hugging Face Blog
-• Hugging Face Memo Series — Hugging Face Blog
+• How a small wealth firm puts ChatGPT, Codex, and dots to work — OpenAI News
+• a16z star Martin Casado on why we shouldn’t fear an AI security… — TechCrunch AI
+• EFF calls on Google to let everyone turn off AI in Search… — TechCrunch AI
+• Introducing GLM 5.4 on Amazon Bedrock — AWS Machine Learning Blog
+• The Download: Changing Hollywood’s longevity narrative — MIT Technology Review
+• Why is the world so worried about China’s control of rare… — MIT Technology Review
+• How we built Intelligent UI in ChatGPT — OpenAI News
+• LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding — arXiv cs.AI
 
-#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #The #Databricks #Data #Set #Amazon #AiNews #Understanding #Agent #Adding #CodeQL #Security #From #Etched #Model #Staying #Measuring
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #ChatGPT #Codex #Policy #Martin #Casado #Security #Google #Search #Amazon #Bedrock #Model #Download #Changing #China #Intelligent #LEAP
