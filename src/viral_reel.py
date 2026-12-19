@@ -13,8 +13,11 @@ Scout: existing primary RSS + viral-leaning tech feeds
 (config/viral_sources.yaml, all verified live 2026-12-19). Score =
 curiosity + funny/creepy + shareability + recency, tech-gated,
 deduped vs history/packages, widen 48h->72h->5d->7d before reuse.
-Format: 1080x1920 safe zones, 4 scenes, 20-35s, voiceover +
-burned captions, SOURCES comment-to-DM, follow CTA.
+Format: 1080x1920 safe zones, 4 scenes, 20-35s, burned captions,
+SOURCES comment-to-DM, follow CTA. Audio alternates: funny/creepy
+visual story -> original synth music bed (drums/funny/tense, no
+copyrighted trending audio) + big captions; complex story ->
+voiceover with the bed ducked underneath (see viral_audio.py).
 """
 import json
 import os
@@ -207,7 +210,7 @@ def build_script(story):
     return script
 
 
-def build_caption(story, date_str, label):
+def build_caption(story, date_str, label, audio=None):
     lines = ["🔗 Comment SOURCES and I'll DM you the original source link",
              "",
              f"🚨 {label} | Data AI News | {date_label(date_str)}",
@@ -222,6 +225,7 @@ def build_caption(story, date_str, label):
                   ""]
     lines += [f"Credit: {story.get('source', 'Source')} "
               "(original link via SOURCES DM)",
+              "🎵 Original synth audio — no copyrighted/trending audio",
               "Follow @dataainews — carousel 9 AM, viral 1 PM + 9 PM, "
               "evening reel 6 PM IST.",
               "",
@@ -290,12 +294,13 @@ def _footer(story, progress):
             f"</div><div>@dataainews · {progress}</div></footer>")
 
 
-def _caption(text):
+def _caption(text, big=False):
     from .evening_reel import _esc
-    return f"<div class='caption'><div>{_esc(text)}</div></div>"
+    style = " style='font-size:56px'" if big else ""
+    return f"<div class='caption'><div{style}>{_esc(text)}</div></div>"
 
 
-def _scene_htmls(story, date_str, label, scale=1.0):
+def _scene_htmls(story, date_str, label, scale=1.0, big_captions=False):
     from .evening_reel import _esc
     def px(n):
         return int(n * scale)
@@ -318,7 +323,7 @@ style="font-size:{px(76)}px;max-height:470px;margin-top:36px">
 {headline_html(title)}</div>
 <div style="text-align:center;font-size:{px(32)}px;font-weight:700;
 margin-top:30px">{_esc(interp)}</div></div>"""
-        + _caption("Wait… this is wild 👀") + _footer(story, "1/4"), scale)))
+        + _caption("Wait… this is wild 👀", big_captions) + _footer(story, "1/4"), scale)))
     scenes.append(("scene_02_visual.png", _page(
         _header(label, date_str) + f"""
 <div class="safe" style="position:absolute;top:420px;left:54px;right:150px;
@@ -327,7 +332,7 @@ text-align:center">
 <div class="headline fit" data-truncate="1" data-min="44"
 style="font-size:{px(72)}px;max-height:360px;margin-top:60px">
 {headline_html(title)}</div></div>"""
-        + _caption(clean_text(title, 90)) + _footer(story, "2/4"), scale)))
+        + _caption(clean_text(title, 90), big_captions) + _footer(story, "2/4"), scale)))
     scenes.append(("scene_03_story.png", _page(
         _header("WHAT HAPPENED", date_str) + f"""
 <div class="safe" style="position:absolute;top:400px;left:64px;right:160px">
@@ -338,7 +343,7 @@ style="font-size:{px(52)}px;font-weight:700;line-height:1.35;
 max-height:520px;margin-top:50px;text-align:center">{_esc(summary)}</div>
 <div style="text-align:center;font-size:{px(30)}px;font-weight:700;
 margin-top:36px">{_esc(interp)}</div></div>"""
-        + _caption("Full story in the source link") + _footer(story, "3/4"),
+        + _caption("Full story in the source link", big_captions) + _footer(story, "3/4"),
         scale)))
     scenes.append(("scene_04_cta.png", _page(
         _header(label, date_str) + f"""
@@ -354,11 +359,11 @@ style="font-size:{px(42)}px;font-weight:800;margin-top:44px;
 max-height:150px">Comment SOURCES for the original link</div>
 <div style="font-size:{px(30)}px;margin-top:24px">
 Viral tech daily · 1 PM + 9 PM IST</div></div>"""
-        + _caption("Comment SOURCES 🔗") + _footer(story, "4/4"), scale)))
+        + _caption("Comment SOURCES 🔗", big_captions) + _footer(story, "4/4"), scale)))
     return scenes
 
 
-def render_scenes_qa(story, date_str, label, outdir):
+def render_scenes_qa(story, date_str, label, outdir, big_captions=False):
     """Loop-back: shrink type until overflow/safe-zone clean."""
     from .evening_reel import _overflow_count, _shot
     from .render_carousel import find_chromium
@@ -366,7 +371,7 @@ def render_scenes_qa(story, date_str, label, outdir):
     chromium = find_chromium()
     scenes, total, attempt, scale = None, None, 0, 1.0
     for attempt, scale in enumerate((1.0, 0.93, 0.86, 0.79, 0.72), 1):
-        scenes = _scene_htmls(story, date_str, label, scale)
+        scenes = _scene_htmls(story, date_str, label, scale, big_captions)
         counts = [_overflow_count(h, chromium) for _, h in scenes]
         known = [c for c in counts if c is not None]
         total = sum(known) if known else None
@@ -396,19 +401,35 @@ def generate_viral_package(story, slot, out_root="published-viral",
     package_dir = os.path.join(out_root, f"{date_str}-{slot}")
     os.makedirs(package_dir, exist_ok=True)
     script = build_script(story)
+    from .viral_audio import choose_audio_mode, make_bed, mix_under_voice
+    audio = choose_audio_mode(story, slot, date_str)
+    print(f"viral audio: {audio['mode']} bed={audio['bed']} "
+          f"({audio['reason']})")
     scenes_dir = os.path.join(package_dir, "scenes")
-    scene_paths, qa = render_scenes_qa(story, date_str, label, scenes_dir)
+    scene_paths, qa = render_scenes_qa(
+        story, date_str, label, scenes_dir,
+        big_captions=audio["mode"] == "music")
     cover_path = os.path.join(package_dir, "cover.jpg")
     with Image.open(scene_paths[0]) as cover:
         cover.convert("RGB").save(cover_path, "JPEG", quality=88)
-    if voice_path is None:
-        from .voice_generator import generate_voice
-        voice_path = generate_voice(script, package_dir)
+    bed_path = make_bed(story, audio["bed"], package_dir)
+    if audio["mode"] == "music":
+        voice_path = bed_path  # music-only, captions carry the story
+    else:
+        if voice_path is None:
+            from .voice_generator import generate_voice
+            voice_path = generate_voice(script, package_dir)
+        if voice_path and os.path.exists(voice_path):
+            mixed = os.path.join(package_dir, "voiceover-bed.wav")
+            try:
+                voice_path = mix_under_voice(voice_path, bed_path, mixed)
+            except Exception as exc:  # bed is garnish, never fatal
+                print("bed mix failed, voice only:", repr(exc))
     from .evening_reel import render_video
     mp4_path = os.path.join(package_dir, "reel.mp4")
     duration = render_video(scene_paths, script, voice_path, mp4_path,
                             os.path.join(package_dir, "captions.ass"))
-    caption = build_caption(story, date_str, label)
+    caption = build_caption(story, date_str, label, audio)
     for name, text in (("caption.txt", caption), ("script.txt", script)):
         with open(os.path.join(package_dir, name), "w",
                   encoding="utf-8") as fh:
@@ -424,10 +445,11 @@ def generate_viral_package(story, slot, out_root="published-viral",
     metadata = {
         "date_ist": date_str, "slot": slot, "label": label,
         "format": "Viral Breaking: 1 story, 4 scenes, 1080x1920, "
-                  "original CSS visuals, voiceover + captions",
+                  "original CSS visuals, captions, " + audio["mode"] +
+                  " audio (" + audio["bed"] + " synth bed)",
         "keyword": KEYWORD, "duration_seconds": round(duration, 1),
         "selection": selection_info or {}, "qa": qa,
-        "interpretation": is_interpretation(story),
+        "interpretation": is_interpretation(story), "audio": audio,
         "stories": [{"n": 1, "category": label,
                      "subject": clean_text(story.get("title", ""), 300),
                      "publisher": story.get("source", "Source"),
@@ -448,6 +470,7 @@ def generate_viral_package(story, slot, out_root="published-viral",
     manifest = {"date_ist": date_str, "slot": slot, "label": label,
                 "package_dir": package_dir,
                 "duration_seconds": round(duration, 1), "qa": qa,
+                "audio": audio,
                 "story": metadata["stories"][0]}
     return package_dir, manifest
 

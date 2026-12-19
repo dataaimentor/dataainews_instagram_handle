@@ -3,7 +3,13 @@
 One funny/creepy/curious tech story per slot, BREAKING/TRENDING
 huge headline + red highlight, rebuilt with original CSS visuals
 (never another account's media), credited, AI interpretation
-labelled, voiceover + burned captions, SOURCES comment-to-DM.
+labelled, burned captions, SOURCES comment-to-DM.
+
+Audio alternates (src/viral_audio.py): funny/creepy visual story ->
+music-only original synth bed (drums/funny/tense, generated in code,
+never copyrighted/trending audio) + big captions; complex story ->
+voiceover with the bed ducked underneath. Borderline stories
+alternate by date+slot. Caption credits "Original synth audio".
 
 - Generate: `python scripts/generate_viral_reel.py --slot viral-13`
   (or `viral-21`) → `published-viral/<date>-<slot>/`
