@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-20",
+  "weekday": "Sunday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-18 to 2026-12-20 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Models, signals, BILLIONS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — FAA whistleblower says AI, Is Anthropic restricting AI & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "AI NEWS",
+      "subject": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’ — An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-19",
+      "sources": [
+        "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors? — Anthropic said, \"We expect this approach to be unpopular.\" Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-19",
+      "sources": [
+        "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "DATA",
+      "subject": "Introducing Diffusers.js: local image, video and music generation in your browser — TL;DR Eight model families, running locally: images with Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image and Kandinsky ImageSR 2.0; video with Wan 2.1; music with ACE-Step 1.5.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-15",
+      "sources": [
+        "https://huggingface.co/blog/diffusersjs"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "MODEL",
+      "subject": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB — Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-15",
+      "sources": [
+        "https://huggingface.co/blog/phonon-small"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "SECURITY",
+      "subject": "From pilot to production: What it takes to deploy AWS Quick at enterprise scale — Enterprise-scale deployment challenges & lessons",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "MODEL",
+      "subject": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa” — Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://openai.com/index/norad-tracks-santa-2026"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AGENT",
+      "subject": "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands — At re:Invent 2026, agents were at the center of the conversation. Learn how new launches across Amazon Bedrock, Amazon Bedrock AgentCore and Strands Agents help you control AI costs, govern agent fleets, let agents act in your business systems, and choose…",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "MODEL",
+      "subject": "Meet Skydive — Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://openai.com/index/meet-skydive"
+      ]
+    }
+  ]
+}

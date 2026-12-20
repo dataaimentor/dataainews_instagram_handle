@@ -1,0 +1,31 @@
+🚀 Data AI News | 20 December 2026
+
+Models, signals, BILLIONS. 8 Data + AI updates from the last 72 hrs — FAA whistleblower says AI rollout is leaving air traffic controllers…; Is Anthropic restricting AI research for safety — or to ‘kneecap’ its…; Introducing Diffusers.js: local image, video and music generation in….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🚀 FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’
+🚀 Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?
+🧱 Introducing Diffusers.js: local image, video and music generation in your browser
+🧠 Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB
+🔐 From pilot to production: What it takes to deploy AWS Quick at enterprise scale
+🧠 OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”
+🕹️ re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands
+🧠 Meet Skydive
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
+
+📚 Sources
+• FAA whistleblower says AI rollout is leaving air traffic… — TechCrunch AI
+• Is Anthropic restricting AI research for safety — or to… — TechCrunch AI
+• Introducing Diffusers.js: local image, video and music… — Hugging Face Blog
+• Phonon gets smaller: open-sourcing three Text-to-Speech models… — Hugging Face Blog
+• From pilot to production: What it takes to deploy AWS Quick at… — AWS Machine Learning Blog
+• OpenAI and NORAD bring more holiday magic to “NORAD Tracks… — OpenAI News
+• re:Invent 2026 recap: control AI costs and govern agent fleets… — AWS Machine Learning Blog
+• Meet Skydive — OpenAI News
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #AiNews #Anthropic #Diffusers #Data #Phonon #Text #Model #Quick #Security #OpenAI #NORAD #Invent #Amazon #Agent #Meet #Skydive
