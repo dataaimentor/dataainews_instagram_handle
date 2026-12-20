@@ -121,7 +121,11 @@
     "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/",
     "https://openai.com/index/norad-tracks-santa-2026",
     "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
-    "https://openai.com/index/meet-skydive"
+    "https://openai.com/index/meet-skydive",
+    "https://openai.com/index/preserving-human-understanding",
+    "https://openai.com/business/customer-stories/mixi-codex",
+    "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+    "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
   ],
   "packages": [
     {
@@ -344,6 +348,20 @@
         "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
         "https://openai.com/index/meet-skydive"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "reel",
+      "links": [
+        "https://openai.com/index/preserving-human-understanding",
+        "https://openai.com/business/customer-stories/mixi-codex",
+        "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+        "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+        "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+      ]
     }
   ],
   "used_titles": [
@@ -420,6 +438,14 @@
     "From pilot to production: What it takes to deploy AWS Quick at enterprise scale",
     "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
     "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands",
-    "Meet Skydive"
+    "Meet Skydive",
+    "Preserving human understanding in the age of superintelligence",
+    "How teams across MIXI build software with Codex",
+    "Ollive AI keeps agents in check with the Decisions API and Codex",
+    "At CodeRabbit, a designer turns ideas into software with Codex",
+    "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
+    "Where to split large models across GPU nodes, Part 2: Inference",
+    "How we swap the Paxos quorum behind every Lakebase Postgres commit",
+    "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents"
   ]
 }

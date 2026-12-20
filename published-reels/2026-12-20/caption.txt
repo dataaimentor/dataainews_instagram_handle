@@ -1,0 +1,19 @@
+🔗 Comment SOURCES and I'll DM you the original source links
+
+🌆 Evening Brief | 20 December 2026
+8 Data + AI stories in 60 seconds:
+
+⚖️ Preserving human understanding in the age of superintelligence
+🔐 How teams across MIXI build software with Codex
+⚖️ Ollive AI keeps agents in check with the Decisions API and Codex
+🚀 At CodeRabbit, a designer turns ideas into software with Codex
+🧱 Accelerating Full-Text Search in the Lakehouse with Search Optimization
+🧱 Where to split large models across GPU nodes, Part 2: Inference
+🧱 How we swap the Paxos quorum behind every Lakebase Postgres commit
+🧬 Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents
+
+Which story changes your STACK? Comment the number 👇
+Save this and share it with a teammate who missed the news.
+Follow @dataainews for the daily Data, AI & Cloud brief — carousel 9 AM, evening reel 6 PM IST.
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #EveningBrief

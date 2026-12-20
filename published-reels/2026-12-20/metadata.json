@@ -1,0 +1,239 @@
+{
+  "date_ist": "2026-12-20",
+  "slot": "evening-18:00-IST",
+  "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
+  "keyword": "SOURCES",
+  "duration_seconds": 39.8,
+  "selection": {
+    "window_hours": 168.0,
+    "reused": [
+      "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
+      "Where to split large models across GPU nodes, Part 2: Inference",
+      "How we swap the Paxos quorum behind every Lakebase Postgres commit",
+      "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents"
+    ],
+    "fresh": 4
+  },
+  "qa": {
+    "attempts": 1,
+    "scale": 1.0,
+    "density": 0,
+    "overflow": 0,
+    "overflow_fixed": true,
+    "visual_qa": "strict-pass"
+  },
+  "audio": {
+    "bed": "soft-synth-pad-ducked",
+    "sfx": [
+      {
+        "scene": 0,
+        "at_seconds": 0.15,
+        "asset_id": "synth-breaking-news-sting",
+        "file": "assets/audio/breaking-news/sting.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 1,
+        "at_seconds": 6.15,
+        "asset_id": "synth-breaking-news-horn",
+        "file": "assets/audio/breaking-news/horn.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 2,
+        "at_seconds": 12.15,
+        "asset_id": "synth-technology-blip",
+        "file": "assets/audio/technology/blip.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 3,
+        "at_seconds": 18.15,
+        "asset_id": "synth-technology-blip",
+        "file": "assets/audio/technology/blip.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 4,
+        "at_seconds": 24.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 5,
+        "at_seconds": 30.15,
+        "asset_id": "synth-dramatic-impacts-quake",
+        "file": "assets/audio/dramatic-impacts/quake.wav",
+        "category": "dramatic-impacts",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 6,
+        "at_seconds": 36.15,
+        "asset_id": "synth-dramatic-impacts-slam",
+        "file": "assets/audio/dramatic-impacts/slam.wav",
+        "category": "dramatic-impacts",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 7,
+        "at_seconds": 42.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 8,
+        "at_seconds": 48.15,
+        "asset_id": "synth-transitions-rush",
+        "file": "assets/audio/transitions/rush.wav",
+        "category": "transitions",
+        "emotion": "breaking",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      }
+    ],
+    "sfx_attributions": []
+  },
+  "stories": [
+    {
+      "n": 1,
+      "category": "POLICY",
+      "subject": "Preserving human understanding in the age of superintelligence",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://openai.com/index/preserving-human-understanding"
+      ]
+    },
+    {
+      "n": 2,
+      "category": "SECURITY",
+      "subject": "How teams across MIXI build software with Codex",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://openai.com/business/customer-stories/mixi-codex"
+      ]
+    },
+    {
+      "n": 3,
+      "category": "POLICY",
+      "subject": "Ollive AI keeps agents in check with the Decisions API and Codex",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
+      ]
+    },
+    {
+      "n": 4,
+      "category": "AI NEWS",
+      "subject": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-14",
+      "sources": [
+        "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
+      ]
+    },
+    {
+      "n": 5,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "n": 6,
+      "category": "DATA",
+      "subject": "Where to split large models across GPU nodes, Part 2: Inference",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+      ]
+    },
+    {
+      "n": 7,
+      "category": "DATA",
+      "subject": "How we swap the Paxos quorum behind every Lakebase Postgres commit",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+      ]
+    },
+    {
+      "n": 8,
+      "category": "SCIENCE",
+      "subject": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "publisher": "NVIDIA Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+      ]
+    }
+  ]
+}

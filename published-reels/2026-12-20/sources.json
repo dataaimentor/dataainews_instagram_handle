@@ -1,0 +1,58 @@
+[
+  {
+    "n": 1,
+    "title": "Preserving human understanding in the age of superintelligence",
+    "publisher": "OpenAI News",
+    "url": "https://openai.com/index/preserving-human-understanding",
+    "published": "2026-12-14"
+  },
+  {
+    "n": 2,
+    "title": "How teams across MIXI build software with Codex",
+    "publisher": "OpenAI News",
+    "url": "https://openai.com/business/customer-stories/mixi-codex",
+    "published": "2026-12-14"
+  },
+  {
+    "n": 3,
+    "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+    "publisher": "OpenAI News",
+    "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+    "published": "2026-12-14"
+  },
+  {
+    "n": 4,
+    "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+    "publisher": "OpenAI News",
+    "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+    "published": "2026-12-14"
+  },
+  {
+    "n": 5,
+    "title": "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
+    "publisher": "Databricks Blog",
+    "url": "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+    "published": "2026-12-18"
+  },
+  {
+    "n": 6,
+    "title": "Where to split large models across GPU nodes, Part 2: Inference",
+    "publisher": "AWS Machine Learning Blog",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+    "published": "2026-12-17"
+  },
+  {
+    "n": 7,
+    "title": "How we swap the Paxos quorum behind every Lakebase Postgres commit",
+    "publisher": "Databricks Blog",
+    "url": "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
+    "published": "2026-12-17"
+  },
+  {
+    "n": 8,
+    "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+    "publisher": "NVIDIA Blog",
+    "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+    "published": "2026-12-17"
+  }
+]
