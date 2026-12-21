@@ -1,0 +1,19 @@
+🔗 Comment SOURCES and I'll DM you the original source links
+
+🌆 Evening Brief | 21 December 2026
+8 Data + AI stories in 60 seconds:
+
+🚀 The six worst technologies of 2026
+⚖️ Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in…
+🕹️ Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment
+🚀 Probability-Guided Reasoning: A New Elastic Test-Time Reasoning Paradigm
+🕹️ Should the Gate Read the Agent's Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates
+⚖️ Fast Reward Evaluation in Reinforcement Learning via Simulation Optimization
+⚖️ Rubric Optimization for LLM-Based Automated Grading with Data Synthesis
+⚖️ Small Models, Safer Agents: Adaptive Runtime Supervision for Tool-Using LLMs
+
+Which story changes your STACK? Comment the number 👇
+Save this and share it with a teammate who missed the news.
+Follow @dataainews for the daily Data, AI & Cloud brief — carousel 9 AM, evening reel 6 PM IST.
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #EveningBrief

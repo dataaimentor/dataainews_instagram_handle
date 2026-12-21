@@ -130,7 +130,15 @@
     "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
     "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
     "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
-    "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"
+    "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+    "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
+    "https://arxiv.org/abs/2612.29693",
+    "https://arxiv.org/abs/2612.29823",
+    "https://arxiv.org/abs/2612.29759",
+    "https://arxiv.org/abs/2612.29776",
+    "https://arxiv.org/abs/2612.29901",
+    "https://arxiv.org/abs/2612.29950",
+    "https://arxiv.org/abs/2612.30197"
   ],
   "packages": [
     {
@@ -381,6 +389,20 @@
         "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
         "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "reel",
+      "links": [
+        "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
+        "https://arxiv.org/abs/2612.29693",
+        "https://arxiv.org/abs/2612.29823",
+        "https://arxiv.org/abs/2612.29759",
+        "https://arxiv.org/abs/2612.29776",
+        "https://arxiv.org/abs/2612.29901",
+        "https://arxiv.org/abs/2612.29950",
+        "https://arxiv.org/abs/2612.30197"
+      ]
     }
   ],
   "used_titles": [
@@ -470,6 +492,14 @@
     "‘Dune’ director says ‘there’s no AI in the film’",
     "US Senate passes new chip export controls",
     "Timothée Chalamet closes SNL with a plea for AI guardrails",
-    "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld"
+    "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+    "The six worst technologies of 2026",
+    "Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval",
+    "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment",
+    "Probability-Guided Reasoning: A New Elastic Test-Time Reasoning Paradigm",
+    "Should the Gate Read the Agent's Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates",
+    "Fast Reward Evaluation in Reinforcement Learning via Simulation Optimization",
+    "Rubric Optimization for LLM-Based Automated Grading with Data Synthesis",
+    "Small Models, Safer Agents: Adaptive Runtime Supervision for Tool-Using LLMs"
   ]
 }
