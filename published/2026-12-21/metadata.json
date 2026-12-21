@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-21",
+  "weekday": "Monday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-19 to 2026-12-21 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Signals, billions, GATES.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — In India, astrology apps, ‘Dune’ director says ‘there’s & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "AI NEWS",
+      "subject": "In India, astrology apps have overtaken dating apps, with a boost from AI — Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "‘Dune’ director says ‘there’s no AI in the film’ — \"If it replaces human creativity, then there's a problem.\" In Brief Posted: Filmmaker Denis Villeneuve, whose “Dune Part Three” opened this weekend, recently told the Los Angeles Times that “there’s no AI in the film.” “There’s a lot of computer-generated…",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-20",
+      "sources": [
+        "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "SECURITY",
+      "subject": "US Senate passes new chip export controls — The House could take up the bill on Monday. Senate has unanimously passed additional export controls, according to CNBC.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-20",
+      "sources": [
+        "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "AI NEWS",
+      "subject": "Timothée Chalamet closes SNL with a plea for AI guardrails — Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-20",
+      "sources": [
+        "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AI NEWS",
+      "subject": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld — Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-20",
+      "sources": [
+        "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "DATA",
+      "subject": "Where to split large models across GPU nodes, Part 2: Inference — Serving a large model across GPU nodes exposes the network on every token. This second of two posts turns the part 1 workflow to inference on Amazon EKS and SageMaker HyperPod: replicate a model that fits, put pipeline parallelism across nodes when it…",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "DATA",
+      "subject": "How we swap the Paxos quorum behind every Lakebase Postgres commit — In Lakebase Postgres, high availability starts in storage. Every commit is written...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+      ]
+    }
+  ]
+}

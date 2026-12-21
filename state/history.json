@@ -125,7 +125,12 @@
     "https://openai.com/index/preserving-human-understanding",
     "https://openai.com/business/customer-stories/mixi-codex",
     "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-    "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
+    "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+    "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+    "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+    "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+    "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+    "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"
   ],
   "packages": [
     {
@@ -362,6 +367,20 @@
         "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit",
         "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "carousel",
+      "links": [
+        "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+        "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+        "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+        "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+        "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+        "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+      ]
     }
   ],
   "used_titles": [
@@ -446,6 +465,11 @@
     "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
     "Where to split large models across GPU nodes, Part 2: Inference",
     "How we swap the Paxos quorum behind every Lakebase Postgres commit",
-    "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents"
+    "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+    "In India, astrology apps have overtaken dating apps, with a boost from AI",
+    "‘Dune’ director says ‘there’s no AI in the film’",
+    "US Senate passes new chip export controls",
+    "Timothée Chalamet closes SNL with a plea for AI guardrails",
+    "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld"
   ]
 }

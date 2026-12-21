@@ -1,0 +1,31 @@
+🚀 Data AI News | 21 December 2026
+
+Signals, billions, GATES. 8 Data + AI updates from the last 72 hrs — In India, astrology apps have overtaken dating apps, with a boost…; ‘Dune’ director says ‘there’s no AI in the film’; US Senate passes new chip export controls.
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🚀 In India, astrology apps have overtaken dating apps, with a boost from AI — 100%
+🚀 ‘Dune’ director says ‘there’s no AI in the film’
+🔐 US Senate passes new chip export controls
+🚀 Timothée Chalamet closes SNL with a plea for AI guardrails
+🚀 a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld
+🧱 Accelerating Full-Text Search in the Lakehouse with Search Optimization
+🧱 Where to split large models across GPU nodes, Part 2: Inference
+🧱 How we swap the Paxos quorum behind every Lakebase Postgres commit
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
+
+📚 Sources
+• In India, astrology apps have overtaken dating apps, with a… — TechCrunch AI
+• ‘Dune’ director says ‘there’s no AI in the film’ — TechCrunch AI
+• US Senate passes new chip export controls — TechCrunch AI
+• Timothée Chalamet closes SNL with a plea for AI guardrails — TechCrunch AI
+• a16z’s Martin Casado has been so successful in AI, he’s… — TechCrunch AI
+• Accelerating Full-Text Search in the Lakehouse with Search… — Databricks Blog
+• Where to split large models across GPU nodes, Part 2: Inference — AWS Machine Learning Blog
+• How we swap the Paxos quorum behind every Lakebase Postgres… — Databricks Blog
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #India #AiNews #Dune #Senate #Security #Timoth #Chalamet #Martin #Casado #Accelerating #Full #Data #Where #Part #Paxos #Lakebase
