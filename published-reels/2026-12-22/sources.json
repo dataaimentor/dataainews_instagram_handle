@@ -1,0 +1,58 @@
+[
+  {
+    "n": 1,
+    "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+    "publisher": "AWS Machine Learning Blog",
+    "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+    "published": "2026-12-21"
+  },
+  {
+    "n": 2,
+    "title": "Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift",
+    "publisher": "AWS Machine Learning Blog",
+    "url": "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/",
+    "published": "2026-12-21"
+  },
+  {
+    "n": 3,
+    "title": "AI in science: 5 existential questions, answered",
+    "publisher": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+    "published": "2026-12-22"
+  },
+  {
+    "n": 4,
+    "title": "MIT Technology Review’s most popular stories of 2026",
+    "publisher": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/",
+    "published": "2026-12-22"
+  },
+  {
+    "n": 5,
+    "title": "AI for insurance underwriting, built on your own data",
+    "publisher": "Databricks Blog",
+    "url": "https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data",
+    "published": "2026-12-21"
+  },
+  {
+    "n": 6,
+    "title": "Production ML for the agentic era: 2026 in review",
+    "publisher": "Databricks Blog",
+    "url": "https://www.databricks.com/blog/production-ml-agentic-era-2026-review",
+    "published": "2026-12-21"
+  },
+  {
+    "n": 7,
+    "title": "GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust",
+    "publisher": "Microsoft Azure Blog",
+    "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/",
+    "published": "2026-12-21"
+  },
+  {
+    "n": 8,
+    "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+    "publisher": "TechCrunch AI",
+    "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+    "published": "2026-12-21"
+  }
+]

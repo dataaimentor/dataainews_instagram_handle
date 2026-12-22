@@ -1,0 +1,19 @@
+🔗 Comment SOURCES and I'll DM you the original source links
+
+🌆 Evening Brief | 22 December 2026
+8 Data + AI stories in 60 seconds:
+
+🕹️ Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation
+🚀 Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift
+🚀 AI in science: 5 existential questions, answered
+⚖️ MIT Technology Review’s most popular stories of 2026
+🚀 AI for insurance underwriting, built on your own data
+🕹️ Production ML for the agentic era: 2026 in review
+🔐 GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the…
+⚖️ Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it
+
+Which story changes your STACK? Comment the number 👇
+Save this and share it with a teammate who missed the news.
+Follow @dataainews for the daily Data, AI & Cloud brief — carousel 9 AM, evening reel 6 PM IST.
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #EveningBrief

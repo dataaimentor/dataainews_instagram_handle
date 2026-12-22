@@ -1,0 +1,234 @@
+{
+  "date_ist": "2026-12-22",
+  "slot": "evening-18:00-IST",
+  "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
+  "keyword": "SOURCES",
+  "duration_seconds": 46.3,
+  "selection": {
+    "window_hours": 72.0,
+    "reused": [],
+    "fresh": 8
+  },
+  "qa": {
+    "attempts": 1,
+    "scale": 1.0,
+    "density": 0,
+    "overflow": 0,
+    "overflow_fixed": true,
+    "visual_qa": "strict-pass"
+  },
+  "audio": {
+    "bed": "soft-synth-pad-ducked",
+    "sfx": [
+      {
+        "scene": 0,
+        "at_seconds": 0.15,
+        "asset_id": "synth-technology-boot",
+        "file": "assets/audio/technology/boot.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 1,
+        "at_seconds": 6.15,
+        "asset_id": "synth-technology-beep",
+        "file": "assets/audio/technology/beep.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 2,
+        "at_seconds": 12.15,
+        "asset_id": "synth-technology-circuit",
+        "file": "assets/audio/technology/circuit.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 3,
+        "at_seconds": 18.15,
+        "asset_id": "synth-technology-ping",
+        "file": "assets/audio/technology/ping.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 4,
+        "at_seconds": 24.15,
+        "asset_id": "synth-breaking-news-flash",
+        "file": "assets/audio/breaking-news/flash.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 5,
+        "at_seconds": 30.15,
+        "asset_id": "synth-technology-blip",
+        "file": "assets/audio/technology/blip.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 6,
+        "at_seconds": 36.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 7,
+        "at_seconds": 42.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 8,
+        "at_seconds": 48.15,
+        "asset_id": "synth-breaking-news-chime",
+        "file": "assets/audio/breaking-news/chime.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 3,
+        "volume": 0.19,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      }
+    ],
+    "sfx_attributions": []
+  },
+  "stories": [
+    {
+      "n": 1,
+      "category": "AGENT",
+      "subject": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/"
+      ]
+    },
+    {
+      "n": 2,
+      "category": "AI NEWS",
+      "subject": "Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/"
+      ]
+    },
+    {
+      "n": 3,
+      "category": "AI NEWS",
+      "subject": "AI in science: 5 existential questions, answered",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/"
+      ]
+    },
+    {
+      "n": 4,
+      "category": "POLICY",
+      "subject": "MIT Technology Review’s most popular stories of 2026",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/"
+      ]
+    },
+    {
+      "n": 5,
+      "category": "AI NEWS",
+      "subject": "AI for insurance underwriting, built on your own data",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data"
+      ]
+    },
+    {
+      "n": 6,
+      "category": "AGENT",
+      "subject": "Production ML for the agentic era: 2026 in review",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://www.databricks.com/blog/production-ml-agentic-era-2026-review"
+      ]
+    },
+    {
+      "n": 7,
+      "category": "SECURITY",
+      "subject": "GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust",
+      "publisher": "Microsoft Azure Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
+      ]
+    },
+    {
+      "n": 8,
+      "category": "POLICY",
+      "subject": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+      ]
+    }
+  ]
+}
