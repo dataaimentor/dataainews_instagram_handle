@@ -138,7 +138,15 @@
     "https://arxiv.org/abs/2612.29776",
     "https://arxiv.org/abs/2612.29901",
     "https://arxiv.org/abs/2612.29950",
-    "https://arxiv.org/abs/2612.30197"
+    "https://arxiv.org/abs/2612.30197",
+    "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+    "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+    "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose",
+    "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+    "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+    "https://www.databricks.com/blog/insights-powered-diagnostics",
+    "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+    "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/"
   ],
   "packages": [
     {
@@ -403,6 +411,20 @@
         "https://arxiv.org/abs/2612.29950",
         "https://arxiv.org/abs/2612.30197"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "carousel",
+      "links": [
+        "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+        "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+        "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose",
+        "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+        "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+        "https://www.databricks.com/blog/insights-powered-diagnostics",
+        "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+        "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/"
+      ]
     }
   ],
   "used_titles": [
@@ -500,6 +522,14 @@
     "Should the Gate Read the Agent's Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates",
     "Fast Reward Evaluation in Reinforcement Learning via Simulation Optimization",
     "Rubric Optimization for LLM-Based Automated Grading with Data Synthesis",
-    "Small Models, Safer Agents: Adaptive Runtime Supervision for Tool-Using LLMs"
+    "Small Models, Safer Agents: Adaptive Runtime Supervision for Tool-Using LLMs",
+    "Cyber security LLM training and long-context inference at TrendAI",
+    "Open source local AI for text, speech, and LLMs with memory on macOS",
+    "Multi-AI on Databricks: the 2026 models and how to choose",
+    "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
+    "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+    "Insights Powered by Diagnostics",
+    "Highlights from Git 2.98",
+    "These are the Copilot skills GitHub employees use every day"
   ]
 }

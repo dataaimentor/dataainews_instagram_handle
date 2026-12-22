@@ -1,0 +1,31 @@
+🚀 Data AI News | 22 December 2026
+
+Suits, signals, GATES. 8 Data + AI updates from the last 72 hrs — Cyber security LLM training and long-context inference at TrendAI; Open source local AI for text, speech, and LLMs with memory on macOS; Multi-AI on Databricks: the 2026 models and how to choose.
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🔐 Cyber security LLM training and long-context inference at TrendAI — 214seconds
+☁️ Open source local AI for text, speech, and LLMs with memory on macOS
+🧱 Multi-AI on Databricks: the 2026 models and how to choose — 2026models
+⚖️ OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence
+⚖️ AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out
+🚀 Insights Powered by Diagnostics
+🚀 Highlights from Git 2.98 — Git 2.98. Git
+🕹️ These are the Copilot skills GitHub employees use every day
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
+
+📚 Sources
+• Cyber security LLM training and long-context inference at… — AWS Machine Learning Blog
+• Open source local AI for text, speech, and LLMs with memory on… — AWS Machine Learning Blog
+• Multi-AI on Databricks: the 2026 models and how to choose — Databricks Blog
+• OpenAI’s AI agents were told to optimize chips — they tried to… — TechCrunch AI
+• AI agent Instinct now lets you browse Amazon, but you’ll need… — TechCrunch AI
+• Insights Powered by Diagnostics — Databricks Blog
+• Highlights from Git 2.98 — GitHub Blog
+• These are the Copilot skills GitHub employees use every day — GitHub Blog
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Cyber #TrendAI #Security #LLMs #Cloud #Multi #Databricks #Data #OpenAI #Policy #Instinct #Amazon #Insights #Powered #AiNews #Highlights
