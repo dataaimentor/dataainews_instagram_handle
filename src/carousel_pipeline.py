@@ -16,7 +16,8 @@ import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
-from .caption_generator import build_carousel_caption, clean_text, normalize_link
+from .caption_generator import (GUMROAD_LINE, build_carousel_caption,
+                                clean_text, normalize_link)
 from .render_carousel import render_carousel
 from .story_cards import build_card_with_qa, story_card
 
@@ -278,6 +279,7 @@ def validate_package(package_dir):
             errors.append(f"caption {len(caption)} chars exceeds 2200")
         for required in ("Which story changes your STACK? Comment the slide number",
                          "Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.",
+                         GUMROAD_LINE,
                          "8 Data + AI updates from the last 72 hours"):
             if required not in caption:
                 errors.append(f"caption missing: {required}")
