@@ -16,7 +16,8 @@ import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
-from .caption_generator import (GUMROAD_LINE, build_carousel_caption,
+from .caption_generator import (GUMROAD_LINE,
+                                build_carousel_caption,
                                 clean_text, normalize_link)
 from .render_carousel import render_carousel
 from .story_cards import build_card_with_qa, story_card
@@ -277,8 +278,9 @@ def validate_package(package_dir):
         caption = open(caption_path, encoding="utf-8").read()
         if len(caption) > 2200:
             errors.append(f"caption {len(caption)} chars exceeds 2200")
+        if caption.lower().count("follow @dataaimentor") != 1:
+            errors.append("caption must mention follow @dataaimentor exactly once")
         for required in ("Which story changes your STACK? Comment the slide number",
-                         "Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.",
                          GUMROAD_LINE,
                          "8 Data + AI updates from the last 72 hours"):
             if required not in caption:

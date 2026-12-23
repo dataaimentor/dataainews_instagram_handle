@@ -12,6 +12,8 @@ import textwrap
 BRIEF_CTA = "📘 Comment BRIEF and I'll DM you today's source links + 1-line takeaways"
 HANDLE = "@dataainews"
 MAX_CAPTION = 2200
+FOLLOW_LINE = ("Follow @dataaimentor on Instagram for daily Data, AI, "
+               "Cloud & Agentic AI updates.")
 GUMROAD_URL = "https://dataaimentor.gumroad.com/"
 GUMROAD_LINE = ("📚 Check out the latest books and interview guides from "
                 f"Data AI Mentor: {GUMROAD_URL}")
@@ -89,7 +91,7 @@ def build_carousel_caption(stories, cards, date_label, hook):
               "",
               "Save this post for your next standup or interview, and share "
               "it with a teammate who missed the news.",
-              "Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.",
+              FOLLOW_LINE,
               GUMROAD_LINE,
               "", "📚 Sources"]
     for story in stories:
@@ -111,6 +113,22 @@ def build_carousel_caption(stories, cards, date_label, hook):
         caption = "\n".join(lines)
     if len(caption) > MAX_CAPTION:
         caption = caption[:MAX_CAPTION].rsplit("\n", 1)[0]
+    # Guarantee exactly one follow-@dataaimentor line (hook/other text
+    # may already contain it): keep first, drop later duplicates.
+    seen_follow = False
+    deduped = []
+    for line in caption.split("\n"):
+        if "follow @dataaimentor" in line.lower():
+            if seen_follow:
+                continue
+            seen_follow = True
+            # Keep an existing mention as written; canonicalise only
+            # a bare follow line so hook text is never lost.
+        deduped.append(line)
+    if not seen_follow:
+        deduped.insert(max(0, len(deduped) - 2), FOLLOW_LINE)
+    caption = "\n".join(deduped)
+    assert caption.lower().count("follow @dataaimentor") == 1
     assert GUMROAD_LINE in caption and len(caption) <= MAX_CAPTION
     return caption
 
