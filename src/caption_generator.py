@@ -12,6 +12,9 @@ import textwrap
 BRIEF_CTA = "📘 Comment BRIEF and I'll DM you today's source links + 1-line takeaways"
 HANDLE = "@dataainews"
 MAX_CAPTION = 2200
+GUMROAD_URL = "https://dataaimentor.gumroad.com/"
+GUMROAD_LINE = ("📚 Check out the latest books and interview guides from "
+                f"Data AI Mentor: {GUMROAD_URL}")
 BASE_HASHTAGS = ["#DataAINews", "#AgenticAI", "#AIAgents",
                  "#ArtificialIntelligence", "#DataEngineering",
                  "#CloudComputing", "#TechNews", "#MachineLearning", "#LLM"]
@@ -87,6 +90,7 @@ def build_carousel_caption(stories, cards, date_label, hook):
               "Save this post for your next standup or interview, and share "
               "it with a teammate who missed the news.",
               "Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.",
+              GUMROAD_LINE,
               "", "📚 Sources"]
     for story in stories:
         lines.append(f"• {clean_text(story.get('title',''), 64)} — "
@@ -97,8 +101,17 @@ def build_carousel_caption(stories, cards, date_label, hook):
     while len(caption) > MAX_CAPTION and " #" in lines[-1]:
         lines[-1] = lines[-1].rsplit(" #", 1)[0]
         caption = "\n".join(lines)
+    # Still too long: shorten source titles (never the Gumroad line).
+    src_start = lines.index("📚 Sources") + 1
+    while len(caption) > MAX_CAPTION and any(
+            len(lines[i]) > 24 for i in range(src_start, len(lines) - 2)):
+        for i in range(src_start, len(lines) - 2):
+            if len(lines[i]) > 24:
+                lines[i] = lines[i][:-8].rstrip(" ,;:—-") + "…"
+        caption = "\n".join(lines)
     if len(caption) > MAX_CAPTION:
         caption = caption[:MAX_CAPTION].rsplit("\n", 1)[0]
+    assert GUMROAD_LINE in caption and len(caption) <= MAX_CAPTION
     return caption
 
 

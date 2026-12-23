@@ -24,6 +24,13 @@ GRAPH_BASE = "https://graph.facebook.com/v21.0"
 STATE_PATH = os.path.join("state", "publish_state.json")
 RAW_BASE = ("https://raw.githubusercontent.com/dataaimentor/"
             "dataainews_instagram_handle/main")
+GUMROAD_URL = "https://dataaimentor.gumroad.com/"
+# Posted as a comment on every carousel after publishing. Meta's Graph
+# API has NO pin-comment endpoint/field (IG Comment update supports
+# only `hide`), so this comment cannot be pinned via API — pinning
+# remains a manual in-app action. See docs/GUMROAD_COMMENT.md.
+GUMROAD_COMMENT = ("📚 Check out the latest books and interview guides "
+                   f"from Data AI Mentor: {GUMROAD_URL}")
 
 
 def load_publish_state(path=STATE_PATH):
@@ -201,6 +208,19 @@ class GraphPublisher:
             pass
         return media_id, permalink
 
+    def list_comments(self, media_id, limit=50):
+        result = self._get(f"{media_id}/comments",
+                           {"fields": "id,text,username", "limit": limit})
+        return result.get("data", []) or []
+
+    def post_comment(self, media_id, message):
+        """POST /{ig-media-id}/comments (needs instagram_manage_comments)."""
+        result = self._post(f"{media_id}/comments", {"message": message})
+        comment_id = result.get("id")
+        if not comment_id:
+            raise RuntimeError(f"Comment creation returned no id: {result}")
+        return comment_id
+
     def publish_carousel(self, image_urls, caption):
         child_ids = [self.create_container(
             {"image_url": url, "is_carousel_item": "true"}) for url in image_urls]
@@ -221,6 +241,53 @@ class GraphPublisher:
         return self.publish_container(container_id, caption=caption)
 
 
+def ensure_gumroad_comment(state, key, record, publisher, state_path):
+    """Post the Gumroad link comment once per carousel; never duplicate.
+
+    Dedupe layers: (1) comment id recorded in publish_state, (2) an
+    existing comment on the media already containing the Gumroad URL
+    is adopted instead of posting again (covers a crash between the
+    API post and the state save). Failure is recorded, not raised:
+    the carousel is already live and must not be republished for a
+    comment. A later publish() call retries via already_published.
+    Pinning is not possible via Graph API (no pin field/endpoint).
+    """
+    if record.get("gumroad_comment_id"):
+        return {"gumroad_comment_status": "already_commented",
+                "gumroad_comment_id": record["gumroad_comment_id"],
+                "gumroad_pinned": False}
+    media_id = record.get("media_id")
+    if not media_id:
+        return {"gumroad_comment_status": "skipped_no_media_id",
+                "gumroad_pinned": False}
+    try:
+        for comment in publisher.list_comments(media_id):
+            if GUMROAD_URL in (comment.get("text") or ""):
+                record["gumroad_comment_id"] = comment.get("id", "")
+                record["gumroad_comment_status"] = "adopted_existing"
+                state["published"][key] = record
+                save_publish_state(state, state_path)
+                return {"gumroad_comment_status": "adopted_existing",
+                        "gumroad_comment_id": record["gumroad_comment_id"],
+                        "gumroad_pinned": False}
+        comment_id = publisher.post_comment(media_id, GUMROAD_COMMENT)
+    except Exception as exc:  # live post must not fail/republish
+        record["gumroad_comment_status"] = "failed"
+        record["gumroad_comment_error"] = str(exc)[:500]
+        state["published"][key] = record
+        save_publish_state(state, state_path)
+        return {"gumroad_comment_status": "failed",
+                "gumroad_comment_error": record["gumroad_comment_error"],
+                "gumroad_pinned": False}
+    record["gumroad_comment_id"] = comment_id
+    record["gumroad_comment_status"] = "posted"
+    record.pop("gumroad_comment_error", None)
+    state["published"][key] = record
+    save_publish_state(state, state_path)
+    return {"gumroad_comment_status": "posted",
+            "gumroad_comment_id": comment_id, "gumroad_pinned": False}
+
+
 def publish(kind, date_str, caption, image_urls=None, video_url=None,
             cover_url=None, dry_run=True, auto_publish=None,
             state_path=STATE_PATH, publisher=None, verifier=verify_media_url,
@@ -235,8 +302,23 @@ def publish(kind, date_str, caption, image_urls=None, video_url=None,
     key = f"{date_str}:{kind}:{slot}" if slot else f"{date_str}:{kind}"
     state = load_publish_state(state_path)
     if key in state["published"]:
-        return {"status": "already_published", "key": key,
-                **state["published"][key]}
+        record = state["published"][key]
+        result = {"status": "already_published", "key": key, **record}
+        # Carousel already live but Gumroad comment missing/failed:
+        # retry ONLY the comment, never republish the post.
+        if (kind == "carousel" and not dry_run and auto_publish
+                and not record.get("gumroad_comment_id")):
+            pub = publisher
+            if pub is None:
+                ig_user_id = os.getenv("IG_USER_ID", "")
+                access_token = os.getenv("IG_ACCESS_TOKEN", "")
+                if ig_user_id and access_token:
+                    pub = GraphPublisher(ig_user_id, access_token,
+                                         session=session)
+            if pub is not None:
+                result.update(ensure_gumroad_comment(
+                    state, key, record, pub, state_path))
+        return result
     if kind == "carousel":
         plan = build_carousel_payloads(image_urls or [], caption)
         urls = list(image_urls or [])
@@ -273,4 +355,11 @@ def publish(kind, date_str, caption, image_urls=None, video_url=None,
         record["slot"] = slot
     state["published"][key] = record
     save_publish_state(state, state_path)
-    return {"status": "published", "key": key, **record}
+    result = {"status": "published", "key": key, **record}
+    if kind == "carousel":
+        result.update(ensure_gumroad_comment(
+            state, key, record, publisher, state_path))
+        result.update({k: record[k] for k in
+                       ("gumroad_comment_id", "gumroad_comment_status")
+                       if k in record})
+    return result
