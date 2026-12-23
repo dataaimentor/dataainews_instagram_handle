@@ -1,0 +1,234 @@
+{
+  "date_ist": "2026-12-23",
+  "slot": "evening-18:00-IST",
+  "format": "Evening Brief: cover + 8 stories + CTA, 1080x1920",
+  "keyword": "SOURCES",
+  "duration_seconds": 45.7,
+  "selection": {
+    "window_hours": 72.0,
+    "reused": [],
+    "fresh": 8
+  },
+  "qa": {
+    "attempts": 1,
+    "scale": 1.0,
+    "density": 0,
+    "overflow": 0,
+    "overflow_fixed": true,
+    "visual_qa": "strict-pass"
+  },
+  "audio": {
+    "bed": "soft-synth-pad-ducked",
+    "sfx": [
+      {
+        "scene": 0,
+        "at_seconds": 0.15,
+        "asset_id": "synth-technology-data",
+        "file": "assets/audio/technology/data.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 2,
+        "volume": 0.16,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 1,
+        "at_seconds": 6.15,
+        "asset_id": "synth-technology-robot",
+        "file": "assets/audio/technology/robot.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 2,
+        "at_seconds": 12.15,
+        "asset_id": "synth-breaking-news-ticker",
+        "file": "assets/audio/breaking-news/ticker.wav",
+        "category": "breaking-news",
+        "emotion": "serious",
+        "intensity": 4,
+        "volume": 0.22,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 3,
+        "at_seconds": 18.15,
+        "asset_id": "synth-breaking-news-siren-soft",
+        "file": "assets/audio/breaking-news/siren-soft.wav",
+        "category": "breaking-news",
+        "emotion": "breaking",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 4,
+        "at_seconds": 24.15,
+        "asset_id": "synth-funny-reactions-bonk",
+        "file": "assets/audio/funny-reactions/bonk.wav",
+        "category": "funny-reactions",
+        "emotion": "funny",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 5,
+        "at_seconds": 30.15,
+        "asset_id": "synth-anime-hype-sparkle",
+        "file": "assets/audio/anime-hype/sparkle.wav",
+        "category": "anime-hype",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 6,
+        "at_seconds": 36.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 7,
+        "at_seconds": 42.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      },
+      {
+        "scene": 8,
+        "at_seconds": 48.15,
+        "asset_id": "synth-technology-scan",
+        "file": "assets/audio/technology/scan.wav",
+        "category": "technology",
+        "emotion": "technology",
+        "intensity": 1,
+        "volume": 0.13,
+        "licence": "CC0",
+        "attribution_required": false,
+        "creator": "Data AI News (synth)",
+        "source_url": "https://github.com/dataaimentor/dataainews_instagram_handle/blob/main/audio/generate_synth_assets.py"
+      }
+    ],
+    "sfx_attributions": []
+  },
+  "stories": [
+    {
+      "n": 1,
+      "category": "CLOUD",
+      "subject": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/"
+      ]
+    },
+    {
+      "n": 2,
+      "category": "DATA",
+      "subject": "This astrophysicist’s techniques could reveal the very first stars",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/"
+      ]
+    },
+    {
+      "n": 3,
+      "category": "OPEN MODEL",
+      "subject": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/"
+      ]
+    },
+    {
+      "n": 4,
+      "category": "MODEL",
+      "subject": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+      ]
+    },
+    {
+      "n": 5,
+      "category": "AGENT",
+      "subject": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+      ]
+    },
+    {
+      "n": 6,
+      "category": "SECURITY",
+      "subject": "An update on OpenAI’s approach to safety cases",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://openai.com/index/openai-safety-cases-update"
+      ]
+    },
+    {
+      "n": 7,
+      "category": "AI NEWS",
+      "subject": "Opening an OpenAI Office in Canada",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://openai.com/index/opening-an-openai-office-in-canada"
+      ]
+    },
+    {
+      "n": 8,
+      "category": "MODEL",
+      "subject": "Why biologists sense an AI reckoning ahead",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
+      ]
+    }
+  ]
+}
