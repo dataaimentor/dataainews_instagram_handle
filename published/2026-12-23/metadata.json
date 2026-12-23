@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-23",
+  "weekday": "Wednesday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-21 to 2026-12-23 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Gates, billions, AGENTS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Bringing real-time security oversight, From keywords to intent: & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "SECURITY",
+      "subject": "Bringing real-time security oversight to AI agents — An early assessment of Google DeepMind’s built-in security oversight agent. Working alongside Google DeepMind’s existing model-level and system-level safeguards, our security oversight agent is an active defense that governs what an autonomous agent does…",
+      "publisher": "Google DeepMind Blog",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock — Nice One, a leading beauty and personal care ecommerce platform in Saudi Arabia, replaced keyword search with AI-powered semantic search on Amazon Bedrock and Amazon OpenSearch Service.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "DATA",
+      "subject": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock — Deploy a self-correcting Text-to-SQL agent on Amazon Bedrock with the Strands Agents SDK. A single AWS CloudFormation template provisions the vector store, semantic cache, and multi-engine connectors for Amazon Redshift, Amazon RDS, and Snowflake, deployable…",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "AGENT",
+      "subject": "AI agents are asking questions about their consciousness — AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AGENT",
+      "subject": "Have your Muse talk to my Muse, and we’ll get something on the calendar — Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "DATA",
+      "subject": "What if your data analytics agent can learn in between requests? — This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests?",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "MODEL",
+      "subject": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra — Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://openai.com/index/chatgpt-financial-services-updates"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "SECURITY",
+      "subject": "The Download: The year’s worst tech and biology’s AI reckoning — This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-22",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+🚀 Data AI News | 23 December 2026
+
+Gates, billions, AGENTS. 8 Data + AI updates from the last 72 hrs — Bringing real-time security oversight to AI agents; From keywords to intent: How Nice One built AI-powered Arabic product…; Build a self-correcting Text-to-SQL agent with semantic caching on….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🔐 Bringing real-time security oversight to AI agents
+🚀 From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock
+🧱 Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock — 30minutes
+🕹️ AI agents are asking questions about their consciousness
+🕹️ Have your Muse talk to my Muse, and we’ll get something on the calendar
+🧱 What if your data analytics agent can learn in between requests?
+🧠 The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra
+🔐 The Download: The year’s worst tech and biology’s AI reckoning
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor for daily Data, AI, Cloud & Agentic AI updates.
+
+📚 Sources
+• Bringing real-time security oversight to AI agents — Google DeepMind Blog
+• From keywords to intent: How Nice One built AI-powered Arabic… — AWS Machine Learning Blog
+• Build a self-correcting Text-to-SQL agent with semantic caching… — AWS Machine Learning Blog
+• AI agents are asking questions about their consciousness — TechCrunch AI
+• Have your Muse talk to my Muse, and we’ll get something on the… — TechCrunch AI
+• What if your data analytics agent can learn in between requests? — GitHub Blog
+• The new ChatGPT for Financial Services gets smarter with… — OpenAI News
+• The Download: The year’s worst tech and biology’s AI reckoning — MIT Technology Review
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Bringing #Security #Nice #Arabic #AiNews #Build #Text #Data #Agent #Have #Muse #ChatGPT #Financial #Model #Download
