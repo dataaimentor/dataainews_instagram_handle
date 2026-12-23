@@ -7,7 +7,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from src.caption_generator import GUMROAD_LINE, GUMROAD_URL, build_carousel_caption
+from src.caption_generator import (FOLLOW_LINE, GUMROAD_LINE, GUMROAD_URL,
+                                   build_carousel_caption)
 from src.instagram_publisher import GUMROAD_COMMENT, publish
 
 
@@ -49,6 +50,18 @@ class CaptionTests(unittest.TestCase):
         self.assertIn(GUMROAD_LINE, caption)
         self.assertIn(GUMROAD_URL, caption)
         self.assertLessEqual(len(caption), 2200)
+
+    def test_follow_dataaimentor_exactly_once(self):
+        stories, cards = stories_cards()
+        caption = build_carousel_caption(
+            stories, cards, "23 December 2026",
+            "Follow @dataaimentor for more! Great hook.")
+        self.assertEqual(caption.lower().count("follow @dataaimentor"), 1)
+        self.assertIn("Follow @dataaimentor for more!", caption)
+        normal = build_carousel_caption(stories, cards, "23 December 2026", "Hook.")
+        self.assertIn(FOLLOW_LINE, normal)
+        self.assertIn("@dataaimentor on Instagram", normal)
+        self.assertEqual(normal.lower().count("follow @dataaimentor"), 1)
 
     def test_gumroad_survives_long_titles(self):
         stories, cards = stories_cards(title_len=300)
