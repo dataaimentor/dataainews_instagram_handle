@@ -170,7 +170,15 @@
     "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
     "https://openai.com/index/openai-safety-cases-update",
     "https://openai.com/index/opening-an-openai-office-in-canada",
-    "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
+    "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+    "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality",
+    "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+    "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+    "https://openai.com/index/surprising-agent-behavior-in-eim1",
+    "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/",
+    "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
   ],
   "packages": [
     {
@@ -491,6 +499,20 @@
         "https://openai.com/index/opening-an-openai-office-in-canada",
         "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality",
+        "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+        "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+        "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+        "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+        "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/",
+        "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
+      ]
     }
   ],
   "used_titles": [
@@ -620,6 +642,14 @@
     "Cognition brings its AI coding agent Devin to iPhone and iPad",
     "An update on OpenAI’s approach to safety cases",
     "Opening an OpenAI Office in Canada",
-    "Why biologists sense an AI reckoning ahead"
+    "Why biologists sense an AI reckoning ahead",
+    "Mind the gap between rocket ships and reality",
+    "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+    "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+    "Inside Anthropic, AI agents run the show and humans try to catch up",
+    "A Sonnet for Another Machine",
+    "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+    "The problem with crop-based jet fuel",
+    "See the data behind our investigation of deaths at the border"
   ]
 }

@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-24",
+  "weekday": "Thursday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-22 to 2026-12-24 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Suits, agents, LABS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Mind the gap between, Bring third-party guardrails to & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "POLICY",
+      "subject": "Mind the gap between rocket ships and reality — Mina Alaghband, Field Chief Customer Officer at Databricks, has spoken with dozens...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "POLICY",
+      "subject": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore — Amazon Bedrock AgentCore now supports third-party guardrails, so you can apply security checks from providers you already use to agent prompts, model responses, and tool interactions.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-24",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "AGENT",
+      "subject": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI — A recap of the inaugural Seattle AWS Quick User Group meetup, where more than 120 attendees learned and built with agentic AI using AWS Quick, including a personal \"second brain\" that runs on your calendar and email and an app built and published in a single…",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "SCIENCE",
+      "subject": "Inside Anthropic, AI agents run the show and humans try to catch up — Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AGENT",
+      "subject": "A Sonnet for Another Machine — OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://openai.com/index/surprising-agent-behavior-in-eim1"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "POLICY",
+      "subject": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’ — \"Models are now smarter than people in some important ways,\" Altman wrote in a post on X. “Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.” Altman and his peers…",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AI NEWS",
+      "subject": "The problem with crop-based jet fuel — Jet fuel prices have basically doubled over the past year. Wouldn’t it be great if we could just … grow more fuel to power our planes?",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "SCIENCE",
+      "subject": "See the data behind our investigation of deaths at the border — Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
+      ]
+    }
+  ]
+}

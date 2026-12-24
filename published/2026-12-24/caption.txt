@@ -1,0 +1,32 @@
+🚀 Data AI News | 24 December 2026
+
+Suits, agents, LABS. 8 Data + AI updates from the last 72 hrs — Mind the gap between rocket ships and reality; Bring third-party guardrails to your AI agents in Amazon Bedrock…; Seattle’s inaugural AWS Quick User Group: smarter workdays with….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+⚖️ Mind the gap between rocket ships and reality
+⚖️ Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore
+🕹️ Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI
+🧬 Inside Anthropic, AI agents run the show and humans try to catch up
+🕹️ A Sonnet for Another Machine
+⚖️ Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’
+🚀 The problem with crop-based jet fuel
+🧬 See the data behind our investigation of deaths at the border
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• Mind the gap between rocket ships and reality — Databricks Blog
+• Bring third-party guardrails to your AI agents in Amazon… — AWS Machine Learning Blog
+• Seattle’s inaugural AWS Quick User Group: smarter workdays with… — AWS Machine Learning Blog
+• Inside Anthropic, AI agents run the show and humans try to… — TechCrunch AI
+• A Sonnet for Another Machine — OpenAI News
+• Sam Altman proposes a new federal agency, says AI safety… — TechCrunch AI
+• The problem with crop-based jet fuel — MIT Technology Review
+• See the data behind our investigation of deaths at the border — MIT Technology Review
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Mind #Policy #Bring #Amazon #Seattle #Quick #Agent #Inside #Anthropic #Science #Sonnet #Another #Altman #AiNews
