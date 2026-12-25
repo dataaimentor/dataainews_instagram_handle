@@ -371,5 +371,30 @@ def build_card_with_qa(story):
                                card["category"])
         errors = validate_card(story, card)
     if errors:
-        raise ValueError(f"card QA still failing after loop-back: {errors}")
+        # Cosmetic QA must never fail the slot (evening run 51826555781):
+        # aggressively shorten/sanitize cover + story text and return the
+        # best safe card instead of raising. Foreign numbers and scrape
+        # junk are stripped; remaining text is title-derived only.
+        print(f"card QA sanitizing after loop-back: {errors}")
+        title = _short(clean_text(story.get("title", ""), 120), 64)
+        card["title"] = title
+        card["headline"] = headline_html(title)
+        card["subtitle"] = _short(title, 120) + "."
+        card["stats"] = [(_short(b, 18), _short(l, 36))
+                         for b, l in card["stats"]
+                         if not (_norm_numbers(b) - own)
+                         and not _JUNK_MARKERS.search(f"{b} {l}")][:3]
+        if not card["stats"]:
+            card["stats"] = [(card["category"].title(), "story category")]
+        card["details"] = [(card["emoji"], t, _short(title, 110))
+                           for _, t, _ in card["details"]]
+        card["why"] = _why_for(title, card["category"])
+        errors = validate_card(story, card)
+        if errors:  # last resort: generic safe card, still publishable
+            card["stats"] = [(card["category"].title(), "story category")]
+            card["subtitle"] = "Latest Data + AI update."
+            card["details"] = [(card["emoji"], t,
+                                "Latest Data + AI update.")
+                               for _, t, _ in card["details"]]
+            print(f"card QA generic fallback: {errors}")
     return card
