@@ -1,17 +1,17 @@
 🚀 Data AI News | 25 December 2026
 
-Agents, labs, SIGNALS. 8 Data + AI updates from the last 72 hrs — In defense of OpenAI’s anti-capitalist poet AI agents; Why tech made us feel insane this year; Popular to-do app Things now works with ChatGPT and Claude.
+Labs, agents, GATES. 8 Data + AI updates from the last 72 hrs — Tiny trackers are unlocking the lives of insects; Production Engineering Benchmark (PEB): Grading AI Agents on Live…; Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent….
 
 8 Data + AI updates from the last 72 hours you can't skip:
 
-🕹️ In defense of OpenAI’s anti-capitalist poet AI agents
-🚀 Why tech made us feel insane this year
-🕹️ Popular to-do app Things now works with ChatGPT and Claude
-🧠 AI is giving people an extreme case of future shock — 1,600
-☁️ How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick
-🧬 Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.
-🕹️ Centralize your dashboards in AWS Quick with agentic BI migration
-🧬 The Download: Science’s existential AI crisis and the right to know
+🧬 Tiny trackers are unlocking the lives of insects
+🕹️ Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems
+🧬 Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics — 61%
+🔐 Palo Alto Networks to acquire Terra Security to tackle AI security threats
+🔐 Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off
+🚀 Animating worlds
+⚖️ Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore
+🕹️ Build agentic workflows for in-house legal teams with AWS Quick and Harvey
 
 Which story changes your STACK? Comment the slide number 👇
 
@@ -20,13 +20,13 @@ Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates
 📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
 
 📚 Sources
-• In defense of OpenAI’s anti-capitalist poet AI agents — TechCrunch AI
-• Why tech made us feel insane this year — TechCrunch AI
-• Popular to-do app Things now works with ChatGPT and Claude — TechCrunch AI
-• AI is giving people an extreme case of future shock — MIT Technology Review
-• How Hewlett Packard Enterprise (HPE) built multicloud financial… — AWS Machine Learning Blog
-• Federal surveillance video could reveal the truth about border… — MIT Technology Review
-• Centralize your dashboards in AWS Quick with agentic BI… — AWS Machine Learning Blog
-• The Download: Science’s existential AI crisis and the right to… — MIT Technology Review
+• Tiny trackers are unlocking the lives of insects — MIT Technology Review
+• Production Engineering Benchmark (PEB): Grading AI Agents on… — arXiv cs.AI
+• Are Multiple AI Agents Smarter than One? Benchmarking… — arXiv cs.AI
+• Palo Alto Networks to acquire Terra Security to tackle AI… — TechCrunch AI
+• Cloudflare reports 3,000% jump in cyberattack response calls in… — TechCrunch AI
+• Animating worlds — OpenAI News
+• Author Dogwood policies in your coding agent for Amazon Bedrock… — AWS Machine Learning Blog
+• Build agentic workflows for in-house legal teams with AWS Quick… — AWS Machine Learning Blog
 
-#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #OpenAI #Agent #AiNews #Popular #Things #Model #Hewlett #Packard #Cloud #Federal #Science #Centralize #Quick #Download
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Tiny #Science #Production #Engineering #Agent #Multiple #Agents #Palo #Alto #Security #Cloudflare #December #Animating #AiNews #Author #Dogwood

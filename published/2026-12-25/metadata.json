@@ -6,87 +6,87 @@
   "palette": "Brand purple + coral on off-white, pastel outlined cards",
   "window_ist": "2026-12-23 to 2026-12-25 (inclusive)",
   "cta_line": "Which story changes your STACK?",
-  "cover_title": "Agents, labs, SIGNALS.",
-  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — In defense of OpenAI’s, Why tech made us & more.",
+  "cover_title": "Labs, agents, GATES.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Tiny trackers are unlocking, Production Engineering Benchmark (PEB): & more.",
   "stories": [
     {
       "slide": 2,
-      "category": "AGENT",
-      "subject": "In defense of OpenAI’s anti-capitalist poet AI agents — These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
-      "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-24",
+      "category": "SCIENCE",
+      "subject": "Tiny trackers are unlocking the lives of insects — In an app on his phone, Jaret Daniels could see the line of small blue dots heading north from central Florida.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-25",
       "sources": [
-        "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+        "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/"
       ]
     },
     {
       "slide": 3,
-      "category": "AI NEWS",
-      "subject": "Why tech made us feel insane this year — The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
-      "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-24",
+      "category": "AGENT",
+      "subject": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems — AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests in frozen environments, leaving many production-grade situations unevaluated.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
       "sources": [
-        "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/"
+        "https://arxiv.org/abs/2612.37838"
       ]
     },
     {
       "slide": 4,
-      "category": "AGENT",
-      "subject": "Popular to-do app Things now works with ChatGPT and Claude — TechCrunch AI",
-      "publisher": "TechCrunch AI",
-      "publication_date": "2026-12-24",
+      "category": "SCIENCE",
+      "subject": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics — Multi-agent systems (MAS), which combine large language model (LLM) agents in roles such as solver and critic, are a popular way to make LLMs more capable in science research, but whether they outperform a single reasoning model, and at what cost, is an open…",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
       "sources": [
-        "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+        "https://arxiv.org/abs/2612.38051"
       ]
     },
     {
       "slide": 5,
-      "category": "MODEL",
-      "subject": "AI is giving people an extreme case of future shock — Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son.",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-24",
+      "category": "SECURITY",
+      "subject": "Palo Alto Networks to acquire Terra Security to tackle AI security threats — Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-23",
       "sources": [
-        "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/"
+        "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
       ]
     },
     {
       "slide": 6,
-      "category": "CLOUD",
-      "subject": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick — HPE's FinOps team made multicloud cost management self-service by building an AI-powered semantic layer on AWS Quick.",
-      "publisher": "AWS Machine Learning Blog",
+      "category": "SECURITY",
+      "subject": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off — AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
+      "publisher": "TechCrunch AI",
       "publication_date": "2026-12-23",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/"
+        "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
       ]
     },
     {
       "slide": 7,
-      "category": "SCIENCE",
-      "subject": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it. — After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office.",
-      "publisher": "MIT Technology Review",
+      "category": "AI NEWS",
+      "subject": "Animating worlds — A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "publisher": "OpenAI News",
       "publication_date": "2026-12-23",
       "sources": [
-        "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
+        "https://openai.com/index/animating-worlds"
       ]
     },
     {
       "slide": 8,
-      "category": "AGENT",
-      "subject": "Centralize your dashboards in AWS Quick with agentic BI migration — BI migration in AWS Quick rebuilds an existing Tableau or Power BI dashboard as an AWS Quick Sight analysis from a single conversation in Quick chat.",
+      "category": "POLICY",
+      "subject": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore — The writing-agentcore-policy skill turns natural language policy rules into validated Dogwood policies for Amazon Bedrock AgentCore, right inside your coding agent.",
       "publisher": "AWS Machine Learning Blog",
-      "publication_date": "2026-12-23",
+      "publication_date": "2026-12-22",
       "sources": [
-        "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
+        "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/"
       ]
     },
     {
       "slide": 9,
-      "category": "SCIENCE",
-      "subject": "The Download: Science’s existential AI crisis and the right to know — AI automates discoveries, worries researchers",
-      "publisher": "MIT Technology Review",
-      "publication_date": "2026-12-23",
+      "category": "AGENT",
+      "subject": "Build agentic workflows for in-house legal teams with AWS Quick and Harvey — Learn how in-house legal teams can use the Harvey Legal AI connector in AWS Quick to get cited responses from Harvey Vaults and research knowledge sources, and combine them with business data.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-22",
       "sources": [
-        "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/"
+        "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/"
       ]
     }
   ]
