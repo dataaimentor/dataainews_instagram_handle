@@ -360,6 +360,14 @@ def publish(kind, date_str, caption, image_urls=None, video_url=None,
             if pub is not None:
                 result.update(ensure_gumroad_comment(
                     state, key, record, pub, state_path))
+        # IG already live: cross-post FB/Threads if not done yet
+        # (first enablement backfills today; dedupe per platform).
+        if kind == "carousel" and not dry_run and auto_publish and image_urls:
+            from src.crosspost import ensure_crossposts
+            result.update(ensure_crossposts(
+                state, key, record, image_urls, caption,
+                save_state=lambda st: save_publish_state(st, state_path),
+                session=session))
         return result
     if kind == "carousel":
         plan = build_carousel_payloads(image_urls or [], caption)
@@ -409,4 +417,9 @@ def publish(kind, date_str, caption, image_urls=None, video_url=None,
         result.update({k: record[k] for k in
                        ("gumroad_comment_id", "gumroad_comment_status")
                        if k in record})
+        from src.crosspost import ensure_crossposts
+        result.update(ensure_crossposts(
+            state, key, record, urls, caption,
+            save_state=lambda st: save_publish_state(st, state_path),
+            session=session))
     return result
