@@ -1,0 +1,47 @@
+name: Top-post story (12:30/17:30/20:30 IST)
+on:
+  workflow_dispatch:
+    inputs:
+      publish: {description: "Publish story", type: boolean, default: false}
+      slot: {description: "Slot IST", type: choice, options: ["1230","1730","2030"], default: "1230"}
+  schedule:
+    - cron: "0 7 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 15 * * *"
+permissions: {contents: write}
+concurrency: {group: dataai-news-story-top-post, cancel-in-progress: false}
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Resolve slot
+        id: slot
+        run: |
+          case "${{ github.event.schedule }}" in
+            "0 7 * * *") SLOT="1230" ;;
+            "0 12 * * *") SLOT="1730" ;;
+            "0 15 * * *") SLOT="2030" ;;
+            *) SLOT="${{ inputs.slot }}" ;;
+          esac
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+      - run: pip install requests==2.32.3 Pillow==11.0.0
+      - name: Fonts
+        run: |
+          mkdir -p assets/fonts
+          curl -fsSL -o assets/fonts/Caveat.ttf "https://github.com/google/fonts/raw/main/ofl/caveat/Caveat%5Bwght%5D.ttf" || true
+          curl -fsSL -o assets/fonts/Kalam-Regular.ttf "https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Regular.ttf" || true
+          curl -fsSL -o assets/fonts/Kalam-Bold.ttf "https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Bold.ttf" || true
+      - name: Generate
+        env: {IG_USER_ID: "${{ secrets.IG_USER_ID }}", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}"}
+        run: python scripts/story_top_post.py --slot "${{ steps.slot.outputs.slot }}" --date "$(TZ=Asia/Kolkata date +%F)" --generate-only
+      - run: bash scripts/commit_and_push.sh "Data AI News top-post story $(TZ=Asia/Kolkata date +%F) slot ${{ steps.slot.outputs.slot }}" published-stories/
+      - name: Publish
+        if: github.event_name == 'schedule' || inputs.publish
+        env: {IG_USER_ID: "${{ secrets.IG_USER_ID }}", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}", AUTO_PUBLISH: "${{ vars.AUTO_PUBLISH }}", RAW_BASE_URL: "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}"}
+        run: python scripts/story_top_post.py --slot "${{ steps.slot.outputs.slot }}" --date "$(TZ=Asia/Kolkata date +%F)" --publish-only
+      - if: always()
+        run: bash scripts/commit_and_push.sh "Publish top-post story state" state/publish_state.json
