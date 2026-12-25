@@ -1,78 +1,25 @@
 """Evening music video-slide carousel (separate from morning flow).
 
 Morning ~09:00 IST photo carousel (published/<date>/) is untouched.
-This module builds the evening package in published-music/<date>/:
-fresh stories (deduped vs history + morning + evening packages),
-same locked slide design, each JPG rendered to a ~5s 1080x1350 MP4
-with an original synth soft-news bed baked in (CC0 by construction,
-no samples / copyrighted audio). Music is one continuous track sliced
-into sequential per-slide segments, so swiping approximates one song
-(audio still restarts per slide in Instagram; feed autoplay is muted
-until tap). Published to Instagram only, guard "<date>:carousel-music",
-never the morning "<date>:carousel" guard, no crosspost.
+Evening package in published-music/<date>/: fresh stories, same locked
+slide design, each JPG rendered to a ~5s 1080x1350 MP4 with music
+from the 40-track original library (src/music_library.py: 20 acoustic
+guitar/piano hype + 20 DJ/high-bass, procedural synth CC0, generated
+on demand, date rotation with anti-repeat). One track sliced into
+sequential per-slide segments. IG only, guard "<date>:carousel-music".
 """
-import hashlib
 import json
-import math
 import os
-import struct
 import subprocess
-import wave
 
 from src.instagram_publisher import (RAW_BASE, STATE_PATH, GraphPublisher,
                                      load_publish_state, save_publish_state,
                                      verify_media_urls)
+from src.music_library import (load_music_history, record_track,
+                               select_track, synth_track_wav)
 
 OUT_ROOT = "published-music"
 SLIDE_SECONDS = 5.0
-SR = 44100
-PROGRESSIONS = [
-    [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63],
-     [261.63, 329.63, 392.0], [196.0, 246.94, 293.66]],
-    [[196.0, 246.94, 293.66], [164.81, 196.0, 246.94],
-     [261.63, 329.63, 392.0], [220.0, 261.63, 329.63]],
-    [[174.61, 220.0, 261.63], [196.0, 246.94, 293.66],
-     [220.0, 261.63, 329.63], [164.81, 196.0, 246.94]],
-    [[146.83, 174.61, 220.0], [196.0, 246.94, 293.66],
-     [174.61, 220.0, 261.63], [220.0, 261.63, 329.63]],
-]
-
-
-def variation_for_date(date_str):
-    digest = int(hashlib.sha256(date_str.encode()).hexdigest()[:8], 16)
-    return {"progression": digest % len(PROGRESSIONS),
-            "tempo_step": 0.34 + (digest % 5) * 0.03}
-
-
-def synth_track_wav(path, date_str, seconds):
-    var = variation_for_date(date_str)
-    chords = PROGRESSIONS[var["progression"]]
-    step = var["tempo_step"]
-    seg_len = SLIDE_SECONDS / 2
-    n = int(SR * seconds)
-    frames = bytearray()
-    for i in range(n):
-        t = i / SR
-        seg = int(t / seg_len) % len(chords)
-        local = t - int(t / seg_len) * seg_len
-        fade = min(local / 0.4, 1.0) * min((seg_len - local) / 0.4, 1.0)
-        v = sum(math.sin(2 * math.pi * f * t)
-                for f in chords[seg]) / 3 * 0.16 * fade
-        s_idx = int(t / step)
-        pt = t - s_idx * step
-        pf = chords[seg][s_idx % 3] * 2
-        v += math.sin(2 * math.pi * pf * t) * math.exp(-pt * 6) * 0.10
-        bt = t % (step * 2)
-        v += math.sin(2 * math.pi * 55 * t) * math.exp(-bt * 18) * 0.08
-        v *= min(t / 0.3, 1.0) * min((seconds - t) / 0.6, 1.0)
-        v = max(-0.85, min(0.85, v))
-        frames += struct.pack("<h", int(v * 32767))
-    with wave.open(path, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(bytes(frames))
-    return var
 
 
 def ffmpeg_slide_cmd(jpg, track_wav, start, out_mp4):
@@ -83,27 +30,46 @@ def ffmpeg_slide_cmd(jpg, track_wav, start, out_mp4):
           "format=yuv420p")
     af = (f"atrim=start={start}:end={start + SLIDE_SECONDS},"
           "asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.25,"
-          f"afade=t=out:st={SLIDE_SECONDS - 0.35}:d=0.35,volume=0.9")
+          f"afade=t=out:st={SLIDE_SECONDS - 0.35}:d=0.35,volume=1.0")
     return ["ffmpeg", "-y", "-loop", "1", "-i", jpg, "-i", track_wav,
             "-vf", vf, "-af", af, "-t", str(SLIDE_SECONDS),
             "-c:v", "libx264", "-crf", "23", "-preset", "medium",
-            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
             out_mp4]
 
 
-def render_video_slides(package_dir, date_str, runner=subprocess.run):
+def render_video_slides(package_dir, date_str, runner=subprocess.run,
+                        track=None, history_path=None):
     jpgs = sorted(f for f in os.listdir(package_dir) if f.endswith(".jpg"))
     if len(jpgs) != 10:
         raise ValueError(f"expected 10 slides in {package_dir}, "
                          f"found {len(jpgs)}")
-    track = os.path.join(package_dir, "_music-track.wav")
-    var = synth_track_wav(track, date_str, SLIDE_SECONDS * len(jpgs))
+    if track is None:
+        history = load_music_history(history_path) if history_path \
+            else load_music_history()
+        # Anti-repeat survives even if state/music_history.json was not
+        # committed: recent package metadata records the track used.
+        if os.path.isdir(OUT_ROOT):
+            for day in sorted(os.listdir(OUT_ROOT)):
+                meta_file = os.path.join(OUT_ROOT, day, "metadata.json")
+                if day in history or not os.path.exists(meta_file):
+                    continue
+                try:
+                    with open(meta_file, encoding="utf-8") as fh:
+                        music = json.load(fh).get("music", {})
+                    if music.get("track_id"):
+                        history[day] = {"track_id": music["track_id"]}
+                except (OSError, ValueError):
+                    pass
+        track = select_track(date_str, history)
+    track_wav = os.path.join(package_dir, "_music-track.wav")
+    info = synth_track_wav(track_wav, track, SLIDE_SECONDS * len(jpgs))
     mp4s = []
     try:
         for idx, jpg in enumerate(jpgs):
             mp4 = jpg[:-4] + ".mp4"
-            cmd = ffmpeg_slide_cmd(os.path.join(package_dir, jpg), track,
-                                   idx * SLIDE_SECONDS,
+            cmd = ffmpeg_slide_cmd(os.path.join(package_dir, jpg),
+                                   track_wav, idx * SLIDE_SECONDS,
                                    os.path.join(package_dir, mp4))
             result = runner(cmd, capture_output=True, text=True)
             if getattr(result, "returncode", 0) != 0:
@@ -112,20 +78,26 @@ def render_video_slides(package_dir, date_str, runner=subprocess.run):
                     f"{(getattr(result, 'stderr', '') or '')[-500:]}")
             mp4s.append(mp4)
     finally:
-        if os.path.exists(track):
-            os.remove(track)
+        if os.path.exists(track_wav):
+            os.remove(track_wav)
+    if history_path:
+        record_track(date_str, track, history_path)
+    else:
+        record_track(date_str, track)
     meta_path = os.path.join(package_dir, "metadata.json")
     if os.path.exists(meta_path):
         with open(meta_path, encoding="utf-8") as fh:
             meta = json.load(fh)
         meta["music"] = {
-            "kind": "original_synth_cc0", "slide_seconds": SLIDE_SECONDS,
-            "video_slides": mp4s, "variation": var,
-            "note": "Sequential segments of one synth track; audio "
-                    "restarts per slide in Instagram."}
+            **info, "slide_seconds": SLIDE_SECONDS, "video_slides": mp4s,
+            "library": "40 original tracks (20 acoustic + 20 DJ)",
+            "note": "Sequential segments of one track; audio restarts "
+                    "per slide in Instagram."}
         with open(meta_path, "w", encoding="utf-8") as fh:
             json.dump(meta, fh, ensure_ascii=False, indent=2)
             fh.write("\n")
+    print(f"music track: {info['name']} ({info['category']}, "
+          f"{info['bpm']} BPM)")
     return mp4s
 
 

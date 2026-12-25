@@ -11,8 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.carousel_music import (build_video_carousel_payloads,
                                 ffmpeg_slide_cmd, music_media_urls,
                                 publish_music_carousel,
-                                render_video_slides, synth_track_wav,
-                                variation_for_date)
+                                render_video_slides)
+from src.music_library import TRACKS, select_track, synth_track_wav
 
 
 class FakePublisher:
@@ -45,13 +45,14 @@ class CarouselMusicTests(unittest.TestCase):
                              raw_base="https://raw/x/main"),
             ["https://raw/x/main/published-music/2026-12-26/01.mp4"])
 
-    def test_variation_and_synth(self):
-        self.assertNotEqual(variation_for_date("2026-12-26"),
-                            variation_for_date("2026-12-27"))
+    def test_track_rotation_and_synth(self):
+        self.assertNotEqual(select_track("2026-12-26", {})["category"],
+                            select_track("2026-12-27", {})["category"])
         with tempfile.TemporaryDirectory() as td:
             path = os.path.join(td, "t.wav")
-            synth_track_wav(path, "2026-12-26", 1.0)
+            info = synth_track_wav(path, TRACKS[0], 1.0)
             self.assertGreater(os.path.getsize(path), 80000)
+            self.assertEqual(info["track_id"], "acoustic-01")
 
     def test_ffmpeg_cmd(self):
         joined = " ".join(ffmpeg_slide_cmd("a.jpg", "t.wav", 10.0, "a.mp4"))
@@ -73,10 +74,15 @@ class CarouselMusicTests(unittest.TestCase):
                 Path(cmd[-1]).write_bytes(b"mp4")
                 return R()
 
-            mp4s = render_video_slides(td, "2026-12-26", runner=runner)
+            mp4s = render_video_slides(
+                td, "2026-12-26", runner=runner,
+                history_path=os.path.join(td, "music_history.json"))
             self.assertEqual(len(mp4s), 10)
             meta = json.load(open(os.path.join(td, "metadata.json")))
-            self.assertEqual(meta["music"]["kind"], "original_synth_cc0")
+            self.assertEqual(meta["music"]["kind"],
+                             "original_procedural_synth_cc0")
+            self.assertIn(meta["music"]["category"], ("acoustic", "dj"))
+            self.assertTrue(meta["music"]["name"])
 
     def test_publish_guard_separate(self):
         with tempfile.TemporaryDirectory() as td:
@@ -102,9 +108,6 @@ class CarouselMusicTests(unittest.TestCase):
             self.assertEqual(r2["status"], "already_published")
 
     def test_card_qa_cover_overflow_recovery(self):
-        # Regression run 51826555781: long cover/story text + foreign
-        # numbers/junk must loop back to a safe shortened card, never
-        # raise and fail the evening slot.
         from src.story_cards import build_card_with_qa, validate_card
         story = {
             "title": ("Extraordinarily long announcement about a brand "
@@ -114,8 +117,6 @@ class CarouselMusicTests(unittest.TestCase):
                         + "Revenue hit $999 billion in 42 countries."),
             "source": "Example News", "link": "",
             "published": "2026-12-25"}
-        # Foreign numbers are in summary here, so also check a story
-        # whose enriched text would contaminate: QA must still return.
         card = build_card_with_qa(story)
         self.assertLessEqual(len(card["title"]), 120)
         self.assertEqual(validate_card(story, card), [])
