@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-25",
+  "weekday": "Friday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-23 to 2026-12-25 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Agents, labs, SIGNALS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — In defense of OpenAI’s, Why tech made us & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "AGENT",
+      "subject": "In defense of OpenAI’s anti-capitalist poet AI agents — These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-24",
+      "sources": [
+        "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "Why tech made us feel insane this year — The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-24",
+      "sources": [
+        "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "AGENT",
+      "subject": "Popular to-do app Things now works with ChatGPT and Claude — TechCrunch AI",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-24",
+      "sources": [
+        "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "MODEL",
+      "subject": "AI is giving people an extreme case of future shock — Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-24",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "CLOUD",
+      "subject": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick — HPE's FinOps team made multicloud cost management self-service by building an AI-powered semantic layer on AWS Quick.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "SCIENCE",
+      "subject": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it. — After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AGENT",
+      "subject": "Centralize your dashboards in AWS Quick with agentic BI migration — BI migration in AWS Quick rebuilds an existing Tableau or Power BI dashboard as an AWS Quick Sight analysis from a single conversation in Quick chat.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "SCIENCE",
+      "subject": "The Download: Science’s existential AI crisis and the right to know — AI automates discoveries, worries researchers",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-23",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/"
+      ]
+    }
+  ]
+}

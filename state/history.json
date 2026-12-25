@@ -178,7 +178,15 @@
     "https://openai.com/index/surprising-agent-behavior-in-eim1",
     "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
     "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/",
-    "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
+    "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
+    "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+    "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+    "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+    "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+    "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+    "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
+    "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+    "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/"
   ],
   "packages": [
     {
@@ -513,6 +521,20 @@
         "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/",
         "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "carousel",
+      "links": [
+        "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+        "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+        "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+        "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+        "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+        "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
+        "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+        "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/"
+      ]
     }
   ],
   "used_titles": [
@@ -650,6 +672,14 @@
     "A Sonnet for Another Machine",
     "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
     "The problem with crop-based jet fuel",
-    "See the data behind our investigation of deaths at the border"
+    "See the data behind our investigation of deaths at the border",
+    "In defense of OpenAI’s anti-capitalist poet AI agents",
+    "Why tech made us feel insane this year",
+    "Popular to-do app Things now works with ChatGPT and Claude",
+    "AI is giving people an extreme case of future shock",
+    "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick",
+    "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+    "Centralize your dashboards in AWS Quick with agentic BI migration",
+    "The Download: Science’s existential AI crisis and the right to know"
   ]
 }
