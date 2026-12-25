@@ -6,7 +6,9 @@ Safety contract:
 * Idempotency: state/publish_state.json records "<date>:<kind>" with
   the media id + permalink; a recorded key never posts again.
 * Media URLs are verified (HTTP 200 + image/video content) before any
-  container is created.
+  container is created. On a real publish, still-unverified URLs are
+  retried with backoff (~3 min, cache-busted for raw.githubusercontent)
+  because the raw CDN can lag the package commit (25 Dec run #18).
 * Dry-run builds and returns the exact payloads without network writes
   (URL verification can be injected/mocked in tests).
 * Meta can publish and *then* return an error from media_publish
@@ -98,6 +100,45 @@ def verify_media_url(url, session=None, timeout=20):
                                         "application/octet-stream"))
     except Exception:
         return False
+
+
+# The carousel package is committed seconds before publish runs, and
+# raw.githubusercontent.com can lag behind the commit (25 Dec run #18:
+# 01/07/09 slides unverified, publish failed, URLs live minutes later).
+# Retry only the still-unverified URLs with backoff for ~3 minutes
+# before giving up; a genuinely missing file still fails closed.
+VERIFY_RETRY_DELAYS = (5, 10, 20, 30, 45, 60)
+
+
+def _cache_busted(url, attempt):
+    """Bypass a stale raw-CDN 404 on retries. Only raw.githubusercontent
+    URLs are rewritten (query strings can break signed URLs elsewhere);
+    Meta always receives the original URL, never the busted one."""
+    if "raw.githubusercontent.com" not in url:
+        return url
+    separator = "&" if "?" in url else "?"
+    return f"{url}{separator}cb={attempt}"
+
+
+def verify_media_urls(urls, verifier=verify_media_url, session=None,
+                      delays=VERIFY_RETRY_DELAYS, sleep=time.sleep):
+    """Return the list of URLs still unverified after retrying.
+
+    First pass checks every URL; each retry re-checks only the ones
+    still failing, sleeping delays[i] seconds before retry i+1.
+    """
+    unverified = [u for u in urls if not verifier(u, session=session)]
+    for attempt, delay in enumerate(delays, start=1):
+        if not unverified:
+            break
+        print(f"media URL verification: {len(unverified)} unverified "
+              f"{unverified}; retry {attempt}/{len(delays)} "
+              f"in {delay}s (raw CDN propagation?)", flush=True)
+        sleep(delay)
+        unverified = [u for u in unverified
+                      if not verifier(_cache_busted(u, attempt),
+                                      session=session)]
+    return unverified
 
 
 class GraphAPIError(RuntimeError):
@@ -291,7 +332,8 @@ def ensure_gumroad_comment(state, key, record, publisher, state_path):
 def publish(kind, date_str, caption, image_urls=None, video_url=None,
             cover_url=None, dry_run=True, auto_publish=None,
             state_path=STATE_PATH, publisher=None, verifier=verify_media_url,
-            session=None, slot=None):
+            session=None, slot=None, verify_delays=VERIFY_RETRY_DELAYS,
+            verify_sleep=time.sleep):
     """Publish one carousel/reel, or explain exactly why not.
 
     Returns a result dict; never raises for gate/idempotency/verify
@@ -329,7 +371,12 @@ def publish(kind, date_str, caption, image_urls=None, video_url=None,
         urls = [u for u in (video_url, cover_url) if u]
     else:
         raise ValueError(f"Unknown publish kind: {kind}")
-    unverified = [u for u in urls if not verifier(u, session=session)]
+    # Retry-with-backoff only on a real publish attempt; a dry run
+    # reports unverified URLs immediately instead of waiting ~3 min.
+    delays = verify_delays if (not dry_run and auto_publish) else ()
+    unverified = verify_media_urls(urls, verifier=verifier,
+                                   session=session, delays=delays,
+                                   sleep=verify_sleep)
     if unverified:
         return {"status": "media_url_unverified", "key": key,
                 "unverified": unverified, "plan": plan}
