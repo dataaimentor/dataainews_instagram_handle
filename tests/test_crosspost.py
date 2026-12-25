@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from src.crosspost import ensure_crossposts, threads_text
+from src.crosspost import ensure_crossposts, facebook_crosspost, threads_text
 
 URLS = [f"https://raw.example/{i:02d}.jpg" for i in range(1, 11)]
 ENV = {"CROSSPOST_ENABLED": "true", "FB_PAGE_ID": "111",
@@ -24,9 +24,11 @@ class Resp:
 
 
 class FakeSession:
-    def __init__(self, fail_fb=False):
+    def __init__(self, fail_fb=False, derive="page-token"):
         self.calls = []
+        self.get_calls = []
         self.fail_fb = fail_fb
+        self.derive = derive
         self.n = 0
 
     def post(self, url, data=None, timeout=None):
@@ -40,6 +42,14 @@ class FakeSession:
         return Resp({"id": f"id{self.n}"})
 
     def get(self, url, params=None, timeout=None):
+        self.get_calls.append((url, params))
+        if params and params.get("fields") == "access_token":
+            if self.derive == "error":
+                r = Resp({})
+                r.status_code = 403
+                r.text = "cannot derive fb-token"
+                return r
+            return Resp({"access_token": self.derive} if self.derive else {})
         if params and params.get("fields") == "status":
             return Resp({"status": "FINISHED"})
         return Resp({"permalink_url": "https://facebook.com/post/1",
@@ -90,6 +100,39 @@ class CrosspostTests(unittest.TestCase):
         self.assertEqual(rec["crosspost_facebook"]["status"], "failed")
         self.assertNotIn("fb-token", rec["crosspost_facebook"]["error"])
         self.assertEqual(rec["crosspost_threads"]["status"], "posted")
+
+    def test_facebook_derives_page_token_and_uses_it_everywhere(self):
+        session = FakeSession(derive="derived-page-token")
+        outcome = facebook_crosspost("111", "fb-token", URLS[:2],
+                                     "Hook", session=session)
+        self.assertEqual(outcome["page_token_source"], "derived")
+        self.assertNotIn("page_token_derivation_error", outcome)
+        # derivation used provided token, all writes used derived token
+        self.assertEqual(session.get_calls[0][1]["access_token"], "fb-token")
+        self.assertTrue(session.calls)
+        for url, data in session.calls:
+            self.assertEqual(data["access_token"], "derived-page-token")
+        self.assertNotIn("derived-page-token", str(outcome))
+
+    def test_facebook_derivation_failure_falls_back_and_records(self):
+        session = FakeSession(derive="error")
+        outcome = facebook_crosspost("111", "fb-token", URLS[:1],
+                                     "Hook", session=session)
+        self.assertEqual(outcome["status"], "posted")
+        self.assertEqual(outcome["page_token_source"], "provided")
+        self.assertIn("page_token_derivation_error", outcome)
+        self.assertNotIn("fb-token",
+                         outcome["page_token_derivation_error"])
+        for url, data in session.calls:
+            self.assertEqual(data["access_token"], "fb-token")
+
+    def test_facebook_derivation_empty_falls_back_and_records(self):
+        session = FakeSession(derive="")
+        outcome = facebook_crosspost("111", "fb-token", URLS[:1],
+                                     "Hook", session=session)
+        self.assertEqual(outcome["page_token_source"], "provided")
+        self.assertIn("no access_token",
+                      outcome["page_token_derivation_error"])
 
     def test_threads_text_within_500(self):
         text = threads_text("🚀 Data AI News | 25 December 2026\n\n"
