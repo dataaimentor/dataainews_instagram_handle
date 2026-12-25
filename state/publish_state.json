@@ -118,7 +118,7 @@
       "gumroad_comment_status": "posted",
       "crosspost_facebook": {
         "status": "failed",
-        "error": "1549489848238207/photos HTTP 403: {\"error\":{\"message\":\"(#200) Unpublished posts must be posted to a page as the page itself.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AL3fwK8xK_VnmqACLOGCSor\"}}"
+        "error": "1549489848238207/photos HTTP 403: {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AaRbBqkXpDFNQV1Lxe5EOLf\"}}"
       },
       "crosspost_threads": {
         "status": "posted",
