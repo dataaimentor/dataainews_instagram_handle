@@ -1,0 +1,59 @@
+name: Evening music carousel (16:00 IST)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to Instagram after generating"
+        type: boolean
+        default: false
+      force:
+        description: "Regenerate even if guard exists"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "30 10 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: dataai-news-evening-music-carousel
+  cancel-in-progress: false
+jobs:
+  evening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Chromium + ffmpeg + emoji font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+          sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
+      - name: Install dependencies
+        run: pip install feedparser==6.0.11 requests==2.32.3 PyYAML==6.0.2 Pillow==11.0.0
+      - name: Fetch Caveat + Kalam fonts
+        run: |
+          mkdir -p assets/fonts
+          curl -fsSL -o assets/fonts/Caveat.ttf "https://github.com/google/fonts/raw/main/ofl/caveat/Caveat%5Bwght%5D.ttf"
+          curl -fsSL -o assets/fonts/Kalam-Regular.ttf "https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Regular.ttf"
+          curl -fsSL -o assets/fonts/Kalam-Bold.ttf "https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Bold.ttf"
+      - name: Generate fresh evening package + video slides
+        run: |
+          ARGS="--generate-only"
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python scripts/evening_music_carousel.py $ARGS
+      - name: Commit evening package + history
+        run: bash scripts/commit_and_push.sh "Data AI News evening music carousel package $(TZ=Asia/Kolkata date +%F)" published-music/ state/history.json
+      - name: Publish evening music carousel to Instagram
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+          RAW_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+        run: python scripts/evening_music_carousel.py --publish-only --publish --date $(TZ=Asia/Kolkata date +%F)
+      - name: Commit publish state
+        if: always()
+        run: bash scripts/commit_and_push.sh "Publish evening music carousel $(TZ=Asia/Kolkata date +%F) record publish state" state/publish_state.json
