@@ -8,7 +8,7 @@ photo carousel (untouched).
 - Fresh evening news, deduped vs history + morning `published/` +
   evening `published-music/` packages. Same locked 10-slide design.
 - Package `published-music/<date>/`: JPGs, caption, metadata, 10 MP4
-  video slides 1080x1350 ~5s slow zoom.
+  static video slides 1080x1350 ~5s, no zoom.
 - Music: original synth bed in `src/carousel_music.py`, CC0 by
   construction, variation rotates by date, sequential segments of one
   track. Audio restarts per slide; autoplay muted until tap. API

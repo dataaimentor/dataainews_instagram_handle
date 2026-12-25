@@ -2,7 +2,7 @@
 
 Morning ~09:00 IST photo carousel (published/<date>/) is untouched.
 Evening package in published-music/<date>/: fresh stories, same locked
-slide design, each JPG rendered to a ~5s 1080x1350 MP4 with music
+slide design, each JPG rendered to a ~5s static 1080x1350 MP4 (no zoom) with music
 from the 40-track original library (src/music_library.py: 20 acoustic
 guitar/piano hype + 20 DJ/high-bass, procedural synth CC0, generated
 on demand, date rotation with anti-repeat). One track sliced into
@@ -23,11 +23,8 @@ SLIDE_SECONDS = 5.0
 
 
 def ffmpeg_slide_cmd(jpg, track_wav, start, out_mp4):
-    frames = int(SLIDE_SECONDS * 30)
-    vf = ("scale=2160:2700,"
-          f"zoompan=z='1+0.05*on/{frames}':x='iw/2-(iw/zoom/2)':"
-          f"y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1350:fps=30,"
-          "format=yuv420p")
+    # Static slide, no zoom/pan/scale animation (user direction).
+    vf = "scale=1080:1350,fps=30,format=yuv420p"
     af = (f"atrim=start={start}:end={start + SLIDE_SECONDS},"
           "asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.25,"
           f"afade=t=out:st={SLIDE_SECONDS - 0.35}:d=0.35,volume=1.0")

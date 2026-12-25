@@ -56,9 +56,10 @@ class CarouselMusicTests(unittest.TestCase):
 
     def test_ffmpeg_cmd(self):
         joined = " ".join(ffmpeg_slide_cmd("a.jpg", "t.wav", 10.0, "a.mp4"))
-        self.assertIn("zoompan", joined)
+        self.assertNotIn("zoompan", joined)
+        self.assertNotIn("zoom", joined)
+        self.assertIn("scale=1080:1350", joined)
         self.assertIn("atrim=start=10.0:end=15.0", joined)
-        self.assertIn("1080x1350", joined)
 
     def test_render_mocked(self):
         with tempfile.TemporaryDirectory() as td:
