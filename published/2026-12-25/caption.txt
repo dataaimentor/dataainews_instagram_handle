@@ -1,17 +1,17 @@
 🚀 Data AI News | 25 December 2026
 
-Labs, agents, GATES. 8 Data + AI updates from the last 72 hrs — Tiny trackers are unlocking the lives of insects; Production Engineering Benchmark (PEB): Grading AI Agents on Live…; Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent….
+Agents, gates, WEIGHTS. 8 Data + AI updates from the last 72 hrs — Pruning Control for AI Swarms; KDA: Kernel Design Agents; Explanation Drift Under Adversarial Perturbation: Evaluating the….
 
 8 Data + AI updates from the last 72 hours you can't skip:
 
-🧬 Tiny trackers are unlocking the lives of insects
-🕹️ Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems
-🧬 Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics — 61%
-🔐 Palo Alto Networks to acquire Terra Security to tackle AI security threats
-🔐 Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off
-🚀 Animating worlds
-⚖️ Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore
-🕹️ Build agentic workflows for in-house legal teams with AWS Quick and Harvey
+🤖 Pruning Control for AI Swarms
+🕹️ KDA: Kernel Design Agents
+🔐 Explanation Drift Under Adversarial Perturbation: Evaluating the Stability of Local Explainability in Ensemble Text…
+🕹️ Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock…
+🚀 Are we in the middle of the next crypto war?
+⚖️ Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed
+🔐 OpenAI is loosening restrictions on its models for cybersecurity pros
+☁️ Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS
 
 Which story changes your STACK? Comment the slide number 👇
 
@@ -20,13 +20,13 @@ Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates
 📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
 
 📚 Sources
-• Tiny trackers are unlocking the lives of insects — MIT Technology Review
-• Production Engineering Benchmark (PEB): Grading AI Agents on… — arXiv cs.AI
-• Are Multiple AI Agents Smarter than One? Benchmarking… — arXiv cs.AI
-• Palo Alto Networks to acquire Terra Security to tackle AI… — TechCrunch AI
-• Cloudflare reports 3,000% jump in cyberattack response calls in… — TechCrunch AI
-• Animating worlds — OpenAI News
-• Author Dogwood policies in your coding agent for Amazon Bedrock… — AWS Machine Learning Blog
-• Build agentic workflows for in-house legal teams with AWS Quick… — AWS Machine Learning Blog
+• Pruning Control for AI Swarms — arXiv cs.AI
+• KDA: Kernel Design Agents — arXiv cs.AI
+• Explanation Drift Under Adversarial Perturbation: Evaluating… — arXiv cs.AI
+• Introducing migrating-evaluators-to-agentcore skill: Automated… — AWS Machine Learning Blog
+• Are we in the middle of the next crypto war? — TechCrunch AI
+• Indian nonprofit asks competition regulator to block Muse on… — TechCrunch AI
+• OpenAI is loosening restrictions on its models for… — TechCrunch AI
+• Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS — AWS Machine Learning Blog
 
-#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Tiny #Science #Production #Engineering #Agent #Multiple #Agents #Palo #Alto #Security #Cloudflare #December #Animating #AiNews #Author #Dogwood
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Pruning #Control #OpenModel #Kernel #Design #Agent #Explanation #Drift #Security #Automated #Amazon #AiNews #Indian #Muse #Policy #OpenAI
