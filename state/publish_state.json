@@ -115,7 +115,19 @@
       "kind": "carousel",
       "date": "2026-12-25",
       "gumroad_comment_id": "18055530824821654",
-      "gumroad_comment_status": "posted"
+      "gumroad_comment_status": "posted",
+      "crosspost_facebook": {
+        "status": "failed",
+        "error": "1549489848238207/photos HTTP 403: {\"error\":{\"message\":\"(#200) Unpublished posts must be posted to a page as the page itself.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AL3fwK8xK_VnmqACLOGCSor\"}}"
+      },
+      "crosspost_threads": {
+        "status": "posted",
+        "post_id": "18198952108406642",
+        "permalink": "https://www.threads.com/@dataainews/post/DhYIeNTlS4J",
+        "gumroad_comment_id": "18037357160883585",
+        "gumroad_comment_status": "posted",
+        "pinned": false
+      }
     }
   }
 }
