@@ -42,17 +42,22 @@ def threads_text(caption, ig_permalink=""):
 
 
 class _Client:
-    def __init__(self, base, token, session=None, sleep=time.sleep):
+    def __init__(self, base, token, session=None, sleep=time.sleep,
+                 extra_secrets=()):
         self.base = base.rstrip("/")
         self.token = token
         self.session = session or requests
         self.sleep = sleep
+        self._secrets = [t for t in (token, *extra_secrets) if t]
+
+    def redact(self, text):
+        for secret in self._secrets:
+            text = text.replace(secret, "***")
+        return text
 
     def _check(self, response, path):
         if response.status_code >= 400:
-            body = (getattr(response, "text", "") or "")[:2000]
-            if self.token:
-                body = body.replace(self.token, "***")
+            body = self.redact((getattr(response, "text", "") or "")[:2000])
             raise RuntimeError(f"{path} HTTP {response.status_code}: {body}")
         return response.json()
 
@@ -69,13 +74,44 @@ class _Client:
             f"{self.base}/{path}", params=query, timeout=60), path)
 
 
+def _derive_page_token(page_id, token, session=None):
+    """Exchange system-user/user token for Page access token.
+
+    Unpublished photo uploads must act as the Page itself (#200 otherwise).
+    Returns (page_token, error); page_token is "" on failure. Never logs
+    either token.
+    """
+    probe = _Client(FB_GRAPH, token, session=session)
+    try:
+        result = probe.get(page_id, {"fields": "access_token"})
+    except Exception as exc:
+        return "", probe.redact(str(exc))[:500]
+    page_token = (result or {}).get("access_token") or ""
+    if not page_token:
+        return "", "page access_token derivation returned no access_token"
+    return page_token, ""
+
+
 def facebook_crosspost(page_id, token, image_urls, caption, session=None):
     """Multi-photo Page post: unpublished photos + one feed post."""
-    client = _Client(FB_GRAPH, token, session=session)
+    page_token, derivation_error = _derive_page_token(
+        page_id, token, session=session)
+    # Fall back to provided token if derivation fails (it may already be a
+    # Page token); derivation error is recorded in outcome / raised error.
+    client = _Client(FB_GRAPH, page_token or token, session=session,
+                     extra_secrets=(token, page_token))
     media_ids = []
     for url in image_urls:
-        result = client.post(f"{page_id}/photos",
-                             {"url": url, "published": "false"})
+        try:
+            result = client.post(f"{page_id}/photos",
+                                 {"url": url, "published": "false"})
+        except Exception as exc:
+            if derivation_error:
+                raise RuntimeError(
+                    f"{client.redact(str(exc))[:400]} "
+                    f"[page token derivation failed, fell back to provided "
+                    f"token: {derivation_error}]") from None
+            raise
         if not result.get("id"):
             raise RuntimeError(f"FB photo upload returned no id: {result}")
         media_ids.append(result["id"])
@@ -100,9 +136,14 @@ def facebook_crosspost(page_id, token, image_urls, caption, session=None):
         comment_status = "posted" if comment_id else "failed"
     except Exception:
         pass
-    return {"status": "posted", "post_id": post_id, "permalink": permalink,
-            "gumroad_comment_id": comment_id,
-            "gumroad_comment_status": comment_status, "pinned": False}
+    outcome = {"status": "posted", "post_id": post_id,
+               "permalink": permalink,
+               "gumroad_comment_id": comment_id,
+               "gumroad_comment_status": comment_status, "pinned": False,
+               "page_token_source": "derived" if page_token else "provided"}
+    if derivation_error:
+        outcome["page_token_derivation_error"] = derivation_error
+    return outcome
 
 
 def _threads_wait(client, container_id, attempts=20, delay=5):
