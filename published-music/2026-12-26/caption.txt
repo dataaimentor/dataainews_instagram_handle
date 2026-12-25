@@ -1,0 +1,32 @@
+🚀 Data AI News | 26 December 2026
+
+Models, gates, AGENTS. 8 Data + AI updates from the last 72 hrs — Revision-Adaptive Patent Classification: Assigning Newly Introduced…; Securing Agentic AI with OS-Level Intent-Driven Capabilities; The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🧠 Revision-Adaptive Patent Classification: Assigning Newly Introduced IPC Symbols without Task-Specific Retraining
+🔐 Securing Agentic AI with OS-Level Intent-Driven Capabilities
+🧠 The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment…
+🕹️ Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines
+🧱 Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore — 80%
+🧠 Anthropic releases new Sonnet and Opus models with enhanced 3D skills
+☁️ Introducing EFAv5: Nearly a decade of engineering on AWS Nitro — 10x
+🚀 Another AI employee leaves Google over frontier pacing concerns
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• Revision-Adaptive Patent Classification: Assigning Newly… — arXiv cs.AI
+• Securing Agentic AI with OS-Level Intent-Driven Capabilities — arXiv cs.AI
+• The Narrative Supply Chain: Scoping Behavioral Safety Evidence… — arXiv cs.AI
+• Google blames ‘editorial lapse’ for deleted blog post on AI… — TechCrunch AI
+• Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore — AWS Machine Learning Blog
+• Anthropic releases new Sonnet and Opus models with enhanced 3D… — TechCrunch AI
+• Introducing EFAv5: Nearly a decade of engineering on AWS Nitro — AWS Machine Learning Blog
+• Another AI employee leaves Google over frontier pacing concerns — TechCrunch AI
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Revision #Adaptive

@@ -1,0 +1,114 @@
+{
+  "date_ist": "2026-12-26",
+  "weekday": "Saturday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-24 to 2026-12-26 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Models, gates, AGENTS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Revision-Adaptive Patent Classification: Assigning, Securing Agentic AI with & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "MODEL",
+      "subject": "Revision-Adaptive Patent Classification: Assigning Newly Introduced IPC Symbols without Task-Specific Retraining — Latest Data + AI update.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
+      "sources": [
+        "https://arxiv.org/abs/2612.38698"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "SECURITY",
+      "subject": "Securing Agentic AI with OS-Level Intent-Driven Capabilities — AI agents are increasingly deployed to perform complex real-world tasks, enabling unprecedented levels of automation and flexibility.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
+      "sources": [
+        "https://arxiv.org/abs/2612.38895"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "MODEL",
+      "subject": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs — Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet the systems that such claims are later used to justify keep changing: fine-tuning, distillation, prompting, tool integration, and…",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
+      "sources": [
+        "https://arxiv.org/abs/2612.37840"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "AGENT",
+      "subject": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines — The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "DATA",
+      "subject": "Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore — SnapLogic built SLIM (SnapLogic Intelligent Modernizer), an AI-powered ETL and legacy-migration tool on Amazon Bedrock AgentCore that automates the full five-phase migration lifecycle.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "MODEL",
+      "subject": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills — Pricing will remain the same for both models. Anthropic releases new Sonnet and Opus models with enhanced 3D skills Russell Brandom 11:30 AM PST · December 21, 2026 On Monday, Anthropic updated its Sonnet and Opus models to version 5.6.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "CLOUD",
+      "subject": "Introducing EFAv5: Nearly a decade of engineering on AWS Nitro — EFAv5 is the fifth generation of the AWS Elastic Fabric Adapter, built on the AWS Nitro System and available on Amazon EC2 P7n UltraServers along with Trn3SR, Trn4, and C9gn instances.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "AI NEWS",
+      "subject": "Another AI employee leaves Google over frontier pacing concerns — Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/"
+      ]
+    }
+  ],
+  "music": {
+    "kind": "original_synth_cc0",
+    "slide_seconds": 5.0,
+    "video_slides": [
+      "01-cover.mp4",
+      "02-revision-adaptive-patent-classification-as.mp4",
+      "03-securing-agentic-ai-with-os-level-intent-d.mp4",
+      "04-the-narrative-supply-chain-scoping-behavio.mp4",
+      "05-google-blames-editorial-lapse-for-deleted-.mp4",
+      "06-legacy-etl-migration-with-snaplogic-and-am.mp4",
+      "07-anthropic-releases-new-sonnet-and-opus-mod.mp4",
+      "08-introducing-efav5-nearly-a-decade-of-engin.mp4",
+      "09-another-ai-employee-leaves-google-over-fro.mp4",
+      "10-cta.mp4"
+    ],
+    "variation": {
+      "progression": 3,
+      "tempo_step": 0.46
+    },
+    "note": "Sequential segments of one synth track; audio restarts per slide in Instagram."
+  }
+}
