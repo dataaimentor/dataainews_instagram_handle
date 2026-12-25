@@ -24,6 +24,20 @@ from src.instagram_publisher import STATE_PATH, load_publish_state
 from src.news_fetcher import fetch_items
 
 
+def _shortened(story, title_limit, summary_limit):
+    """Copy with word-boundary shortened title/summary (cover-safe)."""
+    def cut(text, limit):
+        words = " ".join(str(text or "").split()).split()
+        while words and len(" ".join(words)) > limit:
+            words.pop()
+        return " ".join(words)
+    out = dict(story)
+    out["title"] = cut(out.get("title", ""), title_limit)
+    out["summary"] = cut(out.get("summary", ""), summary_limit) \
+        if summary_limit else ""
+    return out
+
+
 def generate_evening_package(date_str, fixture=None):
     items = (json.load(open(fixture, encoding="utf-8")) if fixture
              else fetch_items(limit=60))
@@ -33,16 +47,49 @@ def generate_evening_package(date_str, fixture=None):
         pkg_links, pkg_titles = package_story_links(root)
         links += pkg_links
         titles += pkg_titles
+    # Proper fresh evening package: exactly 8 stories, same format as
+    # morning (not a single-story fallback). Fetch extra candidates so
+    # a card-QA/cover-overflow story can rotate out instead of failing.
     stories, info = select_fresh_stories(
-        items, history, extra_links=links, extra_titles=titles)
-    print(f"evening fresh selection: {info['fresh']} new, "
+        items, history, extra_links=links, extra_titles=titles,
+        limit=STORIES_PER_POST + 4)
+    print(f"evening fresh selection: {len(stories)} candidates for "
+          f"{STORIES_PER_POST} stories, {info['fresh']} new, "
           f"{len(info['reused'])} reused (last resort), "
           f"window {info['window_hours']:.0f}h")
     if len(stories) < STORIES_PER_POST:
         print("WARNING: <8 stories even after widening; no package.")
         return None
-    package_dir, manifest = generate_package(
-        stories, out_root=OUT_ROOT, date_str=date_str)
+    package_dir = manifest = None
+    last_exc = None
+    # Loop-back variants: normal -> shortened cover/story text ->
+    # title-only summaries -> rotate candidate window. Cosmetic
+    # overflow/QA never fails the slot.
+    for attempt in range(6):
+        if attempt < 3:
+            batch = stories[:STORIES_PER_POST]
+            if attempt == 1:
+                batch = [_shortened(s, 72, 320) for s in batch]
+            elif attempt == 2:
+                batch = [_shortened(s, 54, 0) for s in batch]
+        else:
+            start = attempt - 2
+            batch = (stories[start:start + STORIES_PER_POST]
+                     if len(stories) >= start + STORIES_PER_POST
+                     else stories[:STORIES_PER_POST])
+            batch = [_shortened(s, 54, 0) for s in batch]
+        try:
+            package_dir, manifest = generate_package(
+                batch, out_root=OUT_ROOT, date_str=date_str)
+            stories = batch
+            break
+        except Exception as exc:  # QA/render cosmetic: loop back
+            last_exc = exc
+            print(f"evening package attempt {attempt + 1} failed "
+                  f"({type(exc).__name__}: {exc}); looping back")
+    if package_dir is None:
+        raise RuntimeError(
+            f"evening package failed after loop-back variants: {last_exc}")
     record_used(history, stories, date_str, kind="carousel-music")
     save_history(history, HISTORY_PATH)
     print(f"Generated {package_dir}: cover '{manifest['cover_title']}'")

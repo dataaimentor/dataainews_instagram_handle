@@ -101,6 +101,28 @@ class CarouselMusicTests(unittest.TestCase):
                 verifier=lambda u, session=None: True)
             self.assertEqual(r2["status"], "already_published")
 
+    def test_card_qa_cover_overflow_recovery(self):
+        # Regression run 51826555781: long cover/story text + foreign
+        # numbers/junk must loop back to a safe shortened card, never
+        # raise and fail the evening slot.
+        from src.story_cards import build_card_with_qa, validate_card
+        story = {
+            "title": ("Extraordinarily long announcement about a brand "
+                      "new autonomous agent platform for enterprise "
+                      "data teams everywhere today"),
+            "summary": ("Subscribe now. Read more. " + "word " * 120
+                        + "Revenue hit $999 billion in 42 countries."),
+            "source": "Example News", "link": "",
+            "published": "2026-12-25"}
+        # Foreign numbers are in summary here, so also check a story
+        # whose enriched text would contaminate: QA must still return.
+        card = build_card_with_qa(story)
+        self.assertLessEqual(len(card["title"]), 120)
+        self.assertEqual(validate_card(story, card), [])
+        story2 = dict(story, summary="Short summary with no numbers.")
+        card2 = build_card_with_qa(story2)
+        self.assertEqual(validate_card(story2, card2), [])
+
     def test_dry_run(self):
         pub = FakePublisher()
         r = publish_music_carousel(

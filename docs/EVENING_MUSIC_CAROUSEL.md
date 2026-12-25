@@ -15,3 +15,6 @@ photo carousel (untouched).
   cannot attach licensed/trending music to carousels.
 - Instagram only, VIDEO children, URL retry, guard
   `<date>:carousel-music`; morning guard never touched.
+
+- Selection is exactly 8 fresh stories (12 candidates fetched; card-QA/cover-overflow loop-back shortens text and rotates candidates, never fails the slot for cosmetic overflow). No single-story fallback.
+- Music is the original synth bed above (date-rotated variation), not licensed/trending audio.
