@@ -133,6 +133,26 @@
       "media_id": "18149920081606983",
       "permalink": "https://www.instagram.com/p/DhYdb4mjRMi/",
       "kind": "carousel-music"
+    },
+    "2026-12-26:carousel": {
+      "media_id": "18195640603409413",
+      "permalink": "https://www.instagram.com/p/DhZdfdYDeJk/",
+      "kind": "carousel",
+      "date": "2026-12-26",
+      "gumroad_comment_id": "18148110235721097",
+      "gumroad_comment_status": "posted",
+      "crosspost_facebook": {
+        "status": "failed",
+        "error": "1549489848238207/photos HTTP 403: {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AHFowanJLWCbBlJZMlC9QgF\"}}"
+      },
+      "crosspost_threads": {
+        "status": "posted",
+        "post_id": "18136588198845779",
+        "permalink": "https://www.threads.com/@dataainews/post/DhZdlX3laqZ",
+        "gumroad_comment_id": "18115598018217549",
+        "gumroad_comment_status": "posted",
+        "pinned": false
+      }
     }
   }
 }
