@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-26",
+  "weekday": "Saturday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-24 to 2026-12-26 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Suits, models, LABS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — 2026 was the year, Reveal Policies in Diffusion & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "POLICY",
+      "subject": "2026 was the year AI pace-quitting became a thing — Researchers fear AI safety over development speed",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-25",
+      "sources": [
+        "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "POLICY",
+      "subject": "Reveal Policies in Diffusion Language Models — Masked diffusion language models (DLMs) generate text by repeatedly predicting masked tokens and choosing which position to reveal next.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
+      "sources": [
+        "https://arxiv.org/abs/2612.37904"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "DATA",
+      "subject": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing — Corporate bond pricing is challenging due to wide variations in bond liquidity and high sensitivity to market volatility.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
+      "sources": [
+        "https://arxiv.org/abs/2612.37911"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "SECURITY",
+      "subject": "Where Does the Error Live? A Three-Level Framework for Evaluating Multi-Agent Workflows in Production — Agents that recommend under uncertainty, in medical triage, incident response, security operations, produce outputs whose correctness is revealed only when a human resolves the case.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2026-12-25",
+      "sources": [
+        "https://arxiv.org/abs/2612.38007"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "MODEL",
+      "subject": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters — As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "MODEL",
+      "subject": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model — OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "SCIENCE",
+      "subject": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano — NVIDIA Jetson Orin Nano runs the agent application and Pollen’s robot controller, while a GPU workstation runs Isaac Sim with Newton Physics Engine to simulate Microduck and its environment.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "SCIENCE",
+      "subject": "Introducing OpenAI Voyager — OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://openai.com/index/voyager"
+      ]
+    }
+  ]
+}

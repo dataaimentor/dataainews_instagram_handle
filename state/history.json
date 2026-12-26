@@ -210,7 +210,15 @@
     "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/",
     "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
     "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
-    "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/"
+    "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+    "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+    "https://arxiv.org/abs/2612.37904",
+    "https://arxiv.org/abs/2612.37911",
+    "https://arxiv.org/abs/2612.38007",
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+    "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+    "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "https://openai.com/index/voyager"
   ],
   "packages": [
     {
@@ -601,6 +609,20 @@
         "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
         "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "carousel",
+      "links": [
+        "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+        "https://arxiv.org/abs/2612.37904",
+        "https://arxiv.org/abs/2612.37911",
+        "https://arxiv.org/abs/2612.38007",
+        "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+        "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+        "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+        "https://openai.com/index/voyager"
+      ]
     }
   ],
   "used_titles": [
@@ -770,6 +792,14 @@
     "Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore",
     "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
     "Introducing EFAv5: Nearly a decade of engineering on AWS Nitro",
-    "Another AI employee leaves Google over frontier pacing concerns"
+    "Another AI employee leaves Google over frontier pacing concerns",
+    "2026 was the year AI pace-quitting became a thing",
+    "Reveal Policies in Diffusion Language Models",
+    "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing",
+    "Where Does the Error Live? A Three-Level Framework for Evaluating Multi-Agent Workflows in Production",
+    "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+    "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+    "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "Introducing OpenAI Voyager"
   ]
 }
