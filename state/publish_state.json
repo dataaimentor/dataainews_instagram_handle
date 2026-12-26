@@ -164,6 +164,17 @@
       "score": 65.0,
       "hook": "Data AI News  21 December 2026",
       "published_at": "2026-12-26T07:48:11.809196+00:00"
+    },
+    "2026-12-26:story-top:1730": {
+      "media_id": "17996887929107387",
+      "kind": "story-top",
+      "date": "2026-12-26",
+      "slot": "1730",
+      "source_media_id": "17940185079144762",
+      "source_permalink": "https://www.instagram.com/p/DhUU30wD5rO/",
+      "score": 32.0,
+      "hook": "Data AI News  24 December 2026",
+      "published_at": "2026-12-26T12:26:08.031799+00:00"
     }
   }
 }
