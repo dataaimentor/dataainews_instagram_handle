@@ -1,0 +1,116 @@
+{
+  "date_ist": "2026-12-27",
+  "weekday": "Sunday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-25 to 2026-12-27 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Suits, billions, SIGNALS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — North Korean crypto hacks, Study finds AI chatbots & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "AI NEWS",
+      "subject": "North Korean crypto hacks are reportedly powered by AI and social engineering — vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-26",
+      "sources": [
+        "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "POLICY",
+      "subject": "Study finds AI chatbots abandon safe medical advice when users push back — While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-26",
+      "sources": [
+        "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "POLICY",
+      "subject": "GPT-Ada helps physicists make progress on decades-old problems — In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://openai.com/index/gpt-ada-physics"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "MODEL",
+      "subject": "The next generation of game development — OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://openai.com/index/next-generation-game-development"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "POLICY",
+      "subject": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3 — With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "SECURITY",
+      "subject": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak — Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-21",
+      "sources": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "DATA",
+      "subject": "How we swap the Paxos quorum behind every Lakebase Postgres commit — In Lakebase Postgres, high availability starts in storage. Every commit is written...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+      ]
+    }
+  ],
+  "music": {
+    "track_id": "dj-05",
+    "name": "Subwoofer Sprint",
+    "category": "dj",
+    "instrument": "electronic",
+    "bpm": 132,
+    "kind": "original_procedural_synth_cc0",
+    "slide_seconds": 5.0,
+    "video_slides": [
+      "01-cover.mp4",
+      "02-north-korean-crypto-hacks-are-reportedly-p.mp4",
+      "03-study-finds-ai-chatbots-abandon-safe-medic.mp4",
+      "04-gpt-ada-helps-physicists-make-progress-on-.mp4",
+      "05-the-next-generation-of-game-development.mp4",
+      "06-hebbia-gets-the-right-answer-in-40-fewer-s.mp4",
+      "07-introducing-gpt-6-2-cyber-and-cyber-critic.mp4",
+      "08-accelerating-full-text-search-in-the-lakeh.mp4",
+      "09-how-we-swap-the-paxos-quorum-behind-every-.mp4",
+      "10-cta.mp4"
+    ],
+    "library": "40 original tracks (20 acoustic + 20 DJ)",
+    "note": "Sequential segments of one track; audio restarts per slide in Instagram."
+  }
+}
