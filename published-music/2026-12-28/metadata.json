@@ -1,0 +1,116 @@
+{
+  "date_ist": "2026-12-28",
+  "weekday": "Monday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-26 to 2026-12-28 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Billions, signals, SUITS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — This invisible light could, What’s next in space & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "AI NEWS",
+      "subject": "This invisible light could make indoor air safer — Hitching a ride on a microscopic respiratory particle, an influenza virus ventures from an infected person’s lungs.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "POLICY",
+      "subject": "What’s next in space for 2027 — In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "DATA",
+      "subject": "How we swap the Paxos quorum behind every Lakebase Postgres commit — In Lakebase Postgres, high availability starts in storage. Every commit is written...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "SCIENCE",
+      "subject": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents — Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.",
+      "publisher": "NVIDIA Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "MODEL",
+      "subject": "Adding segmentation and text-free pointing to vLLM for Molmo 3 — Adding segmentation and text-free pointing to vLLM for Molmo 3.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "DATA",
+      "subject": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA — Much of an enterprise’s knowledge lives in unstructured documents, from financial...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "AGENT",
+      "subject": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day — Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+      ]
+    }
+  ],
+  "music": {
+    "track_id": "acoustic-15",
+    "name": "City Acoustic",
+    "category": "acoustic",
+    "instrument": "guitar",
+    "bpm": 117,
+    "kind": "original_procedural_synth_cc0",
+    "slide_seconds": 5.0,
+    "video_slides": [
+      "01-cover.mp4",
+      "02-this-invisible-light-could-make-indoor-air.mp4",
+      "03-what-s-next-in-space-for-2027.mp4",
+      "04-accelerating-full-text-search-in-the-lakeh.mp4",
+      "05-how-we-swap-the-paxos-quorum-behind-every-.mp4",
+      "06-into-the-omniverse-how-developers-turn-ide.mp4",
+      "07-adding-segmentation-and-text-free-pointing.mp4",
+      "08-beyond-retrieval-improving-document-reason.mp4",
+      "09-how-github-copilot-fusion-picks-a-model-an.mp4",
+      "10-cta.mp4"
+    ],
+    "library": "40 original tracks (20 acoustic + 20 DJ)",
+    "note": "Sequential segments of one track; audio restarts per slide in Instagram."
+  }
+}
