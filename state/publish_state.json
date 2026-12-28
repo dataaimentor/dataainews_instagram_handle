@@ -224,6 +224,26 @@
       "score": 17.0,
       "hook": "Data AI News  23 December 2026",
       "published_at": "2026-12-27T15:25:05.029820+00:00"
+    },
+    "2026-12-28:carousel": {
+      "media_id": "17877226830648209",
+      "permalink": "https://www.instagram.com/p/DhepJIeHEG4/",
+      "kind": "carousel",
+      "date": "2026-12-28",
+      "gumroad_comment_id": "18667836994027783",
+      "gumroad_comment_status": "posted",
+      "crosspost_facebook": {
+        "status": "failed",
+        "error": "1549489848238207/photos HTTP 403: {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"A1MaipC1GwYcRvW_4xFwTVI\"}}"
+      },
+      "crosspost_threads": {
+        "status": "posted",
+        "post_id": "17953230531361497",
+        "permalink": "https://www.threads.com/@dataainews/post/DhepOdCEYyg",
+        "gumroad_comment_id": "18122950445024018",
+        "gumroad_comment_status": "posted",
+        "pinned": false
+      }
     }
   }
 }
