@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-28",
+  "weekday": "Monday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-26 to 2026-12-28 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Models, billions, SIGNALS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Dedicated cryptanalysis safeguards for, Trump warns Republicans that & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "MODEL",
+      "subject": "Dedicated cryptanalysis safeguards for Gemini — Dedicated cryptanalysis safeguards for Gemini.",
+      "publisher": "Google DeepMind Blog",
+      "publication_date": "2026-12-27",
+      "sources": [
+        "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’ — A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\" In Brief Posted: A message sent on behalf of President Donald Trump warned congressional…",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-27",
+      "sources": [
+        "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "MODEL",
+      "subject": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography — TechCrunch AI",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-27",
+      "sources": [
+        "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "POLICY",
+      "subject": "Asia-Pacific ends 2026 on high cyber alert — China payment breach, millions at risk",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-27",
+      "sources": [
+        "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "DATA",
+      "subject": "How we swap the Paxos quorum behind every Lakebase Postgres commit — Every commit is written with Paxos quorum for high availability",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "SCIENCE",
+      "subject": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents — Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.",
+      "publisher": "NVIDIA Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "MODEL",
+      "subject": "Adding segmentation and text-free pointing to vLLM for Molmo 3 — Adding segmentation and text-free pointing to vLLM for Molmo 3.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ]
+    }
+  ]
+}

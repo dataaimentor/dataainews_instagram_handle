@@ -1,0 +1,32 @@
+🚀 Data AI News | 28 December 2026
+
+Models, billions, SIGNALS. 8 Data + AI updates from the last 72 hrs — Dedicated cryptanalysis safeguards for Gemini; Trump warns Republicans that chip export bill would make attack on…; Google says it’s adding guardrails to prevent Gemini from weakening….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🧠 Dedicated cryptanalysis safeguards for Gemini
+🚀 Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’
+🧠 Google says it’s adding guardrails to prevent Gemini from weakening cryptography
+⚖️ Asia-Pacific ends 2026 on high cyber alert
+🧱 Accelerating Full-Text Search in the Lakehouse with Search Optimization
+🧱 How we swap the Paxos quorum behind every Lakebase Postgres commit
+🧬 Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents
+🧠 Adding segmentation and text-free pointing to vLLM for Molmo 3 — Molmo 3.
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• Dedicated cryptanalysis safeguards for Gemini — Google DeepMind Blog
+• Trump warns Republicans that chip export bill would make attack… — TechCrunch AI
+• Google says it’s adding guardrails to prevent Gemini from… — TechCrunch AI
+• Asia-Pacific ends 2026 on high cyber alert — TechCrunch AI
+• Accelerating Full-Text Search in the Lakehouse with Search… — Databricks Blog
+• How we swap the Paxos quorum behind every Lakebase Postgres… — Databricks Blog
+• Into the Omniverse: How Developers Turn Ideas Into Simulations… — NVIDIA Blog
+• Adding segmentation and text-free pointing to vLLM for Molmo 3 — Hugging Face Blog
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Dedicated #Gemini #Model #Trump #Republicans #AiNews #Google #Asia #Pacific #Policy #Accelerating #Full #Data #Paxos #Lakebase #Omniverse
