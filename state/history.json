@@ -238,7 +238,15 @@
     "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
     "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
     "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-    "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
+    "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+    "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+    "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+    "https://www.databricks.com/blog/deconstructing-lakebase",
+    "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data",
+    "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+    "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+    "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
   ],
   "packages": [
     {
@@ -699,6 +707,20 @@
         "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
         "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "carousel-music",
+      "links": [
+        "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+        "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+        "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+        "https://www.databricks.com/blog/deconstructing-lakebase",
+        "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data",
+        "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+        "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+        "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
+      ]
     }
   ],
   "used_titles": [
@@ -899,6 +921,14 @@
     "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
     "AI’s gift to workers in 2027 could be more security holes to patch",
     "Can a word-guessing game keep AI under control?",
-    "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027"
+    "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+    "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "Reuse Layer: What compounds when AI engineers leave the room",
+    "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+    "Deconstructing Lakebase",
+    "How a global trading firm runs real-time dashboards on 100x more data",
+    "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+    "AI will get cheaper to use, and pricier to build, in 2027",
+    "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock"
   ]
 }

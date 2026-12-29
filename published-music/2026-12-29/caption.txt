@@ -1,0 +1,32 @@
+🚀 Data AI News | 29 December 2026
+
+Signals, gates, BILLIONS. 8 Data + AI updates from the last 72 hrs — Niels Provos on bcrypt, honeypots, AI agents, and imagining how…; Reuse Layer: What compounds when AI engineers leave the room; No human, no browser, no problem: governed model access with Amazon….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🔐 Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong
+🧱 Reuse Layer: What compounds when AI engineers leave the room
+🕹️ No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore
+⚖️ Deconstructing Lakebase
+🚀 How a global trading firm runs real-time dashboards on 100x more data
+🚀 Nvidia’s biggest startup bets since 2023, from AI labs to robots
+🚀 AI will get cheaper to use, and pricier to build, in 2027
+🧠 Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• Niels Provos on bcrypt, honeypots, AI agents, and imagining how… — GitHub Blog
+• Reuse Layer: What compounds when AI engineers leave the room — AWS Machine Learning Blog
+• No human, no browser, no problem: governed model access with… — AWS Machine Learning Blog
+• Deconstructing Lakebase — Databricks Blog
+• How a global trading firm runs real-time dashboards on 100x… — Databricks Blog
+• Nvidia’s biggest startup bets since 2023, from AI labs to robots — TechCrunch AI
+• AI will get cheaper to use, and pricier to build, in 2027 — TechCrunch AI
+• Design for fast-changing models: Managing foundation model… — AWS Machine Learning Blog
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Niels #Provos #Security #Reuse #Layer #Data #Amazon #Bedrock #Agent #Deconstructing #Lakebase #Policy #AiNews #Nvidia #Design #Managing

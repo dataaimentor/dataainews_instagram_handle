@@ -1,0 +1,116 @@
+{
+  "date_ist": "2026-12-29",
+  "weekday": "Tuesday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-27 to 2026-12-29 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Signals, gates, BILLIONS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Niels Provos on bcrypt,, Reuse Layer: What compounds & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "SECURITY",
+      "subject": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong — The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "DATA",
+      "subject": "Reuse Layer: What compounds when AI engineers leave the room — When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "AGENT",
+      "subject": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore — Coding agents increasingly run unattended, with no human present to complete a browser sign-in.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "POLICY",
+      "subject": "Deconstructing Lakebase — This post is adapted from this talk at PGConf.EU 2026. Databricks Lakebase is a fully...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://www.databricks.com/blog/deconstructing-lakebase"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AI NEWS",
+      "subject": "How a global trading firm runs real-time dashboards on 100x more data — For a proprietary trading firm, dashboards are the main way to see, minute by minute,...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "AI NEWS",
+      "subject": "Nvidia’s biggest startup bets since 2023, from AI labs to robots — Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AI NEWS",
+      "subject": "AI will get cheaper to use, and pricier to build, in 2027 — AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "MODEL",
+      "subject": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock — Foundation models on Amazon Bedrock follow a published Active, Legacy, and End-of-Life lifecycle, yet many teams treat it as permanent and scramble when the Legacy notice lands.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
+      ]
+    }
+  ],
+  "music": {
+    "track_id": "dj-03",
+    "name": "Scroll Stopper",
+    "category": "dj",
+    "instrument": "electronic",
+    "bpm": 130,
+    "kind": "original_procedural_synth_cc0",
+    "slide_seconds": 5.0,
+    "video_slides": [
+      "01-cover.mp4",
+      "02-niels-provos-on-bcrypt-honeypots-ai-agents.mp4",
+      "03-reuse-layer-what-compounds-when-ai-enginee.mp4",
+      "04-no-human-no-browser-no-problem-governed-mo.mp4",
+      "05-deconstructing-lakebase.mp4",
+      "06-how-a-global-trading-firm-runs-real-time-d.mp4",
+      "07-nvidia-s-biggest-startup-bets-since-2023-f.mp4",
+      "08-ai-will-get-cheaper-to-use-and-pricier-to-.mp4",
+      "09-design-for-fast-changing-models-managing-f.mp4",
+      "10-cta.mp4"
+    ],
+    "library": "40 original tracks (20 acoustic + 20 DJ)",
+    "note": "Sequential segments of one track; audio restarts per slide in Instagram."
+  }
+}
