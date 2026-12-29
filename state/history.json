@@ -230,7 +230,15 @@
     "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
     "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
     "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/",
-    "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/"
+    "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/",
+    "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+    "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+    "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+    "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+    "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+    "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
   ],
   "packages": [
     {
@@ -677,6 +685,20 @@
         "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
         "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "carousel",
+      "links": [
+        "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+        "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+        "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+        "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+        "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+        "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
+      ]
     }
   ],
   "used_titles": [
@@ -869,6 +891,14 @@
     "This invisible light could make indoor air safer",
     "What’s next in space for 2027",
     "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
-    "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day"
+    "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+    "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+    "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+    "How will we know when we’ve found life beyond Earth?",
+    "Four predictions for cybersecurity in 2027",
+    "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "AI’s gift to workers in 2027 could be more security holes to patch",
+    "Can a word-guessing game keep AI under control?",
+    "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027"
   ]
 }

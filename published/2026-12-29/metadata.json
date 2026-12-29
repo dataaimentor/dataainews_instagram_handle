@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-29",
+  "weekday": "Tuesday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-27 to 2026-12-29 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Agents, gates, MODELS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — How WEX built a, Introducing Amazon Bedrock Managed & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "AGENT",
+      "subject": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore — How WEX and AWS Professional Services built a shared, identity-aware Model Context Protocol (MCP) gateway on Amazon Bedrock AgentCore.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AGENT",
+      "subject": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview) — Amazon Bedrock Managed Agents for OpenAI (BMA) runs OpenAI's Codex agent loop as a managed capability on Amazon Bedrock, so you can build and run stateful, long-running agents while keeping inference and session state on Amazon Bedrock and tool execution on…",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "SCIENCE",
+      "subject": "How will we know when we’ve found life beyond Earth? — MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "SECURITY",
+      "subject": "Four predictions for cybersecurity in 2027 — MIT Tech Review forecasts 4 key trends",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AI NEWS",
+      "subject": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack — 500 internal server errors traced to DNS issues",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "SECURITY",
+      "subject": "AI’s gift to workers in 2027 could be more security holes to patch — AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "MODEL",
+      "subject": "Can a word-guessing game keep AI under control? — Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "MODEL",
+      "subject": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 — TechCrunch AI insights guide startups",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-28",
+      "sources": [
+        "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
+      ]
+    }
+  ]
+}
