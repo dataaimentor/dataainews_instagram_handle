@@ -1,0 +1,93 @@
+{
+  "date_ist": "2026-12-30",
+  "weekday": "Wednesday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-28 to 2026-12-30 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Signals, billions, SUITS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Confidently plan your migration, Job titles of the & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "DATA",
+      "subject": "Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available — Migrating from a legacy data warehouse requires teams to navigate years of accumulated tables, views, stored procedures...",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "Job titles of the future: Neural implant trainer — Nicholas Card trains ALS patient's speech",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-30",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "POLICY",
+      "subject": "Here are the climate highs and lows of 2026 — Covering climate change in any given year requires making sense of a mishmash of advances and setbacks.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-30",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "AI NEWS",
+      "subject": "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027 — Tuesday, January 12, 2027 Each year, MIT Technology Review publishes an annual list of the top ten breakthrough technologies that will have the greatest impact on how we live and work in the future.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2026-12-30",
+      "sources": [
+        "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AI NEWS",
+      "subject": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture — If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-30",
+      "sources": [
+        "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "SECURITY",
+      "subject": "We dug, we pestered, we published: our favorite scoops of 2026 — Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AGENT",
+      "subject": "XPeng CEO says humanoid robots could become more profitable than its cars — XPeng's He Xiaopeng predicts robot business will outperform automotive by 2026",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-29",
+      "sources": [
+        "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    }
+  ]
+}

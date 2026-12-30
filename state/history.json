@@ -246,7 +246,14 @@
     "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data",
     "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
     "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
-    "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
+    "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+    "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally",
+    "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+    "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+    "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+    "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+    "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+    "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
   ],
   "packages": [
     {
@@ -721,6 +728,20 @@
         "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
         "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "carousel",
+      "links": [
+        "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally",
+        "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+        "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+        "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+        "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+        "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+        "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
     }
   ],
   "used_titles": [
@@ -929,6 +950,13 @@
     "How a global trading firm runs real-time dashboards on 100x more data",
     "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
     "AI will get cheaper to use, and pricier to build, in 2027",
-    "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock"
+    "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+    "Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available",
+    "Job titles of the future: Neural implant trainer",
+    "Here are the climate highs and lows of 2026",
+    "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
+    "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+    "We dug, we pestered, we published: our favorite scoops of 2026",
+    "XPeng CEO says humanoid robots could become more profitable than its cars"
   ]
 }
