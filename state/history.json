@@ -253,7 +253,11 @@
     "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
     "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
     "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
-    "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+    "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+    "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+    "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+    "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+    "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
   ],
   "packages": [
     {
@@ -742,6 +746,20 @@
         "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
         "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "carousel-music",
+      "links": [
+        "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+        "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+        "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+        "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+        "https://huggingface.co/blog/allenai/molmo3-vllm",
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+      ]
     }
   ],
   "used_titles": [
@@ -957,6 +975,10 @@
     "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
     "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
     "We dug, we pestered, we published: our favorite scoops of 2026",
-    "XPeng CEO says humanoid robots could become more profitable than its cars"
+    "XPeng CEO says humanoid robots could become more profitable than its cars",
+    "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+    "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "Dropbox transforms product launch process with AWS Quick",
+    "How to get the AI pop-ups in your Google Docs to go away"
   ]
 }

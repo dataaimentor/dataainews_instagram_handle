@@ -1,0 +1,32 @@
+🚀 Data AI News | 30 December 2026
+
+Agents, billions, MODELS. 8 Data + AI updates from the last 72 hrs — From first sign-in to working app: AWS Quick User Group – Bengaluru; Coding agents, automation, and Git under the hood: Top blog posts of…; Dropbox transforms product launch process with AWS Quick.
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🕹️ From first sign-in to working app: AWS Quick User Group – Bengaluru
+🕹️ Coding agents, automation, and Git under the hood: Top blog posts of 2026
+🧱 Dropbox transforms product launch process with AWS Quick
+🧠 How to get the AI pop-ups in your Google Docs to go away
+🧱 Accelerating Full-Text Search in the Lakehouse with Search Optimization
+🧬 Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents
+🧠 Adding segmentation and text-free pointing to vLLM for Molmo 3 — Molmo 3.
+🕹️ How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• From first sign-in to working app: AWS Quick User Group –… — AWS Machine Learning Blog
+• Coding agents, automation, and Git under the hood: Top blog… — GitHub Blog
+• Dropbox transforms product launch process with AWS Quick — AWS Machine Learning Blog
+• How to get the AI pop-ups in your Google Docs to go away — TechCrunch AI
+• Accelerating Full-Text Search in the Lakehouse with Search… — Databricks Blog
+• Into the Omniverse: How Developers Turn Ideas Into Simulations… — NVIDIA Blog
+• Adding segmentation and text-free pointing to vLLM for Molmo 3 — Hugging Face Blog
+• How GitHub Copilot Fusion picks a model, and other questions… — GitHub Blog
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Quick #User #Agent #Coding #Dropbox #Data #Google #Docs #Model #Accelerating #Full #Omniverse #Developers
