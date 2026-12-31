@@ -1,0 +1,32 @@
+🚀 Data AI News | 31 December 2026
+
+Agents, signals, SUITS. 8 Data + AI updates from the last 72 hrs — Amazon SageMaker Optimized Generative AI inference recommendations…; How Copenhagen charts a path forward for clean shipping; How Senpex built a logistics MCP server on Amazon Bedrock AgentCore.
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🚀 Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker…
+⚖️ How Copenhagen charts a path forward for clean shipping — 57%
+🕹️ How Senpex built a logistics MCP server on Amazon Bedrock AgentCore — 60seconds
+🧱 Accelerating Full-Text Search in the Lakehouse with Search Optimization
+🧬 Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents
+🧠 Adding segmentation and text-free pointing to vLLM for Molmo 3 — Molmo 3.
+🕹️ How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
+🕹️ The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• Amazon SageMaker Optimized Generative AI inference… — AWS Machine Learning Blog
+• How Copenhagen charts a path forward for clean shipping — MIT Technology Review
+• How Senpex built a logistics MCP server on Amazon Bedrock… — AWS Machine Learning Blog
+• Accelerating Full-Text Search in the Lakehouse with Search… — Databricks Blog
+• Into the Omniverse: How Developers Turn Ideas Into Simulations… — NVIDIA Blog
+• Adding segmentation and text-free pointing to vLLM for Molmo 3 — Hugging Face Blog
+• How GitHub Copilot Fusion picks a model, and other questions… — GitHub Blog
+• The finest Qwen4 harness adapters: a single LoRA adapter for… — Hugging Face Blog
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning
