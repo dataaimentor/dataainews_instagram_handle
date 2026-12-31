@@ -1,0 +1,116 @@
+{
+  "date_ist": "2026-12-31",
+  "weekday": "Thursday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-29 to 2026-12-31 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Agents, clouds, BILLIONS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Reduce block storage costs, Samsung Account AIOps: Multiagent & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "CLOUD",
+      "subject": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform — Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage on the data you store, not the capacity you provision, so migrated volumes can keep their on-premises sizes without paying for empty space.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-31",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AGENT",
+      "subject": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore — The Samsung Account SRE team built an agentic AIOps system on Amazon Bedrock AgentCore to operate a service used by 2.1 billion people.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-31",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "AGENT",
+      "subject": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore — Samsung Account's SRE team runs a multiagent AIOps system on Amazon Bedrock AgentCore to help operate a service used by about 2.1 billion people.",
+      "publisher": "AWS Machine Learning Blog",
+      "publication_date": "2026-12-31",
+      "sources": [
+        "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "SCIENCE",
+      "subject": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents — Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.",
+      "publisher": "NVIDIA Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "MODEL",
+      "subject": "Adding segmentation and text-free pointing to vLLM for Molmo 3 — Adding segmentation and text-free pointing to vLLM for Molmo 3.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AGENT",
+      "subject": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day — Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "AGENT",
+      "subject": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level — The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://huggingface.co/blog/qwen4-harness-adapters"
+      ]
+    }
+  ],
+  "music": {
+    "track_id": "dj-17",
+    "name": "Night Drive DJ",
+    "category": "dj",
+    "instrument": "electronic",
+    "bpm": 121,
+    "kind": "original_procedural_synth_cc0",
+    "slide_seconds": 5.0,
+    "video_slides": [
+      "01-cover.mp4",
+      "02-reduce-block-storage-costs-with-amazon-ebs.mp4",
+      "03-samsung-account-aiops-multiagent-operation.mp4",
+      "04-samsung-account-aiops-practical-use-cases-.mp4",
+      "05-accelerating-full-text-search-in-the-lakeh.mp4",
+      "06-into-the-omniverse-how-developers-turn-ide.mp4",
+      "07-adding-segmentation-and-text-free-pointing.mp4",
+      "08-how-github-copilot-fusion-picks-a-model-an.mp4",
+      "09-the-finest-qwen4-harness-adapters-a-single.mp4",
+      "10-cta.mp4"
+    ],
+    "library": "40 original tracks (20 acoustic + 20 DJ)",
+    "note": "Sequential segments of one track; audio restarts per slide in Instagram."
+  }
+}
