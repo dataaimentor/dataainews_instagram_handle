@@ -263,7 +263,11 @@
     "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
     "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
-    "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/"
+    "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+    "https://www.technologyreview.com/2027/01/01/1152392/fiction-until-breathing-feels-good/",
+    "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+    "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+    "https://huggingface.co/blog/agentic-resource-discovery"
   ],
   "packages": [
     {
@@ -794,6 +798,20 @@
         "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
         "https://huggingface.co/blog/qwen4-harness-adapters"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "carousel",
+      "links": [
+        "https://www.technologyreview.com/2027/01/01/1152392/fiction-until-breathing-feels-good/",
+        "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+        "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+        "https://huggingface.co/blog/agentic-resource-discovery",
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+        "https://huggingface.co/blog/allenai/molmo3-vllm",
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+      ]
     }
   ],
   "used_titles": [
@@ -1020,6 +1038,10 @@
     "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
     "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
     "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
-    "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore"
+    "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+    "Until breathing feels good",
+    "AI is coming up with math that even experts find strange",
+    "The AI graveyard: a running list of projects and startups that didn’t make it",
+    "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
   ]
 }

@@ -1,0 +1,93 @@
+{
+  "date_ist": "2027-01-01",
+  "weekday": "Friday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-30 to 2027-01-01 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Signals, models, SUITS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Until breathing feels good, AI is coming up & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "AI NEWS",
+      "subject": "Until breathing feels good — “Potential homicide on a farm,” Huxley says from the wallscreen. “Three suspects, all of them still on site.",
+      "publisher": "MIT Technology Review",
+      "publication_date": "2027-01-01",
+      "sources": [
+        "https://www.technologyreview.com/2027/01/01/1152392/fiction-until-breathing-feels-good/"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "MODEL",
+      "subject": "AI is coming up with math that even experts find strange — AI may be coming up with ideas of its own now, including a strange new kind of math. AI is coming up with math that even experts find strange Connie Loizos 11:27 AM PST · December 31, 2026 AI might actually be coming up with new ideas now.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-31",
+      "sources": [
+        "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "AI NEWS",
+      "subject": "The AI graveyard: a running list of projects and startups that didn’t make it — From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2026-12-31",
+      "sources": [
+        "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "POLICY",
+      "subject": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data — Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-30",
+      "sources": [
+        "https://huggingface.co/blog/agentic-resource-discovery"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "SCIENCE",
+      "subject": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents — Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.",
+      "publisher": "NVIDIA Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "MODEL",
+      "subject": "Adding segmentation and text-free pointing to vLLM for Molmo 3 — 支持分子结构可视化",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "AGENT",
+      "subject": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day — Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+      ]
+    }
+  ]
+}

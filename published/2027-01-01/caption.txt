@@ -1,0 +1,32 @@
+🚀 Data AI News | 01 January 2027
+
+Signals, models, SUITS. 8 Data + AI updates from the last 72 hrs — Until breathing feels good; AI is coming up with math that even experts find strange; The AI graveyard: a running list of projects and startups that didn’t….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+🚀 Until breathing feels good
+🧠 AI is coming up with math that even experts find strange
+🚀 The AI graveyard: a running list of projects and startups that didn’t make it
+⚖️ Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data
+🧱 Accelerating Full-Text Search in the Lakehouse with Search Optimization
+🧬 Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents
+🧠 Adding segmentation and text-free pointing to vLLM for Molmo 3 — Molmo 3.
+🕹️ How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• Until breathing feels good — MIT Technology Review
+• AI is coming up with math that even experts find strange — TechCrunch AI
+• The AI graveyard: a running list of projects and startups that… — TechCrunch AI
+• Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to… — Hugging Face Blog
+• Accelerating Full-Text Search in the Lakehouse with Search… — Databricks Blog
+• Into the Omniverse: How Developers Turn Ideas Into Simulations… — NVIDIA Blog
+• Adding segmentation and text-free pointing to vLLM for Molmo 3 — Hugging Face Blog
+• How GitHub Copilot Fusion picks a model, and other questions… — GitHub Blog
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Until #AiNews #Model #Agentic #Resource #Policy #Accelerating #Full #Data #Omniverse #Developers #Science #Molmo #GitHub #Copilot #Agent
