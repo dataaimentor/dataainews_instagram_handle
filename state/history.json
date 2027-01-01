@@ -812,6 +812,20 @@
         "https://huggingface.co/blog/allenai/molmo3-vllm",
         "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "carousel-music",
+      "links": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization",
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+        "https://huggingface.co/blog/allenai/molmo3-vllm",
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+        "https://huggingface.co/blog/qwen4-harness-adapters",
+        "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/",
+        "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+        "https://openai.com/index/global-post-election-report"
+      ]
     }
   ],
   "used_titles": [
@@ -1042,6 +1056,9 @@
     "Until breathing feels good",
     "AI is coming up with math that even experts find strange",
     "The AI graveyard: a running list of projects and startups that didn’t make it",
-    "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
+    "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale",
+    "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "Global post-election report"
   ]
 }

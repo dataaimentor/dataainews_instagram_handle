@@ -1,0 +1,116 @@
+{
+  "date_ist": "2027-01-01",
+  "weekday": "Friday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-30 to 2027-01-01 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Agents, labs, MODELS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — Accelerating Full-Text Search in, Into the Omniverse: How & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "DATA",
+      "subject": "Accelerating Full-Text Search in the Lakehouse with Search Optimization — We're excited to announce the general availability of Search Optimization.",
+      "publisher": "Databricks Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "SCIENCE",
+      "subject": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents — Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.",
+      "publisher": "NVIDIA Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "MODEL",
+      "subject": "Adding segmentation and text-free pointing to vLLM for Molmo 3 — Adding segmentation and text-free pointing to vLLM for Molmo 3.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "AGENT",
+      "subject": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day — Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
+      "publisher": "GitHub Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AGENT",
+      "subject": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level — The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-18",
+      "sources": [
+        "https://huggingface.co/blog/qwen4-harness-adapters"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "SCIENCE",
+      "subject": "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale — Delivering at scale in the next era of AI relies on purpose-built compute, networking, and datacenter design.",
+      "publisher": "Microsoft Azure Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AGENT",
+      "subject": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch — Our Granite Switch 4.1.2 release focuses on our improved Decision adapter's performance and how a small Switch model and closed frontier models can work together.",
+      "publisher": "Hugging Face Blog",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "MODEL",
+      "subject": "Global post-election report — OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+      "publisher": "OpenAI News",
+      "publication_date": "2026-12-17",
+      "sources": [
+        "https://openai.com/index/global-post-election-report"
+      ]
+    }
+  ],
+  "music": {
+    "track_id": "acoustic-12",
+    "name": "Bright Strings",
+    "category": "acoustic",
+    "instrument": "piano",
+    "bpm": 119,
+    "kind": "original_procedural_synth_cc0",
+    "slide_seconds": 5.0,
+    "video_slides": [
+      "01-cover.mp4",
+      "02-accelerating-full-text-search-in-the-lakeh.mp4",
+      "03-into-the-omniverse-how-developers-turn-ide.mp4",
+      "04-adding-segmentation-and-text-free-pointing.mp4",
+      "05-how-github-copilot-fusion-picks-a-model-an.mp4",
+      "06-the-finest-qwen4-harness-adapters-a-single.mp4",
+      "07-inside-the-ai-datacenter-how-microsoft-and.mp4",
+      "08-granite-switch-4-1-2-augmenting-frontier-m.mp4",
+      "09-global-post-election-report.mp4",
+      "10-cta.mp4"
+    ],
+    "library": "40 original tracks (20 acoustic + 20 DJ)",
+    "note": "Sequential segments of one track; audio restarts per slide in Instagram."
+  }
+}
