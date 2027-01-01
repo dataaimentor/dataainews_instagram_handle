@@ -454,6 +454,11 @@
       "score": 25.0,
       "hook": "Data AI News  01 January 2027",
       "published_at": "2027-01-01T15:39:24.238563+00:00"
+    },
+    "2027-01-01:carousel-music": {
+      "media_id": "17923864905536480",
+      "permalink": "https://www.instagram.com/p/DhqcXjugd9Q/",
+      "kind": "carousel-music"
     }
   }
 }
