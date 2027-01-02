@@ -1,0 +1,93 @@
+{
+  "date_ist": "2027-01-02",
+  "weekday": "Saturday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-31 to 2027-01-02 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Agents, suits, SIGNALS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — SLMCoach: Context-Adaptive LM-Head Caching, How to regain control & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "POLICY",
+      "subject": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference — Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49216"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "AI NEWS",
+      "subject": "How to regain control of your feed if you’re sticking with social media — Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
+      "publisher": "TechCrunch AI",
+      "publication_date": "2027-01-01",
+      "sources": [
+        "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "AGENT",
+      "subject": "Qualified to audit: A multi-aspect human--agent framework for trustworthy artificial intelligence in engineering systems — Artificial intelligence (AI) plans maintenance and inspects infrastructure, yet engineering organizations cannot reliably audit AI systems after every change.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49412"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "SCIENCE",
+      "subject": "Quantifying Prompt-Induced Structural Uncertainty in LLM Reasoning with Markov Models: A Case Study in Clinical Depression Detection — Large Language Models (LLMs) can generate different reasoning traces under repeated stochastic inference, while prompting strategies can reshape their structure.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49431"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "AGENT",
+      "subject": "How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks — LLM agents are evaluated and trained in environments that turn their attempts into verdicts, and building these environments is increasingly shared with agents.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49496"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "MODEL",
+      "subject": "Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation — Backpropagation makes language model adaptation far costlier than inference in memory and data.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49813"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "AGENT",
+      "subject": "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents — Long-term memory lets a frozen large language model (LLM) agent answer from experience beyond its context window, which is increasingly omni-modal: text, images, audio and video.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.51000"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "AGENT",
+      "subject": "Peacodec: Automatic Compressor Discovery with AI — Scalable learning for AI and sensing poses new challenges for efficient storage and transfer that existing approaches fail to fully address.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.51042"
+      ]
+    }
+  ]
+}

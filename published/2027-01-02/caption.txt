@@ -1,0 +1,32 @@
+🚀 Data AI News | 02 January 2027
+
+Agents, suits, SIGNALS. 8 Data + AI updates from the last 72 hrs — SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for…; How to regain control of your feed if you’re sticking with social…; Qualified to audit: A multi-aspect human--agent framework for….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+⚖️ SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference
+🚀 How to regain control of your feed if you’re sticking with social media
+🕹️ Qualified to audit: A multi-aspect human--agent framework for trustworthy artificial intelligence in engineering…
+🧬 Quantifying Prompt-Induced Structural Uncertainty in LLM Reasoning with Markov Models: A Case Study in Clinical…
+🕹️ How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks — 13,409
+🧠 Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation
+🕹️ SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents
+🕹️ Peacodec: Automatic Compressor Discovery with AI — $10
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn… — arXiv cs.AI
+• How to regain control of your feed if you’re sticking with… — TechCrunch AI
+• Qualified to audit: A multi-aspect human--agent framework for… — arXiv cs.AI
+• Quantifying Prompt-Induced Structural Uncertainty in LLM… — arXiv cs.AI
+• How Faithful Is Environment Generation? Shared Drift in… — arXiv cs.AI
+• Tikhonov Adapters: Backpropagation-Free Adaptation of Large… — arXiv cs.AI
+• SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents — arXiv cs.AI
+• Peacodec: Automatic Compressor Discovery with AI — arXiv cs.AI
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #SLMCoach #Context

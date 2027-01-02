@@ -267,7 +267,15 @@
     "https://www.technologyreview.com/2027/01/01/1152392/fiction-until-breathing-feels-good/",
     "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
     "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
-    "https://huggingface.co/blog/agentic-resource-discovery"
+    "https://huggingface.co/blog/agentic-resource-discovery",
+    "https://arxiv.org/abs/2612.49216",
+    "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+    "https://arxiv.org/abs/2612.49412",
+    "https://arxiv.org/abs/2612.49431",
+    "https://arxiv.org/abs/2612.49496",
+    "https://arxiv.org/abs/2612.49813",
+    "https://arxiv.org/abs/2612.51000",
+    "https://arxiv.org/abs/2612.51042"
   ],
   "packages": [
     {
@@ -826,6 +834,20 @@
         "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
         "https://openai.com/index/global-post-election-report"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "carousel",
+      "links": [
+        "https://arxiv.org/abs/2612.49216",
+        "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+        "https://arxiv.org/abs/2612.49412",
+        "https://arxiv.org/abs/2612.49431",
+        "https://arxiv.org/abs/2612.49496",
+        "https://arxiv.org/abs/2612.49813",
+        "https://arxiv.org/abs/2612.51000",
+        "https://arxiv.org/abs/2612.51042"
+      ]
     }
   ],
   "used_titles": [
@@ -1059,6 +1081,14 @@
     "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
     "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale",
     "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-    "Global post-election report"
+    "Global post-election report",
+    "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+    "How to regain control of your feed if you’re sticking with social media",
+    "Qualified to audit: A multi-aspect human--agent framework for trustworthy artificial intelligence in engineering systems",
+    "Quantifying Prompt-Induced Structural Uncertainty in LLM Reasoning with Markov Models: A Case Study in Clinical Depression Detection",
+    "How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks",
+    "Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation",
+    "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
+    "Peacodec: Automatic Compressor Discovery with AI"
   ]
 }
