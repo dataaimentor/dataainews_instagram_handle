@@ -1,0 +1,116 @@
+{
+  "date_ist": "2027-01-02",
+  "weekday": "Saturday",
+  "cover_layout": "Hand-drawn Caveat + Kalam (default)",
+  "visual_style": "Hand-drawn (default)",
+  "palette": "Brand purple + coral on off-white, pastel outlined cards",
+  "window_ist": "2026-12-31 to 2027-01-02 (inclusive)",
+  "cta_line": "Which story changes your STACK?",
+  "cover_title": "Models, suits, WEIGHTS.",
+  "cover_subtitle": "8 Data + AI moves from the last 72 hrs — An Agent-Native Compliance Database:, Akili: Recognition of Prior & more.",
+  "stories": [
+    {
+      "slide": 2,
+      "category": "POLICY",
+      "subject": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR — Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49247"
+      ]
+    },
+    {
+      "slide": 3,
+      "category": "MODEL",
+      "subject": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory — Latest Data + AI update.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49257"
+      ]
+    },
+    {
+      "slide": 4,
+      "category": "MODEL",
+      "subject": "Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs — Institutional documents present data in tables, charts, maps, and dashboards. In the absence of a suitable metadata schema for these data artifacts, systematic metadata extraction faces a bootstrapping problem: the descriptive fields must first be established…",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49306"
+      ]
+    },
+    {
+      "slide": 5,
+      "category": "OPEN MODEL",
+      "subject": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices — Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral: an unrequested write or a wrong recipient is invisible to perplexity…",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49335"
+      ]
+    },
+    {
+      "slide": 6,
+      "category": "DATA",
+      "subject": "Discovering Covert Group-Conditional Behavior in LLMs — Mass manipulation can be instrumental in achieving ambitious goals, such as gaining power.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49353"
+      ]
+    },
+    {
+      "slide": 7,
+      "category": "MODEL",
+      "subject": "Bridging Theory and Practice through LLM-Driven Knowledge Graph Construction — Scholarly research and professional practice often describe related phenomena using different vocabularies, limiting knowledge transfer between the two communities.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49363"
+      ]
+    },
+    {
+      "slide": 8,
+      "category": "POLICY",
+      "subject": "Imitating Human Mouse Movement with Diffusion Models, Action Chunking and Noise Control — Research has shown that diffusion models make strong behavior-cloning policies because they keep the variety of human behavior.",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49391"
+      ]
+    },
+    {
+      "slide": 9,
+      "category": "AGENT",
+      "subject": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments — Existing browser-use benchmarks largely assume a classical, static web architecture. In contrast, today's web relies heavily on dynamic, stateful, and temporal behaviors driven by asynchronous requests, persistent server communications, and real-time user…",
+      "publisher": "arXiv cs.AI",
+      "publication_date": "2027-01-02",
+      "sources": [
+        "https://arxiv.org/abs/2612.49404"
+      ]
+    }
+  ],
+  "music": {
+    "track_id": "dj-04",
+    "name": "Club Circuit",
+    "category": "dj",
+    "instrument": "electronic",
+    "bpm": 124,
+    "kind": "original_procedural_synth_cc0",
+    "slide_seconds": 5.0,
+    "video_slides": [
+      "01-cover.mp4",
+      "02-an-agent-native-compliance-database-verifi.mp4",
+      "03-akili-recognition-of-prior-exposure-under-.mp4",
+      "04-artifact-driven-metadata-schema-developmen.mp4",
+      "05-assayer-aggressive-compilation-conservativ.mp4",
+      "06-discovering-covert-group-conditional-behav.mp4",
+      "07-bridging-theory-and-practice-through-llm-d.mp4",
+      "08-imitating-human-mouse-movement-with-diffus.mp4",
+      "09-fullstackarena-evaluating-browser-agents-i.mp4",
+      "10-cta.mp4"
+    ],
+    "library": "40 original tracks (20 acoustic + 20 DJ)",
+    "note": "Sequential segments of one track; audio restarts per slide in Instagram."
+  }
+}

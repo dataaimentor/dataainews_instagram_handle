@@ -275,7 +275,15 @@
     "https://arxiv.org/abs/2612.49496",
     "https://arxiv.org/abs/2612.49813",
     "https://arxiv.org/abs/2612.51000",
-    "https://arxiv.org/abs/2612.51042"
+    "https://arxiv.org/abs/2612.51042",
+    "https://arxiv.org/abs/2612.49247",
+    "https://arxiv.org/abs/2612.49257",
+    "https://arxiv.org/abs/2612.49306",
+    "https://arxiv.org/abs/2612.49335",
+    "https://arxiv.org/abs/2612.49353",
+    "https://arxiv.org/abs/2612.49363",
+    "https://arxiv.org/abs/2612.49391",
+    "https://arxiv.org/abs/2612.49404"
   ],
   "packages": [
     {
@@ -848,6 +856,20 @@
         "https://arxiv.org/abs/2612.51000",
         "https://arxiv.org/abs/2612.51042"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "carousel-music",
+      "links": [
+        "https://arxiv.org/abs/2612.49247",
+        "https://arxiv.org/abs/2612.49257",
+        "https://arxiv.org/abs/2612.49306",
+        "https://arxiv.org/abs/2612.49335",
+        "https://arxiv.org/abs/2612.49353",
+        "https://arxiv.org/abs/2612.49363",
+        "https://arxiv.org/abs/2612.49391",
+        "https://arxiv.org/abs/2612.49404"
+      ]
     }
   ],
   "used_titles": [
@@ -1089,6 +1111,14 @@
     "How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks",
     "Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation",
     "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
-    "Peacodec: Automatic Compressor Discovery with AI"
+    "Peacodec: Automatic Compressor Discovery with AI",
+    "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+    "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+    "Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs",
+    "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+    "Discovering Covert Group-Conditional Behavior in LLMs",
+    "Bridging Theory and Practice through LLM-Driven Knowledge Graph Construction",
+    "Imitating Human Mouse Movement with Diffusion Models, Action Chunking and Noise Control",
+    "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments"
   ]
 }

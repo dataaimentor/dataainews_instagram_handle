@@ -1,0 +1,32 @@
+🚀 Data AI News | 02 January 2027
+
+Models, suits, WEIGHTS. 8 Data + AI updates from the last 72 hrs — An Agent-Native Compliance Database: Verifiable Records, Erasure and…; Akili: Recognition of Prior Exposure Under Bounded Language Model…; Artifact-Driven Metadata Schema Development: A Human-in-the-Loop….
+
+8 Data + AI updates from the last 72 hours you can't skip:
+
+⚖️ An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act…
+🧠 Akili: Recognition of Prior Exposure Under Bounded Language Model Memory
+🧠 Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs
+🤖 Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices — 8,980
+🧱 Discovering Covert Group-Conditional Behavior in LLMs
+🧠 Bridging Theory and Practice through LLM-Driven Knowledge Graph Construction — 94.7%
+⚖️ Imitating Human Mouse Movement with Diffusion Models, Action Chunking and Noise Control
+🕹️ FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments
+
+Which story changes your STACK? Comment the slide number 👇
+
+Save this post for your next standup or interview, and share it with a teammate who missed the news.
+Follow @dataaimentor on Instagram for daily Data, AI, Cloud & Agentic AI updates.
+📚 Check out the latest books and interview guides from Data AI Mentor: https://dataaimentor.gumroad.com/
+
+📚 Sources
+• An Agent-Native Compliance Database: Verifiable Records… — arXiv cs.AI
+• Akili: Recognition of Prior Exposure Under Bounded Language… — arXiv cs.AI
+• Artifact-Driven Metadata Schema Development: A… — arXiv cs.AI
+• Assayer: Aggressive Compilation, Conservative Release for… — arXiv cs.AI
+• Discovering Covert Group-Conditional Behavior in LLMs — arXiv cs.AI
+• Bridging Theory and Practice through LLM-Driven Knowledge Graph… — arXiv cs.AI
+• Imitating Human Mouse Movement with Diffusion Models, Action… — arXiv cs.AI
+• FullStackArena: Evaluating Browser Agents in Dynamic and… — arXiv cs.AI
+
+#DataAINews #AgenticAI #AIAgents #ArtificialIntelligence #DataEngineering #CloudComputing #TechNews #MachineLearning #LLM #Agent #Native
